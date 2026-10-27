@@ -415,3 +415,84 @@ def test_frozen_mean_covariance_only_and_mc_fit_converges():
     lam_avg = torch.stack([r["snapshots"][i][1][0, 0] for i in range(301, 401)]).mean(0)
     assert ((lam_avg - harm).abs() / harm).max() < 0.05 and (m_avg - mu).abs().max() < 0.05
     assert r["stopped_early"] == [None]
+
+
+# ======================================================================================
+# item 6: the student's exact likelihood and the fresh-draw training route
+# ======================================================================================
+def test_student_standardized_nll_is_exact_mixture_density():
+    from gmmd.exp6.student import dct_standardized_nll
+    rng = np.random.default_rng(8)
+    shape = (3, 8, 8)
+    B = DC.DCTBasis(shape, n_radial=4, dtype=F64)
+    d, Bt, M, K = B.d, 3, 5, 4
+    z = torch.as_tensor(rng.normal(size=(Bt, M, d)))
+    x = torch.as_tensor(rng.normal(size=(Bt, d)))
+    means = torch.as_tensor(rng.normal(size=(Bt, K, d))) * 0.5
+    loglam = torch.as_tensor(rng.normal(size=(Bt, K, B.B))) * 0.7
+    lref = torch.as_tensor(rng.normal(size=(Bt, B.B))) * 0.5
+    nll = dct_standardized_nll(z, x, means, loglam, lref, B)
+    for b in range(Bt):
+        lq = DC.mixture_logpdf(z[b], means[b], loglam[b].exp(), B)
+        shift = 0.5 * (B.n_b * lref[b]).sum()
+        assert (nll[b] * d - (-(lq + shift))).abs().max() < 1e-8
+
+
+def test_fresh_draw_forward_kl_route_is_minimised_at_the_cached_target():
+    from gmmd.exp6.student import dct_standardized_nll
+    rng = np.random.default_rng(9)
+    shape = (1, 4, 4)
+    B = DC.DCTBasis(shape, n_radial=3, dtype=F64)
+    d, K = B.d, 2
+    m_t = torch.as_tensor(rng.normal(size=(K, d)))
+    lam_t = torch.as_tensor(np.exp(rng.normal(size=(K, B.B)) * 0.5))
+    x = torch.zeros(1, d)
+    lref = torch.zeros(1, B.B)
+    g = torch.Generator().manual_seed(0)
+    z, _ = DC.sample_mixture(m_t, lam_t, 40_000, g, B)                 # fresh draws of the cached target
+
+    def loss_and_grad(m, ll):
+        m = m.clone().requires_grad_(True)
+        ll = ll.clone().requires_grad_(True)
+        L = dct_standardized_nll(z[None], x, m[None], ll[None], lref, B).mean()
+        L.backward()
+        return float(L.detach()), torch.cat([m.grad.reshape(-1), ll.grad.reshape(-1)])
+    L0, g0 = loss_and_grad(m_t, lam_t.log())
+    dm = torch.as_tensor(rng.normal(size=(K, d))) * 0.3
+    dl = torch.as_tensor(rng.normal(size=(K, B.B))) * 0.3
+    L1, g1 = loss_and_grad(m_t + dm, lam_t.log() + dl)
+    assert L1 > L0                                                         # forward KL >= 0, common draws
+    assert g0.norm() < 0.1 * g1.norm()
+    assert float(g1 @ torch.cat([dm.reshape(-1), dl.reshape(-1)])) > 0    # the gradient points back
+
+
+# ======================================================================================
+# candidate D's estimator
+# ======================================================================================
+def test_mle_k1_closed_form_and_em_recovery():
+    from gmmd.exp6 import mle as ML
+    rng = np.random.default_rng(10)
+    shape = (1, 4, 4)
+    B = DC.DCTBasis(shape, n_radial=3, dtype=F64)
+    d = B.d
+    Y = torch.as_tensor(rng.normal(size=(50, d)) * 0.7 + 1.0)
+    m, lam = ML.fit_k1(Y, B)
+    assert (m[0] - Y.mean(0)).abs().max() < 1e-12
+    ref = np.array([((Y.numpy() - Y.numpy().mean(0)) ** 2)[:, B.band_np == b].sum() / ((B.band_np == b).sum() * 49)
+                    for b in range(B.B)])
+    assert np.abs(lam[0].numpy() - ref).max() < 1e-12
+    # a well-separated fixed-weight 2-component band-diagonal mixture is recovered (coefficient space)
+    mu = torch.zeros(2, d)
+    mu[0, :] = 3.0
+    mu[1, :] = -3.0
+    lam_t = torch.tensor([[1.0, 0.5, 0.2], [0.3, 0.8, 0.1]])
+    g = torch.Generator().manual_seed(1)
+    X, k = DC.sample_mixture(B.inv(mu), lam_t, 4000, g, B)
+    mc, lam_hat, info = ML.fit_em(B.fwd(X), B, 2, restarts=3, iterations=200, nu=1.0, seed=0)
+    order = torch.argsort(mc.mean(1), descending=True)
+    assert (mc[order] - mu).abs().max() < 0.1
+    assert ((lam_hat[order] - lam_t).abs() / lam_t).max() < 0.1
+    assert info["components_with_N_ge_1"] == 2
+    # 32 samples, K = 8: runs, stays finite and positive, and records its degeneracy diagnostics
+    mc, lam_hat, info = ML.fit_em(B.fwd(X[:32]), B, 8, restarts=5, iterations=100, nu=1.0, seed=0)
+    assert torch.isfinite(mc).all() and (lam_hat > 0).all() and "N_k" in info

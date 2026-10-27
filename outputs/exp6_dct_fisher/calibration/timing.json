@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "j": 1,
+      "anchors": 4,
+      "oracle_calls_per_iteration": 128,
+      "network_only_s_per_iteration": 1.4426906230859458,
+      "ibw_s_per_iteration": 1.4505176048725843,
+      "ibw_peak_GB": 24.773563904,
+      "iso_s_per_iteration": 1.4603386444970965,
+      "iso_peak_GB": 24.624675328,
+      "dct_s_per_iteration": 1.4724016792140902,
+      "dct_peak_GB": 24.662086144
+    },
+    {
+      "j": 5,
+      "anchors": 4,
+      "oracle_calls_per_iteration": 128,
+      "network_only_s_per_iteration": 1.4499716198071837,
+      "ibw_s_per_iteration": 1.4544276385568082,
+      "ibw_peak_GB": 24.776223232,
+      "iso_s_per_iteration": 1.4257224294357003,
+      "iso_peak_GB": 24.624282112,
+      "dct_s_per_iteration": 1.469234315212816,
+      "dct_peak_GB": 24.662086144
+    },
+    {
+      "j": 8,
+      "anchors": 4,
+      "oracle_calls_per_iteration": 128,
+      "network_only_s_per_iteration": 1.4480645328760147,
+      "ibw_s_per_iteration": 1.4563752076588572,
+      "ibw_peak_GB": 24.776223232,
+      "iso_s_per_iteration": 1.4592667315155268,
+      "iso_peak_GB": 24.624675328,
+      "dct_s_per_iteration": 1.4353633681312203,
+      "dct_peak_GB": 24.662086144
+    }
+  ],
+  "gpu": {
+    "name": "NVIDIA H200 NVL",
+    "total_GB": 150.110011392
+  },
+  "precision": "score network TF32; DCT transforms strict fp32",
+  "warmup_iterations": 2,
+  "timed_iterations": 10,
+  "batch_size": 64,
+  "part": "timing",
+  "wall_s": 213.16161937639117,
+  "git": {
+    "commit": "cd0167f05fb1025f6fbb7982eac259d6756046e1",
+    "branch": "exp6-dct-fisher",
+    "dirty": true
+  },
+  "cuda_visible_devices": "0",
+  "nvidia_smi": "0, 40745 MiB, 69 %\n1, 2459 MiB, 1 %\n2, 0 MiB, 0 %\n3, 1 MiB, 0 %"
+}

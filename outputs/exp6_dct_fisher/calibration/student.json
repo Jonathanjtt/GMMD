@@ -1,0 +1,25 @@
+{
+  "exp6_dct": {
+    "s_per_step": 0.5158256855793297,
+    "peak_GB": 47.62214912,
+    "ckpt_save_s": 0.81926463637501,
+    "ckpt_load_s": 0.3902801778167486,
+    "loss": 4.949801445007324
+  },
+  "exp5_iso": {
+    "s_per_step": 0.5479598766192794,
+    "peak_GB": 47.504775168,
+    "ckpt_save_s": 0.956859452649951,
+    "ckpt_load_s": 0.38324426766484976,
+    "loss": 4.949923992156982
+  },
+  "part": "student",
+  "wall_s": 23.93230405729264,
+  "git": {
+    "commit": "cd0167f05fb1025f6fbb7982eac259d6756046e1",
+    "branch": "exp6-dct-fisher",
+    "dirty": true
+  },
+  "cuda_visible_devices": "0",
+  "nvidia_smi": "0, 7877 MiB, 100 %\n1, 2459 MiB, 47 %\n2, 0 MiB, 0 %\n3, 1 MiB, 0 %"
+}

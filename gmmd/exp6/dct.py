@@ -166,6 +166,11 @@ class IdentityBasis(_Basis):
     def shape_for_hash(self):
         return self.image_shape
 
+    def band_sum(self, v):
+        """One band: a plain row sum (``index_add_`` into a single column serialises on the GPU's
+        atomics; measured 1.84 vs 1.46 s per fitting iteration)."""
+        return v.reshape(-1, self.d).sum(1, keepdim=True)
+
     def to(self, device=None, dtype=None):
         return IdentityBasis(self.image_shape, device or self.device, dtype or self.dtype)
 
