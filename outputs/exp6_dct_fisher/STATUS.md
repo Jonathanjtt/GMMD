@@ -1,0 +1,97 @@
+# exp6 status — DCT band-diagonal joint-Fisher VI (task spec: `PROMPT.md` in this directory)
+
+Branch `exp6-dct-fisher` (from `exp5-ibw-amortized` @ 16b14f9). **Local commits only; never push**
+(the user's exp6 instruction; the earlier one-off push of exp5 does not extend to exp6).
+exp5 outputs (`outputs/exp5_ibw_amortized_10step_k8/`) are READ-ONLY inputs: anchors, refs, fits,
+endpoints, partition. Untracked `results/conditional_multimodality/ibw_K40_B10*` are earlier work —
+do not touch.
+
+## Session handoff (2026-10-27)
+The conversation moved from VS Code to the Claude CLI in tmux session `exp6-claude`
+(`TMUX_NAME=exp6-claude bash run/exp5_claude_tmux.sh`, same session id). Only ONE copy may work:
+the VS Code panel stopped when it launched this. tmux `exp5-claude` is an older idle copy of the same
+conversation (Oct 19–20 context only) with an UNSENT draft at its prompt ("try the diagonal
+covariance IBW version") — do not type into it; the user decides whether to kill it.
+
+## GPU
+One H200. `CUDA_VISIBLE_DEVICES` is unset in the environment and all four GPUs are visible; GPUs 2
+and 3 belong to other users on this server, so exp6 uses **GPU 0 only** (`export
+CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 2.4 GB process
+(do not touch). Record `nvidia-smi` memory/utilisation with every timing.
+
+## Data roles (record; do not relabel later)
+- **Development (used to choose DCT):** test trajectories 0–3, all 10 intervals = 40 conditions,
+  both cached reference sets A and B (32 + 32 fp32 rollouts). Scripts as run (outputs printed only,
+  not saved — re-run and save with metadata in Stage 0): `dev_screen/spectral_screen_2026-10-27.py`
+  (DCT, 48 radial bands x 3 channels = 144 groups, fit on A score B and reverse) and
+  `dev_screen/lowrank_screen_2026-10-27.py` (PPCA; uninformative at n = 32: top sample eigenvalue at
+  the Marchenko–Pastur edge).
+- **Exposed via exp5 diagnostics (motivated structured covariance in general):** all 8 test
+  trajectories (exp5 `diag_nll` on 80 pairs; tau / v_anc). So test 4–7 are independent of the DCT
+  screen but NOT untouched. No untouched teacher-reference set exists; independent confirmation
+  would need new trajectories + references (cost to quantify: ~8 trajectories x 2,000 fp32 NFE +
+  80 pairs x 64 x 200 fp32 NFE ≈ 1.04 M fp32 NFE; measure the fp32 rate first).
+- **Validation (exp6 selection):** val trajectories 0–3, 10 intervals = 40 (anchor, interval) fits,
+  refs A+B. Note: exp5 chose IBW's 25-iteration setting on these same pairs (favours candidate A).
+- Clusters for bootstrap = trajectories (only 4 per set) -> report that the CI is crude.
+
+## Audit findings (Stage 0, item "read before editing") — done 2026-10-27
+- No AGENTS.md / CLAUDE.md in the repo.
+- Oracle `gmmd/ibw_batched.py::VEConditionalScores`: `teacher._score_fn(x, s)` at the END-state grid
+  time s (`iv.t_end_state`) plus `(x_t - x)/gap`, gap = sigma(t_start)^2 - sigma(t_end_state)^2; no
+  clipping/scaling. VE sigma(t) = 0.01 * 34800^t, sigma_max 348, eps 1e-5, N = 2,000 grid; images in
+  [0, 1] (`data.centered = False`). Terminal interval: target at sigma_min = 0.010001 state; the
+  teacher's output is T(x) = x + sigma_min^2 s(x, eps) (noise removal) -> refs at j9 are post-T images,
+  so the density of a score-based fit's pushforward at j9 is unknown. Still to do: numerical check of
+  the oracle against an independent recomputation (Stage 0).
+- IBW (`fit_batched`): per anchor one generator; per iteration noise (B=4, d) shared by all K
+  components (common random numbers); m <- m - gamma E[delta], gamma = c v_anc (c = 0.5);
+  v <- v (1 - gamma E<delta, x - m> / (d v))^2; prior_free init m_k = x + sqrt(gap) z_k, v = gap; seeds
+  init = seed_of(82, sid, n, j, vid=0), noise = seed_of(83, sid, n, j, 0). exp5 val fits available:
+  `fits/val/prior_free` (300 it, snapshots 25/50/100/200/300, + stage-A evals in `fits_eval/val/`),
+  `fits/val/frozen` (= prior_free @ 25), `fits/val/frozen_r1` (replicate), `prior_free_fine` (5..50,
+  fresh seeds); test: `frozen`, `frozen_r1` for all 80 pairs.
+- Student: NCSN++ from teacher EMA, output-skip convs widened to 3K, global head (K logits + K
+  log-var offsets) from pooled 4x4 bottleneck + interval embedding; standardized NLL; AdamW; EMA.
+- Metrics: `gmmd/exp5/metrics.py` (DINOv2 on Tweedie-denoised states, 8x pooled pixels, excess
+  MMD^2 vs ref B floor, dispersion); refs npz: A (32,3,256,256), B (32,...), dino (64,768) and pixel
+  (64,3072) with rows 0–31 = A, 32–63 = B.
+
+## Planned design (to be written into the preregistration file BEFORE any candidate outcome)
+- New package `gmmd/exp6/` (dct.py, fisher.py, mle.py, pilot driver), config
+  `configs/exp6_dct_fisher.toml`, outputs `outputs/exp6_dct_fisher/`, tests `tests/test_exp6.py`.
+- DCT: orthonormal DCT-II matrices per spatial axis, applied per channel; ALWAYS in strict fp32 (or
+  fp64 in tests) with TF32 off — under TF32 a 256x256 matmul errs ~1e-3 relative, the size of the
+  effects measured. Bands: radial index r = sqrt(fy^2 + fx^2) on DCT indices, 48 bands of width
+  r_max/48, per channel -> 144 groups; DC is inside band 0 of its channel (verify counts, hash).
+- Solver (fixed weights 1/K, K = 8, M = 4 score samples per component per iteration = IBW's budget):
+  same init and noise seeds as IBW; pixel noise eps from the anchor generator exactly as IBW, mapped
+  eps_coef = T eps_pix (so with equal band variances the samples equal IBW's); full mixture score;
+  Stein band curvature; variance-first splitting (lambda_new = lambda exp(clip(-h lambda hbar, ±1)),
+  then m_new = m - h T^T(lambda_new * T g)); record clip hits. Reason: with lambda = gap ≈ 8 v_anc at
+  init, an un-split mean step overshoots stiff directions for h > 0.25.
+- Candidates: A = exp5 IBW (cached), B = iso joint-Fisher h = 0.5, C = DCT joint-Fisher h in {0.25,
+  0.5}; iterations ≤ 200, snapshots {10, 25, 50, 100, 200}; D = DCT ML on endpoints (fit on ref A,
+  score B, and reverse), K = 8 EM with 5 restarts, shrinkage nu = 1 toward the pooled band variance,
+  floor 1e-6 x pooled; plus K = 1 closed form (labelled diagnostic).
+- j9: the primary endpoint in PROMPT.md is j6–j9, but score-based fits have no exact density at j9
+  (pushforward T). Plan: primary = equal-weight mean over j6, j7, j8 of exact held-out NLL difference
+  C − A; j9 as a predeclared secondary surrogate (256-sample pushforward bank -> K = 1 projection in
+  each method's family -> NLL of teacher final images). State this deviation in the prereg.
+- Margins: derive from exp5 val replicate variability (frozen vs frozen_r1 NLL) and the exp5
+  hybrid mapping (main − ablation ≈ 15e-3 nats/dim over j6–j8 ≈ 6.5–12.6 FID) BEFORE any candidate
+  run; tentative primary margin 2e-3 nats/dim; noninferiority for j0–j2 and j3–j5 from replicate SD.
+- Gate G composition diagnostic: the repo supports an online chain (`gmmd/exp5/oracle.py`,
+  `generate --method ibwchain`, 64 images, fits at visited states); a DCT-Fisher chain is the same
+  with the new solver (~8,000 TF32 NFE per image).
+
+## Next (in order)
+1. `gmmd/exp6/dct.py` + `tests/test_exp6.py` items 1, 5 (fp64 CPU).
+2. `gmmd/exp6/fisher.py` + tests items 2, 3, 4 (dense projection, K=1 spectrum, Stein vs analytic).
+3. Student-likelihood test (item 6) can wait until Stage 2 code exists, but the DCT density used by
+   the student must be the same function tested here.
+4. Re-run and save the dev screen with metadata; oracle numerical check; TF32 vs strict-fp32 fit
+   comparison; H200 timing (j1, j5, j8; 4 anchors; 20 iterations); student step time; ETA.
+5. Write `outputs/exp6_dct_fisher/preregistration.md` (endpoints, margins, gates, configs) and commit
+   BEFORE running candidates B/C/D on val.
+6. Stage 1 pilot on val; confirm on test 4–7; Gate L/G; report.
