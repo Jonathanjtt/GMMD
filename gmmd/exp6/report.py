@@ -168,3 +168,58 @@ def _print(out, A):
                       f"neg {c['n_negative']}/{c['n_conditions']}")
     if "selection" in out:
         print("selection:", json.dumps({k: v for k, v in out["selection"].items() if k != "mean_nll"}))
+
+
+# ======================================================================================
+# preregistered gates (preregistration.md, sections 6-8)
+# ======================================================================================
+MARGIN_PRIMARY = -2.0e-3          # j6-j8 mean NLL difference C - A: point <= this and CI upper < 0
+NI_EARLY = NI_MID = 0.1e-3        # CI upper of C - A at j0-j2 and at j3-j5
+NI_DINO = 0.02                    # CI upper of the j0-j8 DINOv2 stage-A excess difference
+NI_OVERSHOOT = 0.005              # j0-j8 mean overshoot difference
+
+
+def _gate_one(rep, spec, recs):
+    c = rep["contrasts_vs_baseline"].get(spec, {})
+    need = ("late:nll", "early:nll", "mid:nll", "exact:dino_excess", "exact:overshoot")
+    if any(k not in c for k in need):
+        return dict(complete=False, missing=[k for k in need if k not in c])
+    fin = [v for v in values(recs, "finite").values()]
+    L1 = c["late:nll"]["estimate"] <= MARGIN_PRIMARY and c["late:nll"]["ci95"][1] < 0
+    L2 = c["early:nll"]["ci95"][1] <= NI_EARLY and c["mid:nll"]["ci95"][1] <= NI_MID
+    L3 = (all(f == 1.0 for f in fin) and c["exact:dino_excess"]["ci95"][1] <= NI_DINO
+          and c["exact:overshoot"]["estimate"] <= NI_OVERSHOOT)
+    G1 = c["mid:nll"]["ci95"][1] < 0
+    return dict(complete=True, L1_primary=bool(L1), L2_noninferiority=bool(L2), L3_protected=bool(L3),
+                gate_L=bool(L1 and L2 and L3), G1_mid_improvement=bool(G1), finite_all=all(f == 1.0 for f in fin),
+                numbers={k: c[k] for k in need})
+
+
+def stage_gates(cfg, a):
+    """Gate L / G1 from the val and confirmation reports for the selected C (``--specs <selected>``,
+    default: the val report's selection)."""
+    od = C.out_dir(cfg) / "pilot"
+    val = json.loads((od / "report_val.json").read_text())
+    sel = a.specs[0] if a.specs else val["selection"]["selected"]
+    pr = cfg["pilot"]
+    c5 = C.cfg5(cfg)
+    vtr = [n for n, _ in C5.split_seeds(c5, "val")]
+    ctr = [int(t) for t in pr["confirm_trajs"]]
+    out = dict(selected=sel, baseline=pr["baseline_spec"],
+               thresholds=dict(margin_primary=MARGIN_PRIMARY, ni_early=NI_EARLY, ni_mid=NI_MID, ni_dino=NI_DINO,
+                               ni_overshoot=NI_OVERSHOOT),
+               val=_gate_one(val, sel, load(cfg, "val", sel, vtr)))
+    tp = od / "report_test.json"
+    if tp.exists():
+        test = json.loads(tp.read_text())
+        out["confirmation"] = _gate_one(test, sel, load(cfg, "test", sel, ctr))
+        v, t = out["val"], out["confirmation"]
+        if v.get("complete") and t.get("complete"):
+            out["gate_L"] = bool(v["gate_L"] and t["gate_L"])
+            out["G1"] = bool(v["G1_mid_improvement"] and t["G1_mid_improvement"])
+    C5.dump(out, od / "gates.json")
+    print(json.dumps({k: v for k, v in out.items() if k not in ("val", "confirmation")}, indent=1))
+    for k in ("val", "confirmation"):
+        if k in out and out[k].get("complete"):
+            print(k, {x: out[k][x] for x in ("L1_primary", "L2_noninferiority", "L3_protected", "gate_L",
+                                              "G1_mid_improvement")})

@@ -16,7 +16,7 @@ from gmmd.config import load_config, parse_overrides
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("stage", choices=["fit", "eval", "report"])
+    ap.add_argument("stage", choices=["fit", "eval", "report", "gates"])
     ap.add_argument("--config", default="exp6_dct_fisher")
     ap.add_argument("--set", nargs="*", default=[])
     ap.add_argument("--variant", default=None)
@@ -37,9 +37,12 @@ def main(argv=None):
     elif a.stage == "eval":
         from gmmd.exp6.evaluate import stage_eval
         stage_eval(cfg, a)
-    else:
+    elif a.stage == "report":
         from gmmd.exp6.report import stage_report
         stage_report(cfg, a)
+    else:
+        from gmmd.exp6.report import stage_gates
+        stage_gates(cfg, a)
 
 
 if __name__ == "__main__":
