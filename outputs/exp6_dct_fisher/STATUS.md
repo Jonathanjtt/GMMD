@@ -104,23 +104,18 @@ CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 
 - [x] Margins from dev replicate noise (`pilot_dev_replicate_noise.json`) + exp5 FID anchors;
       **`preregistration.md` committed (0869a18) before any candidate outcome.**
 
-## Running (tmux `exp6-pilot`; `tail outputs/exp6_dct_fisher/RUNLOG`)
-- window 0: `run/exp6_pilot.sh` — fits val dct_h0p5 -> dct_h0p25 -> iso_h0p5 (40 fits each, 200 it,
-  ~50 min each; started 08:39 UTC), then evals of each variant's 5 snapshots, then `run report --split val`.
-- window `evalAD`: A's cached IBW curve + D on val (the pilot script's own A/D eval crashed on a seed
-  overflow in `mle.fit_em`, fixed: seed modulo 2^63-1).
-- If interrupted: rerun `bash run/exp6_pilot.sh` (skips finished fits/evals) and the evalAD command.
+## Stage 1 pilot: DONE (2026-10-27 08:39-11:55 UTC) -> `pilot_report.md`
+- Selected (preregistered rule): C = DCT joint-Fisher h = 0.25 @ 25 iterations (800 oracle calls = A's budget).
+- Gate L (literal): FAILED on L3's overshoot rule only (+0.22 vs +0.005), on val AND confirmation; L1 (j6-j8
+  -14.4 / -15.5e-3, 12/12 both), L2, L3-DINOv2 (-0.15 / -0.16) and G1 (j3-j5 -1.95 / -2.04e-3) pass. The
+  overshoot rule was mis-specified (vs A, not vs the teacher; teacher's own denoised states overshoot 0.17-0.70
+  at j0-j3); post-hoc teacher-referenced overshoot favours C. Rule NOT changed; amendment = user decision.
+- Attribution: family helps (C-B late -10.2e-3), geometry alone does not (B-A n.s.; converges faster to the
+  worse reverse-KL fixed point); the selected C is an early-stopped transient (converged fits lose DINOv2 and
+  j9); D K=1 (teacher-sample ML, estimation cost removed, post-hoc) beats the selected C at every block.
+- The expensive branch (full cache + students) is stopped per the preregistration. Awaiting the user's
+  decision: stop / amend L3 and run Stage 2 (~7 GPU-h) / run only the DCT teacher-endpoint student (~2.5 GPU-h).
+- tmux sessions `exp6-pilot`, `exp6-confirm` are finished (idle shells; safe to kill).
 
-## Observations so far (not decisions)
-- D's held-out NLL carries the finite-sample mean-estimation cost: K = 1 iso fitted to 32 endpoints scores
-  ~0.0156 nats/dim worse than IBW at j0 (= 1/2 x 1/32); K = 8 pays ~1/2 x 1/4 per component. D is
-  therefore NOT informative as a capacity reference in held-out NLL at this sample size; any
-  penalty-corrected D numbers will be labelled post-hoc.
-
-## Next (in order)
-1. After the val report: apply the preregistered selection; run the selected C on test 4-7 (`run fit
-   --variant <sel> --split test --trajs 4 5 6 7 --iterations <it>`), its replicate on val (`<sel>_r1`,
-   same --iterations), evals (A, C_sel, D) on test 4-7; `run report --split test`; Gate L / G per
-   preregistration.md; write `pilot_report.md`.
-2. Only if Gate L passes: Gate G (G1 from the reports; G2 = online DCT-Fisher chain, code still to write).
-3. Stage 2 only if gates pass (see PROMPT.md).
+## Next
+- Wait for the user's decision (pilot_report.md section 7). Nothing is running.

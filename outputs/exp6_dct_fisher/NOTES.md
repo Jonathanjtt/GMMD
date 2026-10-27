@@ -29,3 +29,12 @@
 * D K = 1 DCT (raw) vs A: early +15.3, mid +13.2, late -11.0e-3 nats/dim; DINOv2 j0-j8 -0.18 (much better).
   Post-hoc, removing the analytic mean-estimation cost 0.0156: early -0.3, mid -2.4, late -26.6e-3 -- better than
   C at every block (same family, forward KL on teacher samples).
+
+## 2026-10-27 Stage 1, final (val + confirmation test 4-7) -> pilot_report.md
+* Selection: dct_h0p25 @ 25 (best AND selected). Gate L literal FAIL (L3 overshoot vs A +0.22), everything else
+  passes on both sets; G1 passes on both. Confirmation replicates validation almost exactly (late -15.5 vs -14.4).
+* Overshoot rule mis-specified (see report); D K=1 (a direct fit to teacher samples) would also "fail" it (+0.26).
+* B (iso joint-Fisher) at 25 it = converged IBW on every metric (geometry only changes the speed).
+* C replicate (frozen_r1 streams): indistinguishable from C (late -0.05 [-0.15, +0.06]).
+* j9 surrogate for the selected C: -49 / -60 (n.s. / just significant) -- the transient keeps high-frequency
+  variance like A@25 does; converged fits lose 1.5-3.5 nats/dim there.

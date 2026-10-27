@@ -1,0 +1,205 @@
+{
+  "selected": "fisher:dct_h0p25@25",
+  "baseline": "ibw:frozen@25",
+  "thresholds": {
+    "margin_primary": -0.002,
+    "ni_early": 0.0001,
+    "ni_mid": 0.0001,
+    "ni_dino": 0.02,
+    "ni_overshoot": 0.005
+  },
+  "val": {
+    "complete": true,
+    "L1_primary": true,
+    "L2_noninferiority": true,
+    "L3_protected": false,
+    "gate_L": false,
+    "G1_mid_improvement": true,
+    "finite_all": true,
+    "numbers": {
+      "late:nll": {
+        "estimate": -0.014409655902570113,
+        "ci95": [
+          -0.01623248859413122,
+          -0.013243499014020266
+        ],
+        "per_trajectory": [
+          -0.01714726294312265,
+          -0.0129988324808836,
+          -0.014004362639117267,
+          -0.013488165547156934
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 12,
+        "n_negative": 12,
+        "n_positive": 0
+      },
+      "early:nll": {
+        "estimate": -0.00021179076361943494,
+        "ci95": [
+          -0.000301882375168668,
+          -0.0001216991520702019
+        ],
+        "per_trajectory": [
+          -0.0002843024722212206,
+          -6.89391497192086e-05,
+          -0.00031946227811611533,
+          -0.00017445915442119522
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 12,
+        "n_negative": 8,
+        "n_positive": 4
+      },
+      "mid:nll": {
+        "estimate": -0.0019495753755373508,
+        "ci95": [
+          -0.002312528317211062,
+          -0.0016498500870755402
+        ],
+        "per_trajectory": [
+          -0.00248827460468933,
+          -0.0017852894547762583,
+          -0.001987405989874643,
+          -0.0015373314528091726
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 12,
+        "n_negative": 12,
+        "n_positive": 0
+      },
+      "exact:dino_excess": {
+        "estimate": -0.14605178402794203,
+        "ci95": [
+          -0.19811486572782944,
+          -0.09398870232805459
+        ],
+        "per_trajectory": [
+          -0.11917044841884136,
+          -0.06880695623726782,
+          -0.1732378830827719,
+          -0.222991848372887
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 36,
+        "n_negative": 29,
+        "n_positive": 7
+      },
+      "exact:overshoot": {
+        "estimate": 0.22162494459006316,
+        "ci95": [
+          0.21111560217938558,
+          0.23869941987579246
+        ],
+        "per_trajectory": [
+          0.21520307673381467,
+          0.21491654669620808,
+          0.20975311066124253,
+          0.24662704426898724
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 36,
+        "n_negative": 0,
+        "n_positive": 36
+      }
+    }
+  },
+  "confirmation": {
+    "complete": true,
+    "L1_primary": true,
+    "L2_noninferiority": true,
+    "L3_protected": false,
+    "gate_L": false,
+    "G1_mid_improvement": true,
+    "finite_all": true,
+    "numbers": {
+      "late:nll": {
+        "estimate": -0.01552748553321757,
+        "ci95": [
+          -0.01655645972537639,
+          -0.014498511341058748
+        ],
+        "per_trajectory": [
+          -0.016271270501177253,
+          -0.016841648949575527,
+          -0.014911902704714783,
+          -0.014085119977402713
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 12,
+        "n_negative": 12,
+        "n_positive": 0
+      },
+      "early:nll": {
+        "estimate": -0.000233371006858422,
+        "ci95": [
+          -0.0002979751463215349,
+          -0.00017207151271033302
+        ],
+        "per_trajectory": [
+          -0.0003285094629423095,
+          -0.00020637219645921098,
+          -0.0001448418414045823,
+          -0.00025376052662758514
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 12,
+        "n_negative": 8,
+        "n_positive": 4
+      },
+      "mid:nll": {
+        "estimate": -0.002041702733258368,
+        "ci95": [
+          -0.0022706852848477883,
+          -0.001785857838479371
+        ],
+        "per_trajectory": [
+          -0.002286659918042074,
+          -0.0016295735674213274,
+          -0.002254710651653502,
+          -0.0019958667959165677
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 12,
+        "n_negative": 12,
+        "n_positive": 0
+      },
+      "exact:dino_excess": {
+        "estimate": -0.15635306810642136,
+        "ci95": [
+          -0.18698239936824312,
+          -0.13064962242661082
+        ],
+        "per_trajectory": [
+          -0.19960260401433977,
+          -0.12295530336252541,
+          -0.15373257961886713,
+          -0.14912178542995314
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 36,
+        "n_negative": 24,
+        "n_positive": 12
+      },
+      "exact:overshoot": {
+        "estimate": 0.22380795001434864,
+        "ci95": [
+          0.21739310965036415,
+          0.23284999786848934
+        ],
+        "per_trajectory": [
+          0.22265769558887566,
+          0.21674988333014275,
+          0.2377878851677906,
+          0.21803633597058555
+        ],
+        "n_trajectories": 4,
+        "n_conditions": 36,
+        "n_negative": 0,
+        "n_positive": 36
+      }
+    }
+  },
+  "gate_L": false,
+  "G1": true
+}

@@ -38,6 +38,12 @@ CURVES = {"A: IBW (iso, Wasserstein)": ["ibw:prior_free_fine@10", "ibw:frozen@25
           "C: DCT joint-Fisher, h = 0.5": [f"fisher:dct_h0p5@{i}" for i in (10, 25, 50, 100, 200)],
           "C: DCT joint-Fisher, h = 0.25": [f"fisher:dct_h0p25@{i}" for i in (10, 25, 50, 100, 200)]}
 ORACLE_PER_IT = 32
+LABELS = {"fisher:dct_h0p25@25": "C selected: DCT joint-Fisher, h = 0.25, 25 it",
+          "fisher:dct_h0p5@25": "C: DCT joint-Fisher, h = 0.5, 25 it",
+          "fisher:iso_h0p5@25": "B: iso joint-Fisher, h = 0.5, 25 it",
+          "mle:dct_k1": "D: DCT ML, K = 1 (incl. 32-sample cost ≈ +15.6)",
+          "mle:dct_k8": "D: DCT ML, K = 8 (degenerate)",
+          "ibw:frozen@25": "A: IBW, 25 it"}
 
 
 def _fig_dir(cfg):
@@ -109,7 +115,7 @@ def fig_intervals(cfg, split, trajs, nb, specs):
             ys.append(1e3 * c["estimate"])
             lo.append(1e3 * (c["estimate"] - c["ci95"][0]))
             hi.append(1e3 * (c["ci95"][1] - c["estimate"]))
-        ax.errorbar(xs, ys, yerr=[lo, hi], color=color, ls="none", marker=mk, ms=3.5, capsize=1.5, label=s)
+        ax.errorbar(xs, ys, yerr=[lo, hi], color=color, ls="none", marker=mk, ms=3.5, capsize=1.5, label=LABELS.get(s, s))
         c = R.cluster_contrast(R.values(rec, "nll_j9_surrogate"), R.values(recA, "nll_j9_surrogate"), trajs, (9,), nb)
         if c is not None:
             ax9.errorbar([i * 0.12], [1e3 * c["estimate"]], yerr=[[1e3 * (c["estimate"] - c["ci95"][0])],
@@ -120,11 +126,11 @@ def fig_intervals(cfg, split, trajs, nb, specs):
     ax.set_yscale("symlog", linthresh=0.1)
     ax.set_xticks(range(9))
     ax.set_xlabel("interval j (exact held-out NLL)")
-    ax.set_ylabel("NLL − A@25 (10$^{-3}$ nats/dim, symlog)")
+    ax.set_ylabel("held-out NLL − A@25\n(10$^{-3}$ nats/dim; symlog)")
     ax9.set_xticks([])
     ax9.set_xlabel("j9 surrogate")
     ax.legend(fontsize=6, loc="lower left", frameon=False)
-    add_panel_labels([ax, ax9], x=-0.12)
+    add_panel_labels([ax, ax9], x=-0.2, y=1.06)
     return save_figure(fig, _fig_dir(cfg) / f"fig_pilot_intervals_{split}")
 
 
@@ -139,13 +145,13 @@ def fig_bands(cfg, split, trajs, specs):
             rows = [np.asarray(r["band_ratio"]).reshape(-1, Rr).mean(0) for (n, j), r in rec.items()
                     if j in js and "band_ratio" in r]
             if rows:
-                ax.plot(np.arange(Rr), np.mean(rows, 0), color=color, ls=ls, lw=1.0, label=s)
+                ax.plot(np.arange(Rr), np.mean(rows, 0), color=color, ls=ls, lw=1.0, label=LABELS.get(s, s))
             ax.set_title(f"{b}: j{js[0]}–j{js[-1]}", fontsize=7.5)
     for ax in axes:
         ax.axhline(1, color=PALETTE["gray"], lw=0.7, ls=":")
-        ax.set_xlabel("radial DCT band (low → high frequency)")
+        ax.set_xlabel("radial band (low → high freq.)")
     axes[0].set_ylabel("variance / teacher's")
-    axes[0].legend(fontsize=6, frameon=False)
+    axes[1].legend(fontsize=6, frameon=False, loc="lower right")
     add_panel_labels(axes, x=-0.18)
     return save_figure(fig, _fig_dir(cfg) / f"fig_pilot_bands_{split}")
 
