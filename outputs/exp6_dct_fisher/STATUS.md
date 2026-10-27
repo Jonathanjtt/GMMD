@@ -85,13 +85,42 @@ CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 
   `generate --method ibwchain`, 64 images, fits at visited states); a DCT-Fisher chain is the same
   with the new solver (~8,000 TF32 NFE per image).
 
+## Done (2026-10-27)
+- [x] Stage 0: `gmmd/exp6/dct.py` (orthonormal per-channel DCT, 144-group radial band map: 48 bands x 3
+      channels, DC inside band c*48, map hash in every fit record), `fisher.py` (fixed-weight joint-Fisher,
+      full mixture score, Stein band curvature, variance-first exponential retraction, clip +-1),
+      `mle.py` (D), `student.py` (DCT head, exact standardized NLL), `evaluate.py`, `report.py`,
+      `fitting.py`, `calibrate.py`, `screen.py`; `tests/test_exp6.py` 15/15 pass (fp64; scipy DCT and
+      densities, dense Fisher projection, quadrature finite differences with the FULL mixture score,
+      analytic K=1 flows with first-order step refinement, harmonic stationary point, Stein bias and
+      1/sqrt(M) spread, isotropic limit, IBW noise pairing, student likelihood, fresh-draw route, MLE).
+      Commits cd0167f, 0869a18.
+- [x] Calibration (`calibration/*.json`): oracle = direct NCSN++ at closed-form sigma(s) to <= 3e-8, pure-noise
+      ratio 0.9996, images in [0, 1]; TF32 vs fp32 (identical seeds) 1.5-5.5e-4 component SDs vs 1.3e-3 to
+      8.9e-2 for a noise-seed replicate; 11.3 ms per oracle call, 1.43-1.47 s per 4-anchor iteration for IBW,
+      iso and DCT (after replacing a single-band index_add_ by a sum: iso was 1.84 s); eval 4.7-7.5 s per
+      (condition, candidate); student step 0.52 s (DCT) / 0.55 s (exp5 iso), peak ~48 GB.
+- [x] Dev screen re-run reproduces the original to 2 decimals (`dev_screen/spectral_screen.json`).
+- [x] Margins from dev replicate noise (`pilot_dev_replicate_noise.json`) + exp5 FID anchors;
+      **`preregistration.md` committed (0869a18) before any candidate outcome.**
+
+## Running (tmux `exp6-pilot`; `tail outputs/exp6_dct_fisher/RUNLOG`)
+- window 0: `run/exp6_pilot.sh` — fits val dct_h0p5 -> dct_h0p25 -> iso_h0p5 (40 fits each, 200 it,
+  ~50 min each; started 08:39 UTC), then evals of each variant's 5 snapshots, then `run report --split val`.
+- window `evalAD`: A's cached IBW curve + D on val (the pilot script's own A/D eval crashed on a seed
+  overflow in `mle.fit_em`, fixed: seed modulo 2^63-1).
+- If interrupted: rerun `bash run/exp6_pilot.sh` (skips finished fits/evals) and the evalAD command.
+
+## Observations so far (not decisions)
+- D's held-out NLL carries the finite-sample mean-estimation cost: K = 1 iso fitted to 32 endpoints scores
+  ~0.0156 nats/dim worse than IBW at j0 (= 1/2 x 1/32); K = 8 pays ~1/2 x 1/4 per component. D is
+  therefore NOT informative as a capacity reference in held-out NLL at this sample size; any
+  penalty-corrected D numbers will be labelled post-hoc.
+
 ## Next (in order)
-1. `gmmd/exp6/dct.py` + `tests/test_exp6.py` items 1, 5 (fp64 CPU).
-2. `gmmd/exp6/fisher.py` + tests items 2, 3, 4 (dense projection, K=1 spectrum, Stein vs analytic).
-3. Student-likelihood test (item 6) can wait until Stage 2 code exists, but the DCT density used by
-   the student must be the same function tested here.
-4. Re-run and save the dev screen with metadata; oracle numerical check; TF32 vs strict-fp32 fit
-   comparison; H200 timing (j1, j5, j8; 4 anchors; 20 iterations); student step time; ETA.
-5. Write `outputs/exp6_dct_fisher/preregistration.md` (endpoints, margins, gates, configs) and commit
-   BEFORE running candidates B/C/D on val.
-6. Stage 1 pilot on val; confirm on test 4–7; Gate L/G; report.
+1. After the val report: apply the preregistered selection; run the selected C on test 4-7 (`run fit
+   --variant <sel> --split test --trajs 4 5 6 7 --iterations <it>`), its replicate on val (`<sel>_r1`,
+   same --iterations), evals (A, C_sel, D) on test 4-7; `run report --split test`; Gate L / G per
+   preregistration.md; write `pilot_report.md`.
+2. Only if Gate L passes: Gate G (G1 from the reports; G2 = online DCT-Fisher chain, code still to write).
+3. Stage 2 only if gates pass (see PROMPT.md).

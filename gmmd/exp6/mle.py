@@ -68,7 +68,7 @@ def fit_em(Y, basis, K, restarts=5, iterations=100, nu=1.0, floor_frac=1e-6, see
     floor = floor_frac * lam_pool
     best = None
     for r in range(int(restarts)):
-        gen = torch.Generator().manual_seed(int(seed) * 1000 + r)
+        gen = torch.Generator().manual_seed((int(seed) * 1000 + r) % (2 ** 63 - 1))
         mu = _kmeanspp(Y.cpu(), K, gen).to(Y.device)
         lam = lam_pool[None].repeat(K, 1)
         prev, floor_hits = -math.inf, 0

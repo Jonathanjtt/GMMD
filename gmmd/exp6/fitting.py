@@ -55,7 +55,7 @@ def stage_fit(cfg, a):
     cf = cfg["fisher"]
     v = variant_cfg(cfg, a.variant)
     K, M = int(cf["n_components"]), int(cf["n_grad_samples"])
-    iters = int(v["n_iterations"])
+    iters = int(a.iterations) if getattr(a, "iterations", None) else int(v["n_iterations"])
     snaps = tuple(int(s) for s in v.get("snapshots", ()) if int(s) <= iters)
     done = lambda n, j: fit_path(cfg, a.split, a.variant, n, j).with_suffix(".json").exists()
     tasks = _tasks(c5, a, a.split, done)

@@ -28,6 +28,7 @@ def main(argv=None):
     ap.add_argument("--n-shards", type=int, default=1)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--iterations", type=int, default=None, help="fit: stop at this many iterations (<= the variant's)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config, parse_overrides(a.set))
     if a.stage == "fit":
