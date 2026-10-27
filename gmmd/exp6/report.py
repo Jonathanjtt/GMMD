@@ -223,3 +223,44 @@ def stage_gates(cfg, a):
         if k in out and out[k].get("complete"):
             print(k, {x: out[k][x] for x in ("L1_primary", "L2_noninferiority", "L3_protected", "gate_L",
                                               "G1_mid_improvement")})
+
+
+# ======================================================================================
+# POST-HOC analyses (not preregistered; reported separately and labelled as such)
+# ======================================================================================
+METRICS["overshoot_dev_teacher"] = lambda r: (abs(r["detail"]["overshoot"] - r["detail"]["overshoot_teacher"])
+                                              if "detail" in r else None)
+MEAN_PENALTY_32 = 0.5 / 32          # analytic held-out cost of a mean estimated from 32 samples (nats/dim)
+
+
+def stage_posthoc(cfg, a):
+    """(1) overshoot as distance from the TEACHER's own overshoot of its denoised states (the
+    preregistered rule measured the difference from A, which counts approaching the teacher as harm
+    where A under-disperses); (2) D's K = 1 fits with the analytic mean-estimation cost removed."""
+    c5 = C.cfg5(cfg)
+    pr = cfg["pilot"]
+    split = a.split
+    trajs = a.trajs if a.trajs else ([int(t) for t in pr["confirm_trajs"]] if split == "test" else
+                                     [n for n, _ in C5.split_seeds(c5, split)])
+    A = pr["baseline_spec"]
+    sel = a.specs[0] if a.specs else json.loads((C.out_dir(cfg) / "pilot" / "report_val.json").read_text())["selection"]["selected"]
+    recA, recC = load(cfg, split, A, trajs), load(cfg, split, sel, trajs)
+    nb = int(pr["n_boot"])
+    out = dict(split=split, trajectories=trajs, selected=sel, label="POST-HOC (not preregistered)")
+    for b in ("early", "mid", "late", "exact"):
+        out[f"overshoot_dev_teacher:{b}"] = cluster_contrast(values(recC, "overshoot_dev_teacher"),
+                                                             values(recA, "overshoot_dev_teacher"), trajs, BLOCKS[b], nb)
+    for s in ("mle:dct_k1", "mle:iso_k1"):
+        rec = load(cfg, split, s, trajs)
+        if not rec:
+            continue
+        vd = {k: v - MEAN_PENALTY_32 for k, v in values(rec, "nll").items()}
+        for b in ("early", "mid", "late"):
+            out[f"{s}_corrected_vs_A:{b}"] = cluster_contrast(vd, values(recA, "nll"), trajs, BLOCKS[b], nb)
+            out[f"{s}_corrected_vs_selected:{b}"] = cluster_contrast(vd, values(recC, "nll"), trajs, BLOCKS[b], nb)
+    C5.dump(out, C.out_dir(cfg) / "pilot" / f"posthoc_{split}.json")
+    for k, v in out.items():
+        if isinstance(v, dict) and "estimate" in v:
+            sc = 1e3 if "mle" in k else 1.0
+            print(f"{k:45s} {sc * v['estimate']:+.4f} [{sc * v['ci95'][0]:+.4f}, {sc * v['ci95'][1]:+.4f}]"
+                  f"{' e-3' if sc > 1 else ''} neg {v['n_negative']}/{v['n_conditions']}")
