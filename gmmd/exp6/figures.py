@@ -21,6 +21,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 import numpy as np  # noqa: E402
 
 from gmmd.config import load_config  # noqa: E402
@@ -69,6 +70,7 @@ def fig_budget(cfg, split, trajs, nb):
                             capsize=1.5, label=label)
     for ax, (b, title, ref, reflab) in zip(axes, blocks):
         ax.set_xscale("log")
+        ax.set_yscale("symlog", linthresh=0.5, linscale=1.0)      # 10-iteration IBW is +115..+280: compress
         ax.axhline(0, color=PALETTE["gray"], lw=0.7, ls=":")
         ax.axhline(1e3 * ref, color=PALETTE["gray"], lw=0.8, ls="--")
         ax.text(0.98, 0.02 if ref < 0 else 0.98, reflab, transform=ax.transAxes, ha="right",
@@ -76,7 +78,12 @@ def fig_budget(cfg, split, trajs, nb):
         ax.axvline(25 * ORACLE_PER_IT, color=PALETTE["gray"], lw=0.5, ls=":")
         ax.set_title(title, fontsize=7.5)
         ax.set_xlabel("oracle calls per fit")
-    axes[0].set_ylabel("NLL − A@25 (10$^{-3}$ nats/dim)")
+        lo, hi = ax.get_ylim()
+        ticks = [v for v in (-100, -10, -2, 0, 0.1, 1, 10, 100) if lo <= v <= hi]
+        ax.set_yticks(ticks)
+        ax.set_yticklabels([f"{v:g}".replace("-", "−") for v in ticks])
+        ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    axes[0].set_ylabel("held-out NLL − A@25\n(10$^{-3}$ nats/dim; symlog)")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside lower center", ncol=2, fontsize=6.5, frameon=False)
     add_panel_labels(axes, x=-0.2)
