@@ -50,6 +50,8 @@ def main(argv=None):
     ap.add_argument("--config", default="exp6_dct_fisher")
     ap.add_argument("--n", type=int, default=256)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--students", nargs="+", default=["exp5:ablation_endpoints", "dct:dct_endpoints", "mask:dct_endpoints"])
+    ap.add_argument("--tag", default="")
     a = ap.parse_args(argv)
     cfg = load_config(a.config, {})
     c5 = C.cfg5(cfg)
@@ -85,12 +87,14 @@ def main(argv=None):
     C.log(f"teacher: {len(T[1])} trajectories")
 
     seeds = list(range(1_000_000, 1_000_000 + a.n))
-    samplers = {
-        "exp5 iso student": lambda: StudentSampler(C5.out_dir(c5) / "student" / "ablation_endpoints" / "ckpt_best.pt", device=dev),
-        "DCT student": lambda: DCTStudentSampler(C.out_dir(cfg) / "student" / "dct_endpoints" / "ckpt_best.pt", device=dev),
-        "DCT, active comp. at j0-j2": lambda: MaskedDCTSampler(C.out_dir(cfg) / "student" / "dct_endpoints" / "ckpt_best.pt",
-                                                                 device=dev, excl=MASK_ACTIVE),
-    }
+    def make(spec):
+        kind, tag = spec.split(":")
+        if kind == "exp5":
+            return StudentSampler(C5.out_dir(c5) / "student" / tag / "ckpt_best.pt", device=dev)
+        if kind == "mask":
+            return MaskedDCTSampler(C.out_dir(cfg) / "student" / tag / "ckpt_best.pt", device=dev, excl=MASK_ACTIVE)
+        return DCTStudentSampler(C.out_dir(cfg) / "student" / tag / "ckpt_best.pt", device=dev)
+    samplers = {s: (lambda s=s: make(s)) for s in a.students}
     for name, make in samplers.items():
         S = make()
         out, rec = S.sample(seeds, batch_size=64, keep_intermediates=True)
@@ -102,7 +106,7 @@ def main(argv=None):
     res = dict(label="POST-HOC", n_student_chains=a.n, n_teacher_trajectories=len(T[1]), definition=__doc__, rows={
         k: {str(b): dict(brightness_sd=v[0], brightness_mean=v[1], lowfreq_dispersion=v[2]) for b, v in r.items()}
         for k, r in rows.items()})
-    C5.dump(res, C.out_dir(cfg) / "pilot" / "diag_chain_diversity.json")
+    C5.dump(res, C.out_dir(cfg) / "pilot" / f"diag_chain_diversity{('_' + a.tag) if a.tag else ''}.json")
     sig = [parts[b].sigma_start for b in range(1, 10)] + [0.0]
     print(f"{'boundary':>8} {'sigma':>7} | " + " | ".join(f"{k[:26]:>26}" for k in rows))
     for b in range(1, 11):

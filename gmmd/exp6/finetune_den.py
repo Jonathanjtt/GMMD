@@ -230,7 +230,7 @@ def stage_train(cfg, a):
         gn = float(torch.nn.utils.clip_grad_norm_(student.parameters(), float(cs["grad_clip"])))
         opt.step()
         _ema_update(ema, student, float(cs["ema"]))
-        run.append((float(raw), float(den)))
+        run.append((raw.item(), den.item()))
         if step % 250 == 0 or step == steps:
             ev = evaluate(ema)
             with torch.no_grad():
