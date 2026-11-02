@@ -65,7 +65,7 @@ def eval_path(cfg, split, spec, n, j):
 
 def parse_spec(spec):
     kind, rest = spec.split(":", 1)
-    if kind == "mle":
+    if kind in ("mle", "student", "student5"):
         return kind, rest, None
     name, it = rest.split("@")
     return kind, name, int(it)
@@ -165,18 +165,50 @@ def _moments_m3(mean, band_total, ts, dct, R):
     return dict(bias2_over_tau=bias2, band_ratio=ratio.tolist(), band_summary=_band_summary(ratio, dct.n_b_np, R))
 
 
-def _mixture_band_total(means, lam, family, dct):
-    """Total variance (within + between components, equal weights) in each DCT band."""
-    mbar = means.double().mean(0)
-    between = dct.band_sum(dct.fwd((means.double() - mbar).float()).double() ** 2).mean(0) / dct.n_b.double()
-    within = lam.double().mean(0) if family == "dct" else lam.double().mean() * torch.ones(dct.B, device=lam.device,
-                                                                                             dtype=torch.float64)
+def _mixture_band_total(means, lam, family, dct, w=None):
+    """Total variance (within + between components; weights ``w``, default equal) in each DCT band."""
+    K = means.shape[0]
+    w = (torch.full((K,), 1.0 / K, dtype=torch.float64, device=means.device) if w is None
+         else torch.as_tensor(w, dtype=torch.float64, device=means.device))
+    mbar = (w[:, None] * means.double()).sum(0)
+    between = (w[:, None] * dct.band_sum(dct.fwd((means.double() - mbar).float()).double() ** 2)).sum(0) / dct.n_b.double()
+    within = ((w[:, None] * lam.double()).sum(0) if family == "dct"
+              else (w * lam.double().reshape(-1)).sum() * torch.ones(dct.B, device=lam.device, dtype=torch.float64))
     return mbar, within + between
 
 
-def _draw_metrics(cfg, c5, teacher, iv, tch, means, lam, basis_f, seed, ce, bs, dev, push_terminal, compare_seed):
+_STUDENTS = {}
+
+
+def _load_student(cfg, c5, kind, tag, x, iv, dev):
+    """A student's mixture at start state ``x`` (C, H, W) for interval ``iv`` (TF32 forward, as when
+    sampling): ``(family, means (K, d), lam (K, B), weights (K,), source)``."""
+    key = (kind, tag)
+    if key not in _STUDENTS:
+        if kind == "student":
+            from gmmd.exp6.sampler import DCTStudentSampler
+            S = DCTStudentSampler(C.out_dir(cfg) / "student" / tag / "ckpt_best.pt", device=dev)
+        else:
+            from gmmd.exp5.sampler import StudentSampler
+            S = StudentSampler(C5.out_dir(c5) / "student" / tag / "ckpt_best.pt", device=dev)
+        _STUDENTS[key] = S
+    S = _STUDENTS[key]
+    with torch.inference_mode(), IT.tf32(True):
+        logits, means, second = S.net(x[None].to(dev), iv.j)
+    K = means.shape[1]
+    means = means.reshape(K, -1).float().clone()
+    w = torch.softmax(logits[0].double(), -1)
+    if kind == "student":
+        fam, lam = "dct", second[0].double().exp()
+    else:
+        fam, lam = "iso", second[0].double().exp()[:, None]
+    return fam, means, lam, w, dict(checkpoint=S.ckpt_path, step=S.step, weights=w.tolist())
+
+
+def _draw_metrics(cfg, c5, teacher, iv, tch, means, lam, basis_f, seed, ce, bs, dev, push_terminal, compare_seed,
+                  weights=None):
     g = torch.Generator(device=dev).manual_seed(int(seed))
-    y, _ = DC.sample_mixture(means, lam.to(means.dtype), N_DRAWS, g, basis_f)
+    y, _ = DC.sample_mixture(means, lam.to(means.dtype), N_DRAWS, g, basis_f, weights=weights)
     finite = bool(torch.isfinite(y).all())
     y = y.reshape(N_DRAWS, *teacher.image_shape)
     if push_terminal:
@@ -230,6 +262,19 @@ def evaluate_one(cfg, c5, teacher, iv, split, n, spec, tch, dct, iso, dev):
             out["stage_a"], out["detail"] = _draw_metrics(cfg, c5, teacher, iv, tch, means, lam, basis_f, seed, ce,
                                                           bs, dev, push_terminal=False, compare_seed=n * 100 + iv.j)
             out["stage_a_note"] = "draws from the fit on reference set B, compared with set A (floor B vs A)"
+    elif kind in ("student", "student5"):
+        x = C5.load_anchor(c5, split, n, iv.j)
+        fam, means, lam, w, src = _load_student(cfg, c5, kind, name, x, iv, dev)
+        basis_f = dct if fam == "dct" else iso
+        out["family"], out["source"] = fam, src
+        lq = DC.mixture_logpdf(tch.Y, means, lam, basis_f, log_weights=torch.log(w))
+        out["nll"] = float(-lq.mean() / basis_f.d)                 # exact at every interval: students emit j9 images
+        out["nll_halves"] = [float(-lq[:32].mean() / basis_f.d), float(-lq[32:].mean() / basis_f.d)]
+        mbar, tot = _mixture_band_total(means, lam, fam, dct, w)
+        out.update(_moments_m3(mbar, tot, tch.stats["all"], dct, R))
+        out["stage_a"], out["detail"] = _draw_metrics(cfg, c5, teacher, iv, tch, means, lam, basis_f, seed, ce, bs,
+                                                      dev, push_terminal=False, compare_seed=n * 100 + iv.j,
+                                                      weights=w.float())
     else:
         fam, means, lam, src = _load_fit(cfg, c5, spec, split, n, iv.j, dev)
         basis_f = dct if fam == "dct" else iso

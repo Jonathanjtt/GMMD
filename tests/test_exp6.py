@@ -496,3 +496,18 @@ def test_mle_k1_closed_form_and_em_recovery():
     # 32 samples, K = 8: runs, stays finite and positive, and records its degeneracy diagnostics
     mc, lam_hat, info = ML.fit_em(B.fwd(X[:32]), B, 8, restarts=5, iterations=100, nu=1.0, seed=0)
     assert torch.isfinite(mc).all() and (lam_hat > 0).all() and "N_k" in info
+
+
+def test_sampler_dct_draw_covariance_dense():
+    from gmmd.exp6.sampler import dct_draw
+    shape = (2, 4, 4)
+    B = DC.DCTBasis(shape, n_radial=3, dtype=F64)
+    T = dense_T_scipy(shape)
+    loglam = torch.log(torch.tensor([2.0, 0.4, 0.05, 1.0, 0.2, 0.7]))
+    n = 300_000
+    g = torch.Generator().manual_seed(3)
+    eps = torch.randn((n, *shape), generator=g)
+    mean = torch.zeros((n, *shape))
+    x = dct_draw(mean, loglam.expand(n, -1), eps, B).reshape(n, -1).double().numpy()
+    S = dense_sigma(T, B.band_np, loglam.exp().numpy())
+    assert np.abs(np.cov(x.T) - S).max() < 6 * np.sqrt(2.0 / n) * np.abs(S).max()
