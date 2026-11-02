@@ -1,0 +1,19 @@
+{
+  "selection": "Four validation images with lowest paired DINO similarity; diagnostic selection, not representative random examples",
+  "mosaic_indices": [
+    18,
+    9,
+    42,
+    56
+  ],
+  "crop": {
+    "y": [
+      64,
+      160
+    ],
+    "x": [
+      48,
+      208
+    ]
+  }
+}

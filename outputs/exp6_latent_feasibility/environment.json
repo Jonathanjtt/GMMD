@@ -1,0 +1,15 @@
+{
+  "torch": "2.10.0+cu130",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.9.1",
+  "diffusers": "0.35.2",
+  "huggingface-hub": "0.36.0",
+  "safetensors": "0.8.0",
+  "scikit-image": "0.25.2",
+  "PyYAML": "6.0.3",
+  "regex": "2025.11.3",
+  "lazy-loader": "0.4",
+  "tifffile": "2025.10.16",
+  "imageio": "2.37.0"
+}

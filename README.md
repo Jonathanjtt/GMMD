@@ -1,5 +1,8 @@
 # GMMD
 
+Latest continuation: [Exp6 — autoencoder reconstruction, latent GMM results and next-session handoff](EXP6.md)
+on branch `exp6`. Resume there to increase teacher sample count and evaluate GMM fitting.
+
 **Is the stochastic transition of a diffusion model genuinely multimodal?**
 
 A pretrained score-based diffusion model defines a stochastic map from a noisy image `x_t` at

@@ -1,0 +1,93 @@
+{
+  "representation": "kl_f8",
+  "kind": "pca",
+  "K": 1,
+  "dim": 16,
+  "fit_s": 0.05988619802519679,
+  "converged": true,
+  "iterations": 2,
+  "warnings": [],
+  "weights": [
+    1.0
+  ],
+  "training_assignments": [
+    32
+  ],
+  "covariances": [
+    1.01875
+  ],
+  "evaluations": {
+    "val": {
+      "dino": {
+        "mmd2": 0.21922717018922033,
+        "swd": 0.869206110067331,
+        "bandwidth": 51.83875738241745,
+        "n_generated": 32,
+        "n_reference": 16
+      },
+      "pixel": {
+        "mmd2": 0.020742794788390917,
+        "swd": 0.10396963335732638,
+        "bandwidth": 18.720499932900047,
+        "n_generated": 32,
+        "n_reference": 16
+      },
+      "seed": 202611020,
+      "nearest_training_dino_cosine": {
+        "mean": 0.5103900022804737,
+        "sd": 0.048231469668236264,
+        "min": 0.4125792384147644,
+        "p05": 0.43320360481739045,
+        "median": 0.5183155536651611
+      },
+      "nearest_training_pooled_pixel_mse": {
+        "mean": 0.044142840070843195,
+        "sd": 0.013173666512449661,
+        "min": 0.015433641960871816,
+        "p05": 0.02159758446777436,
+        "median": 0.046747250643384926
+      },
+      "costs_ms_per_image": {
+        "gmm_draw_cpu": 0.0046176573960110545,
+        "inverse_transform_cpu": 0.013950717402622104,
+        "decode_gpu": 16.528061067219824
+      }
+    },
+    "test": {
+      "dino": {
+        "mmd2": 0.245430260415739,
+        "swd": 0.9172682104731894,
+        "bandwidth": 51.83875738241745,
+        "n_generated": 32,
+        "n_reference": 16
+      },
+      "pixel": {
+        "mmd2": -0.0017807263876803425,
+        "swd": 0.08589722484404261,
+        "bandwidth": 18.720499932900047,
+        "n_generated": 32,
+        "n_reference": 16
+      },
+      "seed": 202611120,
+      "nearest_training_dino_cosine": {
+        "mean": 0.5117369191721082,
+        "sd": 0.0606024059478738,
+        "min": 0.3829090893268585,
+        "p05": 0.3995345547795296,
+        "median": 0.5149832963943481
+      },
+      "nearest_training_pooled_pixel_mse": {
+        "mean": 0.0441460604354704,
+        "sd": 0.011816328989578392,
+        "min": 0.020095592994750805,
+        "p05": 0.028209184275472476,
+        "median": 0.04469825815942244
+      },
+      "costs_ms_per_image": {
+        "gmm_draw_cpu": 0.00416986586060375,
+        "inverse_transform_cpu": 0.012475939001888037,
+        "decode_gpu": 16.67704770807177
+      }
+    }
+  }
+}

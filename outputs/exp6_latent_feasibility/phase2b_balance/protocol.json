@@ -1,0 +1,64 @@
+{
+  "protocol": {
+    "purpose": "Exploratory balance between reconstruction fidelity and sample-efficient latent GMM fitting, explicitly requested after the f4 reconstruction comparison",
+    "data": "Reuse the same 64 teacher images, fixed 32 train / 16 validation / 16 test split; no teacher generation",
+    "representations": [
+      "Continuous posterior mean of existing KL f8 VAE",
+      "Continuous prequantization encoder output of existing VQ f4 autoencoder, decoded through its actual codebook quantizer"
+    ],
+    "pca": {
+      "fit_split": "train only",
+      "whiten": true,
+      "validation_roundtrip_ranks": [
+        4,
+        8,
+        16,
+        31
+      ],
+      "eligible_gmm_ranks": [
+        4,
+        8,
+        16
+      ],
+      "selection": "Highest mean validation roundtrip SSIM per autoencoder; smaller rank breaks exact ties. Rank 31 is diagnostic only, since training n=32.",
+      "discarded_dimensions": "Set to training latent mean; no residual noise"
+    },
+    "gmm": {
+      "K": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "covariance": "spherical in whitened PCA coordinates",
+      "reg_covar": 0.05,
+      "n_init": 3,
+      "max_iter": 200,
+      "extra_control": "Native-latent isotropic K=1 for each autoencoder, globally RMS-scaled using training data only"
+    },
+    "generation": {
+      "per_method_per_split": 32,
+      "validation_seed_base": 202611020,
+      "test_seed_base": 202611120,
+      "independent_validation_test_draws": true
+    },
+    "evaluation": {
+      "features": [
+        "DINOv2 ViT-B/14 CLS",
+        "8x average-pooled pixels"
+      ],
+      "mmd": "Unbiased Gaussian-kernel MMD squared; bandwidth fixed from training teacher features only",
+      "swd": "Mean 1D Wasserstein over 128 fixed unit Gaussian projections, seed 725",
+      "validation_model_selection": "Lowest validation DINO MMD squared among PCA-GMMs; test data never select rank/K/model",
+      "test": "Evaluate all prespecified models after freezing validation selections",
+      "controls": [
+        "Train32 vs validation16/test16 teacher sample floor and memorization benchmark",
+        "Validation16 vs test16 teacher control, reported with its different sample size",
+        "Native autoencoder reconstructions and selected-rank PCA reconstructions"
+      ]
+    },
+    "limitations": "Only 32 fitting images; K=16 has 2 images/component on average. Existing test images were inspected during Phase 2A, so this remains exploratory rather than a fresh confirmatory evaluation. VQ model is not a continuous KL VAE. Reconstruction may degrade severely after train-only PCA; that loss must be reported separately from GMM error. This pilot is not evidence of successful conditional diffusion replacement."
+  },
+  "smoke": false,
+  "teacher_bank_sha256": "1c4c980a5da5bb335d4c06531b9ac03b530c329deec560f4c8f22cf3d627c9af"
+}

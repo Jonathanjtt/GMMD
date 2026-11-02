@@ -19,3 +19,14 @@ __pycache__/
 .runtime/
 run/logs/
 outputs/**/*.npz
+
+# Exp6: small exact inputs and fitted parameters needed to resume the pilot.
+!outputs/exp6_latent_feasibility/teacher_images.npz
+!outputs/exp6_latent_feasibility/resume_cache/*.npz
+!outputs/exp6_latent_feasibility/phase2b_balance/**/gmm.npz
+!outputs/exp6_latent_feasibility/phase2b_balance/**/pca.npz
+!outputs/exp6_latent_feasibility/phase2b_balance_native/**/gmm.npz
+
+# Exp5's duplicated review checkout and broad local filesystem inventory are local only.
+outputs/exp6_latent_feasibility/review/
+outputs/exp6_latent_feasibility/cache_search_paths.txt

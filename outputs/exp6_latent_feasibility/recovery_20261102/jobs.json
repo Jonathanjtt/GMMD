@@ -1,0 +1,11 @@
+{
+  "query_date": "2026-11-02",
+  "source": "Live squeue and sacct query outside the network sandbox during recovery",
+  "squeue_user": "jt4994",
+  "queued_jobs": [],
+  "jobs": [
+    {"id": "21645792", "name": "gmmd-vae", "stage": "Phase 2A smoke", "state": "COMPLETED", "elapsed": "00:00:53", "exit_code": "0:0"},
+    {"id": "21645988", "name": "gmmd-vae", "stage": "Phase 2A full", "state": "COMPLETED", "elapsed": "00:00:56", "exit_code": "0:0"}
+  ],
+  "new_jobs_submitted_during_recovery": 0
+}

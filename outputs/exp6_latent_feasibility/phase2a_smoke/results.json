@@ -1,0 +1,73 @@
+{
+  "phase": "2A: frozen VAE reconstruction only; no GMM",
+  "smoke": true,
+  "model": "stabilityai/sd-vae-ft-mse",
+  "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+  "weight_sha256": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815",
+  "encoding": "deterministic posterior mean (mode), raw unscaled latent; input RGB [-1,1]; decode -> [0,1] with clipping",
+  "latent_shape": [
+    4,
+    32,
+    32
+  ],
+  "latent_dim": 4096,
+  "pixel_dim": 196608,
+  "compression_ratio": 48.0,
+  "metrics": [
+    {
+      "split": "smoke",
+      "n": 4,
+      "psnr_db": {
+        "mean": 30.51266050338745,
+        "sd": 1.8224096523108246,
+        "min": 28.298940658569336,
+        "p05": 28.534010887145996,
+        "median": 30.6412353515625
+      },
+      "ssim": {
+        "mean": 0.8461538255214691,
+        "sd": 0.033131743220794034,
+        "min": 0.7990370392799377,
+        "p05": 0.8062593877315521,
+        "median": 0.8570626974105835
+      },
+      "dino_cosine": {
+        "mean": 0.9622791856527328,
+        "sd": 0.027299951187116995,
+        "min": 0.9226150512695312,
+        "p05": 0.9291494131088257,
+        "median": 0.9721808731555939
+      },
+      "mse": {
+        "mean": 0.0009497083374299109,
+        "sd": 0.00040260114215411806,
+        "min": 0.0005663397605530918,
+        "p05": 0.0005896447692066431,
+        "median": 0.0008765121747273952
+      }
+    }
+  ],
+  "quantitative_screen_pass": false,
+  "screen_rule": "Validation mean PSNR >=28 dB, p05 >=24 dB, mean SSIM >=0.85, mean DINO cosine >=0.95; also requires visual review",
+  "cost": {
+    "device": "cuda",
+    "gpu": "NVIDIA L40S",
+    "precision": "fp32, TF32 off",
+    "batch": 4,
+    "model_load_s": 21.57350268214941,
+    "encoder_s": 0.04996091406792402,
+    "decoder_s": 0.1030734358355403,
+    "encoder_ms_per_image": 12.490228516981006,
+    "decoder_ms_per_image": 25.768358958885074,
+    "peak_cuda_gb": 1.0753703117370605
+  },
+  "output_clipped_fraction": {
+    "mean": 0.012555440578580601,
+    "sd": 0.013263966546306913,
+    "min": 8.646647620480508e-05,
+    "p05": 0.0013254801473522094,
+    "median": 0.009429931640625
+  },
+  "python": "3.11.16",
+  "torch": "2.10.0+cu130"
+}
