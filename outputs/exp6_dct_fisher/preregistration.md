@@ -98,3 +98,51 @@ effect is isolated only within isotropic covariances (A→B); B→C is the famil
 Wasserstein solver. The neural score need not be conservative: the updates need not descend a global KL, and no
 reverse-KL value is reported. Fitting the continuous-time Bayes conditional does not remove its mismatch with
 the teacher's 200-step discrete kernel.
+
+---
+
+# Addendum A (2026-11-02, before any training): teacher-endpoint DCT student (pilot report option 3)
+
+Approved by the user 2026-11-02 after the Stage-1 pilot (Gate L failed literally on L3's overshoot rule; the
+rule is NOT amended here). This addendum is written and committed before the student is trained.
+
+**Question.** Does the DCT band-diagonal family's local advantage survive amortisation and ten-step composition
+when the network is trained on the teacher's own endpoints (no fitted targets)?
+
+**Student (`dct_endpoints`).** `gmmd/exp6/student.py::DCTMixtureStudent`: exp5's teacher-initialised NCSN++ mean
+head, K = 8, FIXED weights 1/K, conditional per-component band variances over the 144 DCT bands,
+log lambda_kb = log lambda_ref,j,b + 6 tanh(delta / 6) with lambda_ref,j,b = median over the training pairs of
+the endpoint band spread (unbiased, 3 dof per pair). Exact standardised mixture likelihood
+(`dct_standardized_nll`, tested in Stage 0).
+
+**Data.** exp5's training endpoints: 64 training trajectories x 10 intervals = 640 conditions x E = 4 fp32
+200-step teacher rollouts (j9: final images), rows resampled with replacement (disclosed reuse). Checkpoint
+selection: val trajectories 0-3, reference set A (32 rollouts per condition). No IBW or Fisher information.
+
+**Training.** exp5's settings unchanged: 12,000 steps, 16 conditions x 8 rows per step, AdamW (trunk 2e-5, head
+2e-4), warm-up 300, cosine to 0.1, EMA 0.999, grad clip 1, validation every 250 steps, best EMA checkpoint by
+validation NLL, TF32, seed 0. One training seed (disclosed). No tuning; a non-finite run is reported, not retried
+silently.
+
+**Comparator.** exp5 `student:ablation_endpoints` (isotropic, LEARNED weights, same data and settings; best at
+step 1,750). The weights differ (fixed vs learned) as well as the family; exp5's learned weights were near
+uniform (draw perplexity 5.6-6.8 of 8). A fixed-weight isotropic control is run only if the primary result is
+inconclusive (+~2 GPU-h).
+
+**Primary endpoint.** FID at n = 1,024 with exp5's protocol (x_T seeds 1,000,000+, the same per-image draw seeds
+seed_of(71, s), 30 k CelebA-HQ reference, inception-v3-compat/2048, uint8 upstream preprocessing), paired
+bootstrap (2,000): Delta = FID(dct_endpoints) - FID(ablation_endpoints).
+* improvement: 95 % CI upper < 0; practically meaningful: point <= -5 FID (~6 x exp5's bootstrap SD).
+* inconclusive (CI contains 0, or |point| < 5): extend BOTH students to n = 5,120 (seeds 1,000,000..1,005,119),
+  FID between the students only (no teacher images at that n), paired bootstrap; the n = 5,120 result decides.
+
+**Secondary.** Precision / recall (vgg16, k = 3), image statistics, near-black collapse rate (exp5's definition:
+mean intensity < 0.10; ablation 49 / 1,024), vs ancestral-20 (69.1) and the teacher (22.6) from exp5's file.
+Local held-out metrics (gmmd/exp6/evaluate.py) at test trajectories 4-7 (primary local set; test 0-3 reported
+separately as development data): held-out NLL of the 64 fp32 teacher rollouts under each student's own mixture
+(exact at every interval including j9 -- students emit final images), DINOv2 / pixel excess, band ratios, detail
+-- vs exp5's ablation and main students and the pilot's A, selected C and D (K = 1) fits; amortisation gap =
+student - D(K = 1, cost-corrected, post-hoc as in the pilot). Cluster bootstrap over trajectories.
+
+**Instrumentation.** The standalone sampler must report exactly 10 network evaluations and 10 mixture draws per
+image, 0 teacher score evaluations, 0 teachers constructed, 0 IBW or Fisher iterations, no gradients.
