@@ -38,3 +38,9 @@
 * C replicate (frozen_r1 streams): indistinguishable from C (late -0.05 [-0.15, +0.06]).
 * j9 surrogate for the selected C: -49 / -60 (n.s. / just significant) -- the transient keeps high-frequency
   variance like A@25 does; converged fits lose 1.5-3.5 nats/dim there.
+
+## 2026-11-02 addendum A result (teacher-endpoint DCT student) -> student_report.md
+* FID 88.8 vs exp5 iso endpoint student 74.3 (paired +14.4 [+13.6, +18.5]); near-black 170 vs 49; mean intensity
+  0.263 vs 0.362; precision 0.771 vs 0.660; recall 0.033 vs 0.017. Best val NLL step 2,000, then overfits.
+* Local (test 4-7): better j3-j9, worse j0-j2 (bias j0 0.0027 vs 0.0006 tau; contrast j0/j1 0.84/0.80 vs 0.89/0.92;
+  DINOv2 j1 0.20 vs 0.03). The local likelihood gain did not survive composition.

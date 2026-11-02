@@ -117,12 +117,10 @@ CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 
   decision: stop / amend L3 and run Stage 2 (~7 GPU-h) / run only the DCT teacher-endpoint student (~2.5 GPU-h).
 - tmux sessions `exp6-pilot`, `exp6-confirm` are finished (idle shells; safe to kill).
 
-## Addendum A: teacher-endpoint DCT student (user chose option 3 on 2026-11-02)
-- Preregistration addendum A committed before training (9c517ce); code + tests 16/16 (df55ea6).
-- RUNNING in tmux `exp6-student` (`run/exp6_dct_student.sh`, started 08:30 UTC): train dct_endpoints
-  (12,000 steps, ~2 h) -> local eval test 4-7 / 0-3 (~25 min) -> 1,024 images + FID n1024_dct_student (~10 min)
-  -> 5,120-image extension only if inconclusive -> local report. Log: run/logs/exp6_dct_student.log; RUNLOG.
-- If interrupted: rerun `bash run/exp6_dct_student.sh` (training resumes from ckpt_last; generation and
-  evaluation skip finished units).
-- Then: write `student_report.md` (primary FID contrast, collapse rate, local amortisation gap), update
-  STATUS/NOTES, commit.
+## Addendum A: teacher-endpoint DCT student — DONE 2026-11-02 11:10 UTC -> `student_report.md`
+- Primary (preregistered): FID(DCT student) - FID(exp5 iso endpoint student) = +14.4 [+13.6, +18.5] -> worse,
+  conclusive (no 5,120 extension). DCT 88.8 vs 74.3; near-black 170 vs 49; precision 0.771 vs 0.660.
+- Locally better at j3-j9 (late NLL -4.9e-3, 12/12; band variances ~1.0 of the teacher's), worse at j0-j2
+  (4x mean bias at j0, lower contrast, higher DINOv2) -> more dark collapses from the high-noise steps.
+- Not separated: family vs fixed weights. Offered follow-ups: hybrid samplers (~20 min GPU), fixed-weight
+  isotropic endpoint student (~2 GPU-h). Nothing is running.
