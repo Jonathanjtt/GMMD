@@ -117,5 +117,12 @@ CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 
   decision: stop / amend L3 and run Stage 2 (~7 GPU-h) / run only the DCT teacher-endpoint student (~2.5 GPU-h).
 - tmux sessions `exp6-pilot`, `exp6-confirm` are finished (idle shells; safe to kill).
 
-## Next
-- Wait for the user's decision (pilot_report.md section 7). Nothing is running.
+## Addendum A: teacher-endpoint DCT student (user chose option 3 on 2026-11-02)
+- Preregistration addendum A committed before training (9c517ce); code + tests 16/16 (df55ea6).
+- RUNNING in tmux `exp6-student` (`run/exp6_dct_student.sh`, started 08:30 UTC): train dct_endpoints
+  (12,000 steps, ~2 h) -> local eval test 4-7 / 0-3 (~25 min) -> 1,024 images + FID n1024_dct_student (~10 min)
+  -> 5,120-image extension only if inconclusive -> local report. Log: run/logs/exp6_dct_student.log; RUNLOG.
+- If interrupted: rerun `bash run/exp6_dct_student.sh` (training resumes from ckpt_last; generation and
+  evaluation skip finished units).
+- Then: write `student_report.md` (primary FID contrast, collapse rate, local amortisation gap), update
+  STATUS/NOTES, commit.
