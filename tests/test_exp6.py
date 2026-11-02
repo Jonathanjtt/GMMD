@@ -511,3 +511,29 @@ def test_sampler_dct_draw_covariance_dense():
     x = dct_draw(mean, loglam.expand(n, -1), eps, B).reshape(n, -1).double().numpy()
     S = dense_sigma(T, B.band_np, loglam.exp().numpy())
     assert np.abs(np.cov(x.T) - S).max() < 6 * np.sqrt(2.0 / n) * np.abs(S).max()
+
+
+def test_content_nll_matches_dense_gaussian_on_included_coefficients():
+    from types import SimpleNamespace
+    from gmmd.exp6.finetune_den import content_nll
+    rng = np.random.default_rng(11)
+    shape = (1, 4, 4)
+    B = DC.DCTBasis(shape, n_radial=3, dtype=F64)
+    d = B.d
+    inc = torch.nonzero(B.band < 2).flatten()                      # bands 0-1 included, band 2 excluded
+    T = dense_T_scipy(shape)
+    st = SimpleNamespace(sigma_start=torch.tensor([3.0]), mean_gap=torch.tensor([5.0]))   # sigma^2/gap = 1.8
+    x = torch.as_tensor(rng.normal(size=(1, d)))
+    means = torch.as_tensor(rng.normal(size=(1, 2, d)))
+    logits = torch.tensor([[0.3, -0.2]])
+    y = torch.as_tensor(rng.normal(size=(1, 3, d)))
+    lnu = {0: torch.log(torch.tensor([0.5, 2.0, 7.0]))}
+    got = content_nll(st, x, torch.tensor([0]), means, logits, y, lnu, B, inc)[0].numpy()
+    x0 = (x[:, None] + 1.8 * (means - x[:, None]))[0].numpy()
+    w = torch.softmax(logits[0], -1).numpy()
+    Ti = T[inc.numpy()]
+    var = np.exp(lnu[0].numpy())[B.band_np[inc.numpy()]]
+    for m in range(3):
+        comps = [scipy.stats.multivariate_normal(Ti @ x0[k], np.diag(var)).logpdf(Ti @ y[0, m].numpy()) for k in range(2)]
+        ref = -scipy.special.logsumexp(np.array(comps) + np.log(w)) / len(inc)
+        assert abs(got[m] - ref) < 1e-9

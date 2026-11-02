@@ -36,7 +36,8 @@ class DCTMixtureStudent(MixtureStudent):
 
     ``intervals``: dicts with ``sigma_start``, ``mean_gap`` and ``log_lamref`` (list of n_bands)."""
 
-    def __init__(self, config_name, intervals, n_components=8, head_width=512, embed_dim=64, n_bands=144):
+    def __init__(self, config_name, intervals, n_components=8, head_width=512, embed_dim=64, n_bands=144,
+                 learn_weights=False):
         ivs = [dict(iv, log_vref=float(sum(iv["log_lamref"]) / len(iv["log_lamref"]))) for iv in intervals]
         super().__init__(config_name, ivs, n_components=n_components, head_width=head_width, embed_dim=embed_dim)
         self.n_bands = int(n_bands)
@@ -46,17 +47,23 @@ class DCTMixtureStudent(MixtureStudent):
         nn.init.zeros_(last.weight)
         nn.init.zeros_(last.bias)
         self.head[-1] = last
+        self.learn_weights = bool(learn_weights)
+        if self.learn_weights:              # ablation: learned global weights (zero-init -> uniform at the start)
+            self.head_logits = nn.Linear(head_width, self.K)
+            nn.init.zeros_(self.head_logits.weight)
+            nn.init.zeros_(self.head_logits.bias)
         self.register_buffer("log_lamref", torch.tensor([iv["log_lamref"] for iv in intervals],
                                                         dtype=torch.float32))                  # (nI, n_bands)
         self.intervals = [dict(iv) for iv in ivs]
 
     def arch(self):
-        return dict(super().arch(), n_bands=self.n_bands, family="dct")
+        return dict(super().arch(), n_bands=self.n_bands, family="dct", learn_weights=self.learn_weights)
 
     @classmethod
     def from_arch(cls, arch):
         return cls(arch["config_name"], arch["intervals"], n_components=arch["n_components"],
-                   head_width=arch["head_width"], embed_dim=arch["embed_dim"], n_bands=arch["n_bands"])
+                   head_width=arch["head_width"], embed_dim=arch["embed_dim"], n_bands=arch["n_bands"],
+                   learn_weights=arch.get("learn_weights", False))
 
     def forward(self, x, j):
         B = x.shape[0]
@@ -68,15 +75,18 @@ class DCTMixtureStudent(MixtureStudent):
         h = self.net(x, self.sigma_start[j])                                    # (B, 3K, H, W)
         feat = self._feat.float().mean((2, 3))
         self._feat = None
-        delta = self.head(torch.cat([feat, self.embed(j)], 1)).float().view(B, self.K, self.n_bands)
+        hidden = self.head[:-1](torch.cat([feat, self.embed(j)], 1))
+        delta = self.head[-1](hidden).float().view(B, self.K, self.n_bands)
         means = x[:, None] + self.mean_gap[j].view(B, 1, 1, 1, 1) * h.float().view(B, self.K, *self.image_shape)
         loglam = self.log_lamref[j][:, None, :] + LOGV_BOUND * torch.tanh(delta / LOGV_BOUND)
-        logits = torch.zeros((B, self.K), device=x.device)
+        logits = (self.head_logits(hidden).float() if self.learn_weights
+                  else torch.zeros((B, self.K), device=x.device))
         return logits, means, loglam
 
 
-def dct_standardized_nll(z, x, means, loglam, log_lamref, basis):
-    """Per-dimension ``-log q(z | x)`` with fixed weights 1/K in standardised coefficient coordinates.
+def dct_standardized_nll(z, x, means, loglam, log_lamref, basis, logits=None):
+    """Per-dimension ``-log q(z | x)`` in standardised coefficient coordinates; weights 1/K, or
+    ``softmax(logits)`` (Bt, K) when given.
 
     ``z`` (Bt, M, d) targets, ``x`` (Bt, d) start states, ``means`` (Bt, K, d), ``loglam``
     (Bt, K, n_bands), ``log_lamref`` (Bt, n_bands) -> (Bt, M).  Equals
@@ -95,5 +105,7 @@ def dct_standardized_nll(z, x, means, loglam, log_lamref, basis):
         bs = basis.band_sum((dev * dev).reshape(Bt * M, d)).reshape(Bt, M, -1)
         quad = (bs * torch.exp(-loglam_std[:, k, None, :])).sum(-1)
         comps.append(-0.5 * (d * LOG2PI + logdet[:, k, None] + quad))
-    lq = torch.logsumexp(torch.stack(comps, -1), -1) - math.log(K)
+    lw = (torch.full((Bt, K), -math.log(K), dtype=z.dtype, device=z.device) if logits is None
+          else torch.log_softmax(logits.to(z.dtype), -1))
+    lq = torch.logsumexp(torch.stack(comps, -1) + lw[:, None, :], -1)
     return -lq / d

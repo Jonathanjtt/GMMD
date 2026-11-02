@@ -146,3 +146,33 @@ student - D(K = 1, cost-corrected, post-hoc as in the pilot). Cluster bootstrap 
 
 **Instrumentation.** The standalone sampler must report exactly 10 network evaluations and 10 mixture draws per
 image, 0 teacher score evaluations, 0 teachers constructed, 0 IBW or Fisher iterations, no gradients.
+
+---
+
+# Addendum B (2026-11-02, before any fine-tuning): content-space objective at the high-noise steps
+
+Motivation (post-hoc diagnostics, student_report.md): the DCT endpoint student's dark collapses come from dead
+mixture components drawn under FIXED weights; with them masked it still lacks global diversity (brightness SD
+x0.70 of the teacher's), set at j0-j3, where the raw-state likelihood carries ~1e-6 of its variance in content.
+User chose (2026-11-02) to try a denoised-space (content) objective at j0-j3.
+
+**Runs** (`gmmd/exp6/finetune_den.py`), both from `student/dct_endpoints/ckpt_best.pt` (EMA), both with a new
+zero-initialised logits head (LEARNED weights, uniform at the start), identical data order and draws (seed 0),
+2,000 steps, exp5's learning rates (trunk 2e-5, head incl. logits 2e-4), warm-up 100, cosine to 0.1, EMA 0.999,
+clip 1, TF32; the FINAL EMA weights are evaluated (no checkpoint selection):
+* `lw` (control): raw-space standardised NLL only (alpha = 0) -> isolates the effect of learned weights;
+* `lw_den`: + alpha = 1 x content likelihood at j0-j3 (pairs with j <= 3).
+
+**Content likelihood.** Targets y = fp32 teacher Tweedie denoiser of each training endpoint at its end-state time
+(train endpoints E = 4 at j0-j3; val reference set A for monitoring). Student component k's implied clean image
+x0_k = x + sigma_t^2 h_k (from its mean). L_den = -(1/n_inc) log sum_k pi_k N(y; x0_k, nu_j) over the DCT
+coefficients of radial bands 0-11 of every channel (19,440 of 196,608; above band 11 the teacher's denoised states
+at j0-j3 are dominated by amplified score error -- per-coefficient spread ~1.8 at j0 in the top band), nu_j,b =
+median over training pairs of the endpoints' unbiased spread of y in band b (fixed).
+
+**Endpoints.** Primary: FID(lw_den) - FID(lw), n = 1,024, exp5's protocol and seeds, paired bootstrap:
+the content term helps if CI upper < 0. Secondary: FID(lw_den) and FID(lw) vs exp5's isotropic endpoint student
+(74.3) and the original DCT student (88.8); near-black count; chain diversity per boundary
+(`gmmd/exp6/diag_diversity.py`: brightness SD and low-frequency dispersion ratios to the teacher); learned weight
+entropy at j0-j3. One seed each; 1,024 images (extend both to 5,120 if |FID(lw_den) - FID(lw)| < 5 or the CI
+contains 0).
