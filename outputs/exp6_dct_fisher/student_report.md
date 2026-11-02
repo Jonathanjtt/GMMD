@@ -88,3 +88,27 @@ highest precision of all students (above the teacher's) and no collapse, but too
 (and 49 black images). Reading: the dark collapse is a fixed-weight artefact; the remaining gap is a lack of
 global diversity in the composed chain, although each step's band variances match the teacher's at the
 teacher's own states (an accumulation effect, not yet localised).
+
+**Where the chain loses (or gains) global diversity** (`gmmd/exp6/diag_diversity.py`,
+`pilot/diag_chain_diversity.json`; POST-HOC). Teacher: 76 cached trajectories (final step: exp4's 1,024 images);
+students: 256 chains each, same x_T. Tweedie-denoised states at each boundary; ratio student / teacher of the
+SD over images of global brightness, and of the low-frequency (radial bands 0–2) dispersion:
+
+| boundary (start of interval) | 1 | 2 | 3 | 4 | 5 | 6–9 | final |
+|---|---|---|---|---|---|---|---|
+| sigma | 122 | 43 | 15 | 5.3 | 1.9 | 0.65–0.03 | 0 |
+| teacher brightness SD | 0.074 | 0.102 | 0.111 | 0.119 | 0.119 | 0.119 | 0.120 |
+| DCT, active component only at j0–j2: brightness / low-freq | ×0.90 / ×0.92 | ×0.81 / ×0.86 | ×0.74 / ×0.76 | ×0.71 / ×0.73 | ×0.71 / ×0.71 | ×0.71 / ×0.71 | ×0.70 / ×0.69 |
+| DCT student (fixed weights) | ×2.47 / ×1.51 | ×1.75 / ×1.22 | ×1.49 / ×0.99 | ×1.32 / ×0.89 | ×1.31 / ×0.86 | ×1.30 / ×0.84 | ×1.29 / ×0.82 |
+| exp5 isotropic student | ×1.69 / ×1.17 | ×1.30 / ×1.03 | ×1.26 / ×0.93 | ×1.17 / ×0.83 | ×1.16 / ×0.80 | ×1.15 / ×0.78 | ×1.14 / ×0.76 |
+
+Mean brightness at the final step: teacher 0.42, iso 0.36, DCT 0.25, masked DCT 0.37.
+* Global diversity is decided in the first four steps (the teacher's brightness spread is complete by
+  sigma ≈ 5, boundary 4) and never recovered afterwards by any student.
+* The masked DCT student under-produces it from the first step on (×0.90 → ×0.71 over j0–j3); the students
+  that keep drawing low-responsibility components over-produce brightness spread (×1.14–2.47), partly as dark
+  drift. So the remaining FID gap is set at j0–j3, where the per-step raw-space likelihood is blind: at j0 the
+  image content is ~10⁻⁶ of the state's variance (sigma² ≈ 1.5 × 10⁴ vs a brightness variance ~10⁻²), so matching
+  the teacher kernel's band variances to 1 % says nothing about the content diversity it carries. The local
+  metric that looks at denoised content (DINOv2 on Tweedie-denoised states) did flag j0–j1 (0.12 / 0.20 vs
+  0.07 / 0.03 for the isotropic student).
