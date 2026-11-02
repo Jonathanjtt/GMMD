@@ -102,16 +102,18 @@ def _gen_dir(cfg, name):
     return C.out_dir(cfg) / "generation" / name
 
 
-def stage_generate(cfg, a):
+def stage_generate(cfg, a, sampler=None, name=None):
     from gmmd import fid as FID
     c5 = C.cfg5(cfg)
     gc = c5["generation"]
     ch = int(gc["chunk"])
-    if a.ckpt_tag:
-        name = f"student_{a.ckpt_tag}"
+    if sampler is not None:
+        S = sampler
+    elif a.ckpt_tag:
+        name = name or f"student_{a.ckpt_tag}"
         S = DCTStudentSampler(C.out_dir(cfg) / "student" / a.ckpt_tag / f"ckpt_{a.which}.pt", device=a.device)
     else:
-        name = f"exp5_student_{a.exp5_tag}"
+        name = name or f"exp5_student_{a.exp5_tag}"
         S = StudentSampler(C5.out_dir(c5) / "student" / a.exp5_tag / f"ckpt_{a.which}.pt", device=a.device)
     root = _gen_dir(cfg, name)
     root.mkdir(parents=True, exist_ok=True)

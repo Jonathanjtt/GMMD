@@ -62,3 +62,29 @@ teacher's better.
 1. Hybrid samplers (DCT student at some interval blocks, isotropic elsewhere; same x_T and draws): ~20 min GPU
    for 8 hybrids x 1,024 images + FID — shows whether swapping only j0–j2 removes the collapse.
 2. Fixed-weight isotropic endpoint student (~2 GPU-h): separates "family" from "fixed weights".
+
+## POST-HOC diagnostics (2026-11-02, after the result; not preregistered) — `gmmd/exp6/diag_components.py`
+**Dead components.** Posterior responsibilities of each student's components for the 64 held-out fp32 teacher
+rollouts (test 4–7, `pilot/diag_component_responsibilities.json`): at j0 one component explains 100 % of the
+teacher's samples in BOTH students (DCT comp 7; iso comp 7), at j1 one explains 92–95 %, at j2 one 92–99 %; at j3
+the responsibility spreads over 3–4 components. The other components receive no training signal at high noise
+and their means drift (DCT comp 2 mean pixel value −1.56 at j0, comp 6 −0.65). With FIXED weights they are drawn
+7/8 of the time at j0–j2; the isotropic student LEARNED to give its active component 0.51 (j0) and its darkest
+component 0.05, so it draws dead components ~50–75 % of the time but rarely the darkest.
+
+**Masking them removes the collapse but not the gap** (`fid_n1024_diag_components.json`, same x_T and draws):
+
+| 1,024 images | FID | P | R | brightness SD | near-black |
+|---|---|---|---|---|---|
+| DCT student | 88.8 | 0.771 | 0.033 | 0.142 | 170 |
+| DCT, comps 2 & 6 never drawn at j0–j1 | 83.2 | 0.821 | 0.020 | 0.106 | 6 |
+| DCT, only the active component at j0–j2 | 82.3 | 0.836 | 0.011 | 0.083 | 0 |
+| exp5 isotropic student | 74.3 | 0.660 | 0.017 | 0.126 | 49 |
+| teacher | 22.6 | 0.769 | 0.464 | 0.120 | 1 |
+
+Paired: DCT − masked(j0–j2) [+5.0, +8.9]; masked(j0–j2) − iso [+7.4, +11.0]. Masked, the DCT student has the
+highest precision of all students (above the teacher's) and no collapse, but too little diversity: brightness SD
+0.083 vs the teacher's 0.120. The isotropic student's low-weight "dead" components inject brightness variety
+(and 49 black images). Reading: the dark collapse is a fixed-weight artefact; the remaining gap is a lack of
+global diversity in the composed chain, although each step's band variances match the teacher's at the
+teacher's own states (an accumulation effect, not yet localised).
