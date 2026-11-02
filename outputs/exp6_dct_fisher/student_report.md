@@ -112,3 +112,42 @@ Mean brightness at the final step: teacher 0.42, iso 0.36, DCT 0.25, masked DCT 
   the teacher kernel's band variances to 1 % says nothing about the content diversity it carries. The local
   metric that looks at denoised content (DINOv2 on Tweedie-denoised states) did flag j0–j1 (0.12 / 0.20 vs
   0.07 / 0.03 for the isotropic student).
+
+---
+
+# Addendum B result (2026-11-02): content-space objective at j0–j3 (preregistered, d75ecda)
+
+Two fine-tunes of the DCT endpoint student (2,000 steps, learned weights, identical data and draws): `lw` (raw
+likelihood only) and `lw_den` (+ content likelihood of the teacher-denoised endpoints at j0–j3, radial bands
+0–11). `fid_n1024_den.json`, `pilot/diag_chain_diversity_den.json`.
+
+**Primary (preregistered): FID(lw_den) − FID(lw) = −10.8 [−15.4, −8.4] → the content term helps, conclusive.**
+
+| 1,024 images | FID | P | R | mean brightness ± SD over images | Laplacian RMS | near-black |
+|---|---|---|---|---|---|---|
+| teacher | 22.6 | 0.769 | 0.464 | 0.418 ± 0.120 | 0.089 | 1 |
+| ancestral, 20 steps | 69.1 | 0.743 | 0.018 | 0.410 ± 0.104 | 0.023 | 1 |
+| exp5 isotropic endpoint student | 74.3 | 0.660 | 0.017 | 0.362 ± 0.126 | 0.076 | 49 |
+| **DCT + learned weights + content term (`lw_den`)** | **83.3** | 0.812 | 0.009 | **0.403 ± 0.136** | 0.054 | **11** |
+| DCT endpoint student (fixed weights) | 88.8 | 0.771 | 0.033 | 0.263 ± 0.142 | 0.051 | 170 |
+| DCT + learned weights only (`lw`) | 94.0 | 0.733 | 0.038 | 0.275 ± 0.152 | 0.045 | 156 |
+
+Paired: lw_den − original DCT [−8.3, −3.9]; lw − original DCT [+3.1, +8.7]; lw_den − isotropic [+8.1, +12.0];
+lw_den − ancestral-20 [+12.6, +17.2].
+
+Chain diversity (brightness SD / low-frequency dispersion vs the teacher's, boundary 1 → final):
+lw_den ×1.34 → ×1.03 / ×0.94 → ×0.75, mean brightness 0.39–0.41 (teacher 0.42); lw ×3.12 → ×1.56 / ×1.84 → ×1.00,
+mean 0.27–0.29; isotropic ×1.69 → ×1.14 / ×1.17 → ×0.76, mean 0.36.
+
+**Reading.**
+* The content term does what it was meant to: the dark collapse is gone (11 near-black vs 156–170), mean
+  brightness and its spread over images match the teacher's (0.403 ± 0.136 vs 0.418 ± 0.120; chain ratio ×1.03),
+  and FID improves by 11 over the same fine-tune without it.
+* Learned weights alone (2,000 steps) do NOT fix the collapse: the weight entropy only falls from 2.08 to 1.84
+  (1.66 with the content term), dead components keep being drawn, and FID gets worse (94.0). The raw likelihood
+  gives the weights of dead components almost no gradient; the content term does.
+* lw_den is still 9–10 FID behind exp5's isotropic endpoint student. What remains: little fine detail
+  (Laplacian 0.054 vs 0.076 isotropic, 0.089 teacher) and low recall (0.009); low-frequency structure dispersion
+  is ×0.75 of the teacher's for both students. Fine detail is made at the late steps (j6–j9), where the local
+  evaluation already showed the DCT student better in likelihood but worse on DINOv2 (0.13–0.32 vs 0.08–0.18) and
+  detail ratio than the isotropic student.

@@ -87,14 +87,14 @@ def main(argv=None):
     C.log(f"teacher: {len(T[1])} trajectories")
 
     seeds = list(range(1_000_000, 1_000_000 + a.n))
-    def make(spec):
+    def make_sampler(spec):
         kind, tag = spec.split(":")
         if kind == "exp5":
             return StudentSampler(C5.out_dir(c5) / "student" / tag / "ckpt_best.pt", device=dev)
         if kind == "mask":
             return MaskedDCTSampler(C.out_dir(cfg) / "student" / tag / "ckpt_best.pt", device=dev, excl=MASK_ACTIVE)
         return DCTStudentSampler(C.out_dir(cfg) / "student" / tag / "ckpt_best.pt", device=dev)
-    samplers = {s: (lambda s=s: make(s)) for s in a.students}
+    samplers = {s: (lambda s=s: make_sampler(s)) for s in a.students}
     for name, make in samplers.items():
         S = make()
         out, rec = S.sample(seeds, batch_size=64, keep_intermediates=True)

@@ -125,9 +125,13 @@ CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 
 - Not separated: family vs fixed weights. Offered follow-ups: hybrid samplers (~20 min GPU), fixed-weight
   isotropic endpoint student (~2 GPU-h). Nothing is running.
 
-## Addendum B: content-space objective at j0-j3 (user chose direction 1 on 2026-11-02) -- RUNNING
+## Addendum B: content-space objective at j0-j3 (user chose direction 1 on 2026-11-02) -- DONE 14:31 UTC
 - Prereg addendum B committed before fine-tuning (d75ecda); code + tests 17/17.
 - tmux `exp6-den` (`run/exp6_den.sh`, started 13:26 UTC): fine-tune lw (learned weights, alpha 0) and lw_den
   (+ content likelihood, alpha 1), 2,000 steps each from dct_endpoints -> 1,024 images each -> FID n1024_den
   -> (5,120 extension if inconclusive) -> chain diversity. ETA ~14:40-15:00 UTC. Log run/logs/exp6_den.log.
 - If interrupted: rerun `bash run/exp6_den.sh` (finished fine-tunes and image chunks are skipped).
+- Result (student_report.md): content term helps, conclusive: lw_den 83.3 vs lw 94.0 ([-15.4, -8.4]); collapse
+  gone (11 near-black), brightness mean/spread = teacher's; learned weights alone do not help (94.0, 156 black).
+  Still 9-10 FID behind exp5's isotropic student (74.3): less fine detail (Laplacian 0.054 vs 0.076), low recall.
+  Nothing is running.
