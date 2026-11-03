@@ -30,3 +30,11 @@ outputs/**/*.npz
 # Exp5's duplicated review checkout and broad local filesystem inventory are local only.
 outputs/exp6_latent_feasibility/review/
 outputs/exp6_latent_feasibility/cache_search_paths.txt
+
+# Exp6 teacher expansion: resumable state and large grids remain local.
+outputs/exp6_teacher_expansion_n1024/state/
+outputs/exp6_teacher_expansion_n1024/progress/
+outputs/exp6_teacher_expansion_n1024/locks/
+outputs/exp6_teacher_expansion_n1024/samples/*.png
+!outputs/exp6_teacher_expansion_n1024/samples/batch1000064_1000067.png
+!outputs/exp6_teacher_expansion_n1024/samples/batch1000064_1000067.npz

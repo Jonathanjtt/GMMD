@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-11-03T04:51:07.747374+00:00",
+  "pilot_job": "21715354",
+  "pilot_n": 4,
+  "prior_bank_n": 64,
+  "available_total": 68,
+  "passed": true,
+  "checks": [
+    "Completed full 2000-step job with exit0 and empty stderr",
+    "Expected uint8 shape and distinct prior seeds",
+    "No byte-identical duplicate among all 68 images",
+    "Finite final-state range; fp32/TF32 off and EMA enabled",
+    "Visually inspected every pilot image: coherent faces, visible facial detail, no blank/noise output"
+  ],
+  "sampling_s": 182.81765628326684,
+  "seconds_per_image": 45.70441407081671,
+  "gpu": "NVIDIA H200",
+  "peak_cuda_gib": 1.4289612770080566,
+  "original_bank_summary": {
+    "n": 64,
+    "rgb_mean": [
+      0.5042139230989944,
+      0.40346983086829097,
+      0.3494895682615392
+    ],
+    "mean_luminance": 0.42743856450810147,
+    "mean_image_contrast": 0.2499973659116267,
+    "mean_absolute_luminance_gradient": 0.02493164325976637,
+    "min_image_std": 0.19723173565922275
+  },
+  "new_pilot_summary": {
+    "n": 4,
+    "rgb_mean": [
+      0.5024076573988416,
+      0.39347460877657564,
+      0.3285818660960957
+    ],
+    "mean_luminance": 0.4186478176490933,
+    "mean_image_contrast": 0.25257977541747756,
+    "mean_absolute_luminance_gradient": 0.024961910307934446,
+    "min_image_std": 0.25195723075587684
+  },
+  "limitations": "Four images validate the implementation and provide a timing/visual pilot; these are not FID or distributional-quality estimates. Batch64 timing must be measured separately."
+}

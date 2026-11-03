@@ -1,0 +1,28 @@
+{
+  "target_total": 1024,
+  "reused_images": 64,
+  "new_images": 960,
+  "prior_seed_base": 1000000,
+  "pilot_bank": "/scratch/jt4994/GMMD/outputs/exp6_latent_feasibility/teacher_images.npz",
+  "pilot_bank_sha256": "1c4c980a5da5bb335d4c06531b9ac03b530c329deec560f4c8f22cf3d627c9af",
+  "checkpoint": "/scratch/jt4994/GMMD/data/checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+  "checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424",
+  "config": "ve/celebahq_256_ncsnpp_continuous",
+  "steps": 2000,
+  "use_ema": true,
+  "predictor": "reverse_diffusion",
+  "corrector": "none",
+  "noise_removal": true,
+  "precision": "fp32; TF32 disabled",
+  "stage_boundaries": [
+    0,
+    800,
+    840,
+    2000
+  ],
+  "noise_seed_rule": "gmmd.pipeline.stage_seed(prior_seed, prefix/segment/suffix)",
+  "prior": "CPU generator per prior_seed; sigma_max * standard normal",
+  "uint8_rule": "clip(final_predictor_mean * 255, 0, 255).astype(uint8), NHWC",
+  "pipeline_source_commit": "16b14f9caea49d4d2512dd1be6f122526cffed33",
+  "split_rule": "Fresh val128/test128 from new images only; all original 64 are in train768; seed 20261103"
+}
