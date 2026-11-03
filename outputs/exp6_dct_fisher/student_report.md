@@ -151,3 +151,35 @@ mean 0.27–0.29; isotropic ×1.69 → ×1.14 / ×1.17 → ×0.76, mean 0.36.
   is ×0.75 of the teacher's for both students. Fine detail is made at the late steps (j6–j9), where the local
   evaluation already showed the DCT student better in likelihood but worse on DINOv2 (0.13–0.32 vs 0.08–0.18) and
   detail ratio than the isotropic student.
+
+---
+
+# Post-hoc C (2026-11-03): hybrid samplers lw_den × isotropic — reading fixed before generation
+
+POST-HOC, user-approved diagnostic of the remaining gap G = FID(lw_den) − FID(isotropic) = 83.3 − 74.3 = 8.9.
+`gmmd/exp6/diag_hybrid.py`: the standalone loop with exp5's isotropic endpoint student at the intervals where
+mask[j] = 1 and lw_den elsewhere; same x_T, components and noise streams as both students (mask 0000000000 /
+1111111111 reproduce their images bit-for-bit, checked on 64 images: max |Δ| = 0). 1,024 images each, FID with
+exp5's protocol, paired bootstrap (tag `n1024_hybrid`).
+
+Final-image spectrum before the run (512 images, power / teacher; band groups 0–2 global, 3–11 structure,
+12–23 mid detail, 24–47 fine detail): isotropic ×0.43 / 0.18 / 0.34 / **1.13**; lw_den ×0.54 / 0.25 / 0.28 /
+**0.44**; original DCT ×0.36 / 0.22 / 0.25 / 0.38; ancestral-20 ×0.55 / 0.23 / 0.11 / 0.03. Working hypothesis:
+the late DCT transitions match the teacher's band variances at the teacher's states (~1.0), but the chain's own
+states are smoother, so the final images lack fine detail; the isotropic student's over-dispersed late noise
+(j9 high bands ×1.70) compensates.
+
+| hybrid | mask (j0…j9; 1 = isotropic) | question |
+|---|---|---|
+| late-iso | 0000001111 | does the isotropic late block (j6–j9) close the gap? |
+| early-iso | 1111110000 | does the isotropic early block (j0–j5) close it? |
+| content-iso | 1111000000 | the intervals of the content term (j0–j3) only |
+| last-iso | 0000000001 | the final draw only |
+
+Readings (fixed now):
+* **Late steps carry the gap** if FID(late-iso) ≤ 74.3 + G/3 = 77.3 and FID(early-iso) ≥ 83.3 − G/3 = 80.3;
+  **early steps carry it** if the reverse; otherwise (both between) the gap is split between the blocks.
+* last-iso recovering ≥ G/2 (FID ≤ 78.8) → the final draw's noise alone is the main detail source.
+* A hybrid worse than both students (lw_den's paired CI excludes it) → swapping networks mid-chain itself hurts
+  (each network sees states from the other's chain); the blocks are then not read as additive.
+* Spectrum (`pilot/diag_hybrid_spectrum.json`): whether the fine-detail power ratio follows the late block.
