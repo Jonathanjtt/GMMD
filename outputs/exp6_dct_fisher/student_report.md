@@ -183,3 +183,41 @@ Readings (fixed now):
 * A hybrid worse than both students (lw_den's paired CI excludes it) → swapping networks mid-chain itself hurts
   (each network sees states from the other's chain); the blocks are then not read as additive.
 * Spectrum (`pilot/diag_hybrid_spectrum.json`): whether the fine-detail power ratio follows the late block.
+
+## Post-hoc C result (2026-11-03): the gap is in the late block; lw_den early + isotropic late beats both
+
+`fid_n1024_hybrid.json`, `pilot/diag_hybrid_spectrum.json` (1,024 images; same seeds as every exp5/exp6 FID).
+
+| sampler (j0–j5 / j6–j9) | mask | FID | P | R | near-black | mean brightness | Laplacian | fine-detail power / teacher |
+|---|---|---|---|---|---|---|---|---|
+| isotropic / isotropic (exp5 student) | 1111111111 | 74.3 | 0.660 | 0.017 | 49 | 0.362 | 0.076 | ×1.14 |
+| lw_den / lw_den | 0000000000 | 83.3 | 0.812 | 0.009 | 11 | 0.403 | 0.054 | ×0.44 |
+| **lw_den / isotropic** (late-iso) | 0000001111 | **65.8** | 0.720 | 0.036 | 11 | 0.402 | 0.072 | ×1.00 |
+| isotropic / lw_den (early-iso) | 1111110000 | 82.9 | 0.840 | 0.012 | 47 | 0.363 | 0.057 | ×0.51 |
+| isotropic j0–3, lw_den j4–9 (content-iso) | 1111000000 | 85.1 | 0.864 | 0.003 | 42 | 0.366 | 0.055 | ×0.46 |
+| lw_den, isotropic at j9 only (last-iso) | 0000000001 | 80.8 | 0.784 | 0.010 | 11 | 0.403 | 0.061 | ×0.65 |
+
+Paired 95% CIs: isotropic − late-iso [+5.3, +9.2]; lw_den − late-iso [+16.4, +18.2]; lw_den − early-iso
+[−0.5, +3.3]; lw_den − content-iso [−3.2, +0.5]; lw_den − last-iso [+2.3, +2.7]. (Ancestral-20: 69.1 in
+`fid_n1024_den.json`, same images/seeds; no paired CI against late-iso was computed.)
+
+**Readings (rules fixed above).**
+* **Late steps carry the gap** (late-iso 65.8 ≤ 77.3 and early-iso 82.9 ≥ 80.3). As a 2 × 2 factorial: replacing
+  lw_den's late block by the isotropic one gains 17.5 FID after lw_den's early block and 8.6 after the isotropic
+  early block; replacing the early block changes nothing after lw_den's late block (−0.4) but lw_den's early
+  block is 8.5 FID better than the isotropic one before the isotropic late block.
+* The two blocks control different things: near-black collapses and mean brightness follow the EARLY block
+  (11 / 0.40 with lw_den early, 42–49 / 0.36 with isotropic early); fine-detail power and the Laplacian follow
+  the LATE block (×1.00 / 0.072 with isotropic late, ×0.44–0.51 / 0.054–0.057 with lw_den late).
+* The final draw alone is not the main detail source: last-iso recovers 2.5 of G = 8.9 (< G/2) and lifts
+  fine-detail power only to ×0.65; j6–j8 matter.
+* Swapping networks mid-chain does not hurt by itself: no hybrid is worse than both students (content-iso vs
+  lw_den CI includes 0).
+* So the DCT student's remaining deficit is that its late transitions under-produce fine detail in the final
+  images (×0.44 power), although their band variances match the teacher's at the teacher's states (local
+  evaluation, ~1.0). Not separated yet: (a) the late chain states are already smoother than the teacher's,
+  or (b) the late component MEANS are over-smoothed at fine scales, which band-matched noise does not
+  compensate while the isotropic student's extra high-frequency noise does (its late band variances ×1.03–1.08
+  at j6–j8, ×1.70 at j9).
+* late-iso (65.8) is the best 10-evaluation sampler so far, but it was selected among four hybrids on the same
+  1,024-image evaluation set, uses two networks, and is a diagnostic, not a preregistered method.

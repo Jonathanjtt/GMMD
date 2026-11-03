@@ -135,3 +135,12 @@ CUDA_VISIBLE_DEVICES=0` in every command). GPU 0 also hosts another user's idle 
   gone (11 near-black), brightness mean/spread = teacher's; learned weights alone do not help (94.0, 156 black).
   Still 9-10 FID behind exp5's isotropic student (74.3): less fine detail (Laplacian 0.054 vs 0.076), low recall.
   Nothing is running.
+
+## Post-hoc C: hybrid samplers lw_den x isotropic (user approved 2026-11-03) -- DONE 08:52
+- Readings fixed in student_report.md before generation (68873a3). `gmmd/exp6/diag_hybrid.py`; extremes reproduce
+  both students bit-for-bit.
+- tmux `exp6-hybrid` (`run/exp6_hybrid.sh`, started 08:33 local): 4 hybrids x 1,024 images -> FID n1024_hybrid ->
+  spectrum. ETA ~25 min. Log run/logs/exp6_hybrid.log. If interrupted: rerun the script (chunks are skipped).
+- Result (student_report.md): the gap is in the late block. lw_den j0-5 + isotropic j6-9 = FID 65.8 (better than
+  isotropic 74.3 [+5.3, +9.2] and lw_den 83.3); isotropic j0-5 + lw_den j6-9 = 82.9. Collapse/brightness follow
+  the early block, fine detail (lw_den late x0.44 of teacher power) the late block. Nothing is running.
