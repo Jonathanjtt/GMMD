@@ -1,5 +1,21 @@
 # Exp6 continuation — 13 November 2026
 
+## Latest continuation: native VQ local covariance
+
+The user chose to keep frozen VQ f4 and **avoid PCA** for the next pilot.
+Code and CPU fits are now in
+`outputs/exp6_vq_local_covariance_n1024/` (see its README and execution JSON).
+The native diagonal K16 GMM is reused unchanged except for shared local
+correlations within 4x4 / 8x8 latent blocks. All 12,288 coordinates and all
+component marginal variances are retained. CPU fits are complete; GPU smoke
+and evaluation status must be checked in the execution file and scheduler.
+No new teacher generation, encoding or student training is needed.
+Four new scientific sampler checks passed. A larger neural density model is
+a possible later experiment; none has been trained. Do not confuse this new
+pilot's status with the completed study described below.
+
+## Completed data/covariance study
+
 The teacher expansion is complete: **1,024 images**, split into
 training768 / validation128 / test128. The exact original64 images are
 retained. Read [the current conclusions](outputs/exp6_data_covariance_n1024/INTERPRETATION.md)

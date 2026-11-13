@@ -1,0 +1,25 @@
+{
+  "status": "cpu_fits_complete_gpu_pending",
+  "smoke_job": 22940461,
+  "full_job": 22940487,
+  "full_dependency": "afterok:22940461",
+  "partition": "l40s_courant",
+  "gpu": "l40s",
+  "cpus": 4,
+  "host_memory": "24G",
+  "smoke_time_limit": "5min",
+  "full_time_limit": "20min",
+  "cancelled_before_start": [
+    22939872,
+    22940078,
+    22940172,
+    22940181
+  ],
+  "cancelled_reason": "Unstarted L40S jobs were replaced with smaller requests; unstarted RTX replacements blocked by partition quota and replaced with valid L40S requests",
+  "cpu_checks": "4 passed in 13.14s",
+  "teacher_images_regenerated": 0,
+  "student_training": false,
+  "cpu_fits_complete": true,
+  "block4_fit_s": 11.209144676002325,
+  "block8_fit_s": 3.2092397469969
+}
