@@ -35,7 +35,7 @@ def report(out):
           decode_gpu_ms=np.mean([x['costs_ms']['decode_gpu'] for x in runs]),
           draw_cpu_ms=np.mean([x['costs_ms']['draw_cpu'] for x in runs])))
     with (directory/'results.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");writer.writeheader();writer.writerows(rows)
     lookup={r['method']:r for r in rows}
 
     fig,axes=plt.subplots(1,2,figsize=(10,3.6))
@@ -88,7 +88,7 @@ def report(out):
         directory/'reconstruction_examples.png',['Teacher','Native VQ f4','PCA16 (train768)','PCA64 (train768)'])
 
     lines=['# Exp6 continuation: more teacher data and richer covariance','',
-      'All 1,024 teacher images were recovered and audited; no teacher was regenerated. '
+      'The earlier teacher expansion is complete: its 1,024-image bank was audited. No teacher samples were regenerated in this continuation. '
       'The exact original64 codes/features were reused. Training768 / validation128 / test128 are disjoint.','',
       'The VQ size curves keep PCA16 and K=4 fixed. Spherical, diagonal and full covariance are matched '
       'at each training size. K=1 is a validation control. Full covariance is restricted to PCA dimensions ≤64.','',

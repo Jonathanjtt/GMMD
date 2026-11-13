@@ -37,7 +37,7 @@
   "final_source_sha256": {
     "gmmd/experiments/latent_bank.py": "9c86a9c9f769946c30fa46fccbbd8f7967256f1f2490fe71ca3c33350c4fc115",
     "gmmd/experiments/latent_data_covariance.py": "49fcdc5d59e842df5b09d2820193d6f740bcea81fdb6017884e270af3aa3c91b",
-    "gmmd/experiments/latent_data_report.py": "c90ae0b8637eee88680363bdd55158fb83226270ac5dc8b21d4b47020288c6e1",
+    "gmmd/experiments/latent_data_report.py": "51f00cedf17bc8a5a6d6e9498842a69d49ff3edcec498cc4f85d84509e9de5d7",
     "run/exp6_data_covariance.sbatch": "88bbaddf95e1044b0fb25ff73f913d809d8e9372c551cc061fe8be0df79dd014",
     "run/verify_exp6_data_covariance.py": "8fb91ab0ec0c76705ef008c39a54c0ae93e6aef042079aab91eb83d2ffab3d43",
     "tests/test_latent_data_covariance.py": "52e30ca37fd91a03b975cd9d1d505f8cbea0f487eba2b394351905057edb5d35"

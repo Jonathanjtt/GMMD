@@ -1,6 +1,6 @@
 # Exp6 continuation: more teacher data and richer covariance
 
-All 1,024 teacher images were recovered and audited; no teacher was regenerated. The exact original64 codes/features were reused. Training768 / validation128 / test128 are disjoint.
+The earlier teacher expansion is complete: its 1,024-image bank was audited. No teacher samples were regenerated in this continuation. The exact original64 codes/features were reused. Training768 / validation128 / test128 are disjoint.
 
 The VQ size curves keep PCA16 and K=4 fixed. Spherical, diagonal and full covariance are matched at each training size. K=1 is a validation control. Full covariance is restricted to PCA dimensions ≤64.
 
