@@ -18,10 +18,28 @@ import numpy as np
 from gmmd import diagnostics as D
 from gmmd.experiments import latent_bank as B
 from gmmd.experiments.latent_data_covariance import Engine, read_npz
-from gmmd.experiments.latent_feasibility import ROOT, mosaic, sha, stats
+from gmmd.experiments.latent_feasibility import ROOT, sha, stats
 
 OUT = ROOT / 'outputs/exp6_vq_local_covariance_n1024'
 BASE = 'vq_f4_n768_r0_diag_k16'
+
+
+def mosaic(rows, path, labels):
+    """Put short row descriptions above images rather than overlapping y labels."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    n=len(rows[0])
+    fig,axes=plt.subplots(len(rows),n,figsize=(2*n,2.35*len(rows)),squeeze=False)
+    for r,(images,label) in enumerate(zip(rows,labels)):
+        for c,im in enumerate(images):
+            axes[r,c].imshow(np.clip(im.transpose(1,2,0),0,1))
+            axes[r,c].set_axis_off()
+        axes[r,0].set_title(label,loc='left',fontsize=11,pad=8)
+    fig.subplots_adjust(left=.01,right=.995,bottom=.01,top=.94,wspace=.025,hspace=.25)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    fig.savefig(path,dpi=160)
+    plt.close(fig)
 
 
 def spatial_blocks(shape, side):
@@ -321,7 +339,7 @@ def report(out, source):
         lines.append(f"| {name} | {np.mean([r['costs_ms']['draw_cpu'] for r in runs]):.3f} | "
                      f"{np.mean([r['costs_ms']['decode_gpu'] for r in runs]):.3f} |")
     lines.append('\nThe saved diagonal baseline ran on L40S; this pilot’s GPU is recorded in runtime JSON. '
-                 'Cross-device decoder times are not a controlled speed comparison. Timings exclude feature extraction and I/O.')
+                 'These are observed timings rather than a repeated speed benchmark. Timings exclude feature extraction and I/O.')
     lines.extend(['','![Metrics](report/metrics.png)','', '![First eight test draws](report/test_comparison.png)','',
         '## Limits','',
         'The original 768/128/128 split is reused. Test references were inspected in earlier experiments; '
@@ -331,6 +349,9 @@ def report(out, source):
         'The method has local correlation and no residual correlation across block boundaries. '
         'All numerical values and outputs are saved; interpret the displayed samples before claiming success.'])
     (out/'REPORT.md').write_text('\n'.join(lines)+'\n')
+    centres=read_npz(out/'component_means.npz')
+    mosaic([centres['images'][:8]/255,centres['images'][8:]/255],out/'component_means.png',
+           ['Component centres 0-7: no random noise','Component centres 8-15: no random noise'])
     B.atomic_json(out/'completed.json',dict(completed=True,selected_side=side,
                   protocol_sha256=sha(out/'protocol.json'),test_sha256=sha(out/'test_complete.json')))
     print('REPORT COMPLETE',out,flush=True)
@@ -373,6 +394,8 @@ def main():
         saved['status']=f'{args.stage}_{state}'
         if args.stage=='all' and state=='complete':
             saved['status']='gpu_evaluation_complete_audit_pending'
+        if args.stage=='report' and state=='complete' and (args.out/'audit.json').exists():
+            saved['status']='complete'
         B.atomic_json(path,saved)
 
     status('running')

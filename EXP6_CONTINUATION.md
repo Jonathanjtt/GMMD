@@ -7,8 +7,13 @@ Code and CPU fits are now in
 `outputs/exp6_vq_local_covariance_n1024/` (see its README and execution JSON).
 The native diagonal K16 GMM is reused unchanged except for shared local
 correlations within 4x4 / 8x8 latent blocks. All 12,288 coordinates and all
-component marginal variances are retained. CPU fits are complete; GPU smoke
-and evaluation status must be checked in the execution file and scheduler.
+component marginal variances are retained. This pilot is now **complete**:
+smoke22940461 exited0:0 in46s; full22940487 exited0:0 in1:14 on L40S.
+The saved-result audit passed for both covariance models and5 evaluation
+batches. Validation chose block4. Test DINO MMD² changed from0.36857±0.00505
+to0.31450±0.00100; SWD from1.1664 to0.9730. Images remain visibly damaged.
+Most decoded component centres are blurred; the singleton centre is sharp.
+See the new pilot's REPORT.md and INTERPRETATION.md for figures and limits.
 No new teacher generation, encoding or student training is needed.
 Four new scientific sampler checks passed. A larger neural density model is
 a possible later experiment; none has been trained. Do not confuse this new
@@ -45,8 +50,9 @@ The size curves refit PCA on each training subset; they measure the combined
 data effect on PCA and GMM, not mixture-fitting sample count under one frozen
 basis. Covariance controls within each size share the same PCA and K.
 
-Next: freeze one PCA basis to isolate mixture sample count, then test a small
-GMM-proposal/teacher-correction pilot. Keep student amortization deferred.
+That study suggested freezing one PCA basis to isolate mixture sample count,
+then testing a small GMM-proposal/teacher-correction pilot. The user's latest
+choice is the no-PCA continuation above. Keep student amortization deferred.
 [Hybrid plan](outputs/exp6_data_covariance_n1024/HYBRID_NEXT.md) distinguishes
 clean proposals from conditional noisy-state interval replacement. The hybrid
 has not been run. Do not launch another global K sweep or regenerate teacher

@@ -25,8 +25,12 @@ covariance extension of the old GMM, not a new joint EM optimum.
 CPU fitting is complete and cached: block4 took 11.21 seconds and block8 took
 3.21 seconds on this run. Their average shrinkage coefficients were 0.0335
 and 0.0578. These are fitting statistics, **not generation-quality results**.
-Four scientific sampler tests passed. GPU status and job IDs are in
-`execution.json`; do not infer completion from this README.
+Four scientific sampler tests passed. GPU smoke22940461 and full22940487
+both completed with exit0:0 on L40S (46s and1:14). The saved-result audit
+passed. Validation selected block4; test DINO MMD² improved from0.36857 to
+0.31450 and SWD from1.1664 to0.9730. Images remain visibly damaged. Read
+`REPORT.md` and `INTERPRETATION.md`; quantitative improvement is not a claim
+of satisfactory generation.
 
 ## Evaluation and reuse
 
