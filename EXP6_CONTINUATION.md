@@ -1,0 +1,43 @@
+# Exp6 continuation — 13 November 2026
+
+The teacher expansion is complete: **1,024 images**, split into
+training768 / validation128 / test128. The exact original64 images are
+retained. Read [the current conclusions](outputs/exp6_data_covariance_n1024/INTERPRETATION.md)
+and [the numerical report](outputs/exp6_data_covariance_n1024/REPORT.md).
+The older `EXP6.md` describes the preserved 64-image baseline snapshot.
+
+The new study is finished, not pending. Encoding smoke22933933 and full
+job22934769 both exited0:0. The full job took17:05 on L40S. Five scientific
+CPU checks passed (four initial checks, one additional fixed-K design guard).
+The saved-array audit passed for61 fitted models and145 saved
+validation/test batches; 28 models were evaluated on test after validation
+choices were locked. No new teacher generation or student training occurred.
+
+Key observations:
+
+- Native KL f8/K16 singleton components fell from11/16 with training32 to0/16
+  with training768, but its isotropic samples remain corrupted.
+- Native VQ f4 validation reconstruction SSIM is0.9147; training768/PCA64
+  reconstruction SSIM is only0.5170. Global linear compression still loses detail.
+- At matched VQ/PCA16/K4/training768, spherical/diag/full test DINO MMD² is
+  0.34155/0.34098/0.33871. These changes do not yield useful image quality.
+- Validation-selected full-data KL/PCA64/full/K16 scores0.24715±0.00462 MMD²
+  and0.9406 SWD; teacher128/test128 comparison is−0.00060 and0.1911.
+  Samples are still blurred. Errors are generation MC SD, not confidence intervals.
+
+The size curves refit PCA on each training subset; they measure the combined
+data effect on PCA and GMM, not mixture-fitting sample count under one frozen
+basis. Covariance controls within each size share the same PCA and K.
+
+Next: freeze one PCA basis to isolate mixture sample count, then test a small
+GMM-proposal/teacher-correction pilot. Keep student amortization deferred.
+[Hybrid plan](outputs/exp6_data_covariance_n1024/HYBRID_NEXT.md) distinguishes
+clean proposals from conditional noisy-state interval replacement. The hybrid
+has not been run. Do not launch another global K sweep or regenerate teacher
+images before inspecting these results.
+
+Local large inputs are `outputs/exp6_teacher_expansion_n1024/teacher_images_1024.npz`
+and `outputs/exp6_data_covariance_n1024/cache/`. Immutable encoded blocks,
+PCA/GMM parameter arrays and all generated batches remain local and are not
+part of ordinary Git storage. Numerical reports, selected figures and code
+can be reviewed without them. Preserve the previous reports and arrays.

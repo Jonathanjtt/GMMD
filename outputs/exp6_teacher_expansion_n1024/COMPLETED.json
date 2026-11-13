@@ -1,0 +1,12 @@
+{
+  "recovered_utc": "2026-11-13T02:35:55.388805+00:00",
+  "completed": true,
+  "n": 1024,
+  "new": 960,
+  "reused": 64,
+  "bank_sha256": "b191d630e67f78e363d641ca4df289c0d84efa14049fcbc11ffb867c787c1fc4",
+  "generation_array": "21716092",
+  "merge_job": "21716129",
+  "all_jobs_exit": "0:0",
+  "audit": "../exp6_data_covariance_n1024/bank_audit.json"
+}
