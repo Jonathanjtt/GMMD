@@ -1,0 +1,114 @@
+{
+  "rows": [
+    {
+      "j": 0,
+      "t_start": 1.0,
+      "t_end_state": 0.8999509811401367,
+      "sigma_start": 348.0,
+      "sigma_end": 122.23587805049014,
+      "sigma_start_partition": 348.0,
+      "sigma_end_partition": 122.23587799072266,
+      "gap": 106162.39013183716,
+      "gap_closed_form": 106162.3901172257,
+      "oracle_rel_diff": 0.0,
+      "target_describe": {
+        "kind": "ve_bayes_conditional_batched",
+        "t": 1.0,
+        "s": 0.8999509811401367,
+        "sigma_t": 348.0,
+        "sigma_s": 122.23587799072266,
+        "gap": 106162.39013183716,
+        "dim": 196608
+      }
+    },
+    {
+      "j": 4,
+      "t_start": 0.5998038649559021,
+      "t_end_state": 0.4997549057006836,
+      "sigma_start": 5.297327013280773,
+      "sigma_end": 1.8607006390678091,
+      "sigma_start_partition": 5.297327041625977,
+      "sigma_end_partition": 1.8607006072998047,
+      "gap": 24.59946703593596,
+      "gap_closed_form": 24.59946661740684,
+      "oracle_rel_diff": 0.0,
+      "target_describe": {
+        "kind": "ve_bayes_conditional_batched",
+        "t": 0.5998038649559021,
+        "s": 0.4997549057006836,
+        "sigma_t": 5.297327041625977,
+        "sigma_s": 1.8607006072998047,
+        "gap": 24.59946703593596,
+        "dim": 196608
+      }
+    },
+    {
+      "j": 8,
+      "t_start": 0.19960780441761017,
+      "t_end_state": 0.09955878555774689,
+      "sigma_start": 0.08063705560193701,
+      "sigma_end": 0.028323969238244158,
+      "sigma_start_partition": 0.08063705265522003,
+      "sigma_end_partition": 0.02832396887242794,
+      "gap": 0.005700087048234461,
+      "gap_closed_form": 0.0057000875027408806,
+      "oracle_rel_diff": 2.7061979324116692e-08,
+      "target_describe": {
+        "kind": "ve_bayes_conditional_batched",
+        "t": 0.19960780441761017,
+        "s": 0.09955878555774689,
+        "sigma_t": 0.08063705265522003,
+        "sigma_s": 0.02832396887242794,
+        "gap": 0.005700087048234461,
+        "dim": 196608
+      }
+    },
+    {
+      "j": 9,
+      "t_start": 0.09955878555774689,
+      "t_end_state": 9.999999747378752e-06,
+      "sigma_start": 0.028323969238244158,
+      "sigma_end": 0.010001045791920385,
+      "sigma_start_partition": 0.02832396887242794,
+      "sigma_end_partition": 0.010001045651733875,
+      "gap": 0.0007022262985582018,
+      "gap_closed_form": 0.0007022263164769128,
+      "oracle_rel_diff": 0.0,
+      "target_describe": {
+        "kind": "ve_bayes_conditional_batched",
+        "t": 0.09955878555774689,
+        "s": 9.999999747378752e-06,
+        "sigma_t": 0.02832396887242794,
+        "sigma_s": 0.010001045651733875,
+        "gap": 0.0007022262985582018,
+        "dim": 196608
+      }
+    }
+  ],
+  "pure_noise_ratio": {
+    "value": 0.9995638132095337,
+    "sigma": 122.23587805049014,
+    "expected": "~1 (score of p_s at y = sigma_s z); ~0.12 if evaluated at the start time instead"
+  },
+  "final_image_range": {
+    "min": 0.014428726397454739,
+    "max": 0.996737539768219,
+    "mean": 0.3854486644268036
+  },
+  "data_centered": false,
+  "image_shape": [
+    3,
+    256,
+    256
+  ],
+  "note": "oracle = VEConditionalScores (exp5/IBW), compared with a direct NCSN++ call at the closed-form sigma of the END-state time plus the exact forward-kernel term",
+  "part": "oracle",
+  "wall_s": 9.499894716776907,
+  "git": {
+    "commit": "cd0167f05fb1025f6fbb7982eac259d6756046e1",
+    "branch": "exp6-dct-fisher",
+    "dirty": true
+  },
+  "cuda_visible_devices": "0",
+  "nvidia_smi": "0, 47769 MiB, 64 %\n1, 2459 MiB, 35 %\n2, 0 MiB, 0 %\n3, 1 MiB, 0 %"
+}

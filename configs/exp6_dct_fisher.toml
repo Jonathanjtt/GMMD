@@ -1,0 +1,95 @@
+# GMMD / exp6 -- band-diagonal DCT Gaussian-mixture VI under the joint Fisher metric as the offline
+# target fitter (task: outputs/exp6_dct_fisher/PROMPT.md; status: outputs/exp6_dct_fisher/STATUS.md).
+#
+# exp5's outputs are READ-ONLY inputs (teacher, partition, splits, anchors, references, IBW fits,
+# endpoints): everything exp5-side is addressed through the exp5 config below.
+#
+# Driver: python -m gmmd.exp6.run <stage> [options]      (CUDA_VISIBLE_DEVICES=0: one H200, GPU 0)
+
+[output]
+dir = "outputs/exp6_dct_fisher"
+
+[exp5]
+config = "exp5_ibw_amortized_10step_k8"
+
+# Precision (PROMPT.md): fp64 for CPU math tests; TF32-enabled fp32 for the score network inside
+# fits and for the student; strict fp32 (TF32 off) for every teacher reference and evaluation
+# (denoising, features).  DCT transforms always run with TF32 off (gmmd.exp6.dct.strict_fp32).
+[precision]
+fit_tf32 = true
+student_tf32 = true
+teacher_reference_tf32 = false
+
+[bands]
+n_radial = 48                   # x 3 channels = 144 groups at 3 x 256 x 256 (verified in tests/test_exp6.py)
+
+[fisher]
+n_components = 8                # fixed weights 1/K
+n_grad_samples = 4              # oracle samples per component per iteration = IBW's B
+logstep_clip = 1.0              # |log lambda+ - log lambda| <= 1 per iteration (hits recorded)
+anchor_batch = 4                # anchors fitted in lockstep (A K M = 128 oracle calls per iteration)
+batch_size = 64                 # images per teacher network call
+diag_every = 10
+init = "prior_free"             # IBW's: m_k = x + sqrt(gap) z_k with IBW's init seeds; every band variance = gap
+seed_variant_id = 0             # seeds = IBW prior_free/frozen streams (gmmd.exp5.common NS_INIT / NS_NOISE, vid 0)
+
+# Stage-1 candidates (declared 2026-10-27 BEFORE any candidate outcome; preregistration.md).
+# Equal oracle budget per iteration: K M = 32 per anchor, as IBW's B = 4.  A = exp5's cached IBW.
+[[fisher.variants]]
+name = "iso_h0p5"               # B: isotropic joint-Fisher (geometry only)
+family = "iso"
+step = 0.5
+n_iterations = 200
+snapshots = [10, 25, 50, 100, 200]
+
+[[fisher.variants]]
+name = "dct_h0p5"               # C: DCT band-diagonal joint-Fisher
+family = "dct"
+step = 0.5
+n_iterations = 200
+snapshots = [10, 25, 50, 100, 200]
+
+[[fisher.variants]]
+name = "dct_h0p25"              # C, smaller step
+family = "dct"
+step = 0.25
+n_iterations = 200
+snapshots = [10, 25, 50, 100, 200]
+
+# initialisation-sensitivity replicates of C: exp5's frozen_r1 seed streams (vid 1001); only the
+# SELECTED C configuration is run, on the selection split, to its selected iteration count
+[[fisher.variants]]
+name = "dct_h0p5_r1"
+family = "dct"
+step = 0.5
+n_iterations = 200
+snapshots = [10, 25, 50, 100, 200]
+seed_vid = 1001
+
+[[fisher.variants]]
+name = "dct_h0p25_r1"
+family = "dct"
+step = 0.25
+n_iterations = 200
+snapshots = [10, 25, 50, 100, 200]
+seed_vid = 1001
+
+[mle]                           # D: fixed-weight MAP-EM on 32 endpoints (fit on one ref set, score the other)
+restarts = 5
+iterations = 100
+shrinkage_nu = 1.0
+floor_frac = 1.0e-6
+
+[pilot]
+selection_split = "val"         # val trajectories 0-3, intervals 0-9 = 40 conditions
+confirm_split = "test"
+confirm_trajs = [4, 5, 6, 7]    # not used by the DCT screen (which used test 0-3); exposed to exp5 diagnostics
+dev_trajs = [0, 1, 2, 3]        # test 0-3: DEVELOPMENT data (chose DCT)
+baseline_spec = "ibw:frozen@25"
+n_boot = 10000
+report_specs = ["ibw:frozen@25", "ibw:prior_free@50", "ibw:prior_free@100", "ibw:prior_free@200",
+                "ibw:prior_free@300", "ibw:prior_free_fine@10", "ibw:frozen_r1@25",
+                "fisher:iso_h0p5@10", "fisher:iso_h0p5@25", "fisher:iso_h0p5@50", "fisher:iso_h0p5@100", "fisher:iso_h0p5@200",
+                "fisher:dct_h0p5@10", "fisher:dct_h0p5@25", "fisher:dct_h0p5@50", "fisher:dct_h0p5@100", "fisher:dct_h0p5@200",
+                "fisher:dct_h0p25@10", "fisher:dct_h0p25@25", "fisher:dct_h0p25@50", "fisher:dct_h0p25@100", "fisher:dct_h0p25@200",
+                "mle:dct_k8", "mle:dct_k1", "mle:iso_k1"]

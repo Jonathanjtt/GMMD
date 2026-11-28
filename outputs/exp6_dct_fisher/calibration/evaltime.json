@@ -1,0 +1,16 @@
+{
+  "sample_s": 0.0007879398763179779,
+  "featurize_s": 1.4646249655634165,
+  "mmd_tests_cpu_s": 3.2130359141156077,
+  "heldout_nll_s": 0.00704118050634861,
+  "total_s": 4.685490000061691,
+  "part": "evaltime",
+  "wall_s": 13.292400694452226,
+  "git": {
+    "commit": "cd0167f05fb1025f6fbb7982eac259d6756046e1",
+    "branch": "exp6-dct-fisher",
+    "dirty": true
+  },
+  "cuda_visible_devices": "0",
+  "nvidia_smi": "0, 51101 MiB, 60 %\n1, 2459 MiB, 38 %\n2, 0 MiB, 0 %\n3, 1 MiB, 0 %"
+}
