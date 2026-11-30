@@ -1,0 +1,5 @@
+{
+  "cudnn_allow_tf32": false,
+  "deterministic_cudnn": true,
+  "matmul_allow_tf32": false
+}

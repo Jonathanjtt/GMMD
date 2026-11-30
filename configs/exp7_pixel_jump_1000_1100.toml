@@ -1,0 +1,72 @@
+# Controlled pixel-space endpoint fit for one exact reverse-denoising jump.
+
+[output]
+dir = "outputs/exp7_pixel_jump_1000_1100"
+
+[teacher]
+config = "ve/celebahq_256_ncsnpp_continuous"
+checkpoint = "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth"
+use_ema = true
+allow_tf32 = false
+predictor = "reverse_diffusion"
+corrector = "none"
+noise_removal = true
+batch_size = 64
+
+[anchors]
+source_dir = "outputs/exp5_ibw_amortized_10step_k8/anchors/test"
+state_slot = 5
+expected_grid_index = 1000
+n_anchors = 8
+xT_seed_base = 3200000
+
+[interval]
+i_start = 1000
+i_end = 1100
+
+[banks]
+n_fit = 16
+n_eval_a = 32
+n_eval_b = 32
+pilot_eval = 8
+seed_namespace = 71000
+
+[dct]
+n_radial = 48
+
+[fitting]
+k_gmm = 8
+restarts = 5
+iterations = 100
+shrinkage_nu = 0.0             # constrained ML, not MAP shrinkage
+variance_floor_frac = 1.0e-4   # relative to the pooled K=1 variance, separately per band
+tol = 1.0e-8
+near_empty_mass = 1.0e-6
+negligible_weight = 0.01
+seed_base = 72000
+
+[stability]
+min_effective_components = 4.0
+min_weight = 0.01
+min_components_with_N_ge_1 = 4
+diagnostic_fit = 64
+diagnostic_anchors = [0, 1]
+
+[evaluation]
+n_draws = 32
+draw_seed_base = 73000
+feature = "dinov2_vitb14"
+pixel_downsample = 8
+n_perm = 500
+n_projections = 256
+n_boot = 10000
+bootstrap_seed = 74000
+alpha = 0.05
+
+[continuation]
+n_per_anchor = 8
+seed_namespace = 75000
+fid_reference_splits = ["train", "validation"]
+pr_k = 3
+pr_subset_seed = 76000
+

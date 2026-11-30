@@ -1,0 +1,434 @@
+{
+  "description": "Warm resident-model timings. EM fitting includes transforms; K=8 also includes the shared CPU k-means++ initialization when reported as fit_plus_shared_initialization. Sampling includes the Gaussian/DCT draw with resident parameters and basis; no checkpoint/fit I/O, feature extraction, teacher calls, or continuation is charged to a density draw.",
+  "methods": {
+    "dct_k1": {
+      "batch32_seconds_per_draw": 1.9726514437934384e-05,
+      "fit_plus_shared_initialization_seconds": 0.016458117170259356,
+      "fit_seconds": 0.016458117170259356,
+      "single_draw_seconds": 0.0002749392134137452
+    },
+    "dct_k8": {
+      "batch32_seconds_per_draw": 2.0136665989411993e-05,
+      "fit_plus_shared_initialization_seconds": 0.7649836400523782,
+      "fit_seconds": 0.07519788853824139,
+      "single_draw_seconds": 0.00027479679323732853
+    },
+    "iso_k1": {
+      "batch32_seconds_per_draw": 1.0236309753963725e-05,
+      "fit_plus_shared_initialization_seconds": 0.014525204198434949,
+      "fit_seconds": 0.014525204198434949,
+      "single_draw_seconds": 0.00012172883609309792
+    },
+    "iso_k8": {
+      "batch32_seconds_per_draw": 6.989206303842365e-06,
+      "fit_plus_shared_initialization_seconds": 0.7476431168615818,
+      "fit_seconds": 0.05785736534744501,
+      "single_draw_seconds": 0.00012054958380758763
+    }
+  },
+  "n_anchors": 8,
+  "n_fit": 16,
+  "provenance": {
+    "argv": [
+      "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+      "--config",
+      "exp7_pixel_jump_1000_1100",
+      "timing"
+    ],
+    "config": {
+      "anchors": {
+        "expected_grid_index": 1000,
+        "n_anchors": 8,
+        "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+        "state_slot": 5,
+        "xT_seed_base": 3200000
+      },
+      "banks": {
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "pilot_eval": 8,
+        "seed_namespace": 71000
+      },
+      "continuation": {
+        "fid_reference_splits": [
+          "train",
+          "validation"
+        ],
+        "n_per_anchor": 8,
+        "pr_k": 3,
+        "pr_subset_seed": 76000,
+        "seed_namespace": 75000
+      },
+      "dct": {
+        "n_radial": 48
+      },
+      "evaluation": {
+        "alpha": 0.05,
+        "bootstrap_seed": 74000,
+        "draw_seed_base": 73000,
+        "feature": "dinov2_vitb14",
+        "n_boot": 10000,
+        "n_draws": 32,
+        "n_perm": 500,
+        "n_projections": 256,
+        "pixel_downsample": 8
+      },
+      "fitting": {
+        "iterations": 100,
+        "k_gmm": 8,
+        "near_empty_mass": 1e-06,
+        "negligible_weight": 0.01,
+        "restarts": 5,
+        "seed_base": 72000,
+        "shrinkage_nu": 0.0,
+        "tol": 1e-08,
+        "variance_floor_frac": 0.0001
+      },
+      "interval": {
+        "i_end": 1100,
+        "i_start": 1000
+      },
+      "name": "exp7_pixel_jump_1000_1100",
+      "output": {
+        "dir": "outputs/exp7_pixel_jump_1000_1100"
+      },
+      "stability": {
+        "diagnostic_anchors": [
+          0,
+          1
+        ],
+        "diagnostic_fit": 64,
+        "min_components_with_N_ge_1": 4,
+        "min_effective_components": 4.0,
+        "min_weight": 0.01
+      },
+      "teacher": {
+        "allow_tf32": false,
+        "batch_size": 64,
+        "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+        "config": "ve/celebahq_256_ncsnpp_continuous",
+        "corrector": "none",
+        "noise_removal": true,
+        "predictor": "reverse_diffusion",
+        "use_ema": true
+      }
+    },
+    "git": {
+      "branch": "exp6-dct-fisher",
+      "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+      "dirty": true
+    },
+    "machine": {
+      "gpu": {
+        "allow_tf32": true,
+        "cudnn_deterministic": false,
+        "index": 0,
+        "name": "NVIDIA H200 NVL",
+        "total_memory_gb": 139.8
+      },
+      "hostname": "atlas",
+      "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+      "torch_cuda": "13.0"
+    },
+    "packages": {
+      "PIL": "12.2.0",
+      "einops": "0.8.2",
+      "jax": "0.10.1",
+      "jaxlib": "0.10.1",
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "pyarrow": "25.0.1",
+      "python": "3.12.13",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.0",
+      "torch": "2.12.1+cu130",
+      "torchvision": "0.27.1+cu130",
+      "umap": "0.5.12"
+    },
+    "timestamp": "2026-11-30T06:52:59+00:00"
+  },
+  "rows": [
+    {
+      "anchor": 0,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 2.2297224495559932e-05,
+          "fit_plus_shared_initialization_seconds": 0.1201525367796421,
+          "fit_seconds": 0.1201525367796421,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002875756099820137
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 1.989447046071291e-05,
+          "fit_plus_shared_initialization_seconds": 0.7789673376828432,
+          "fit_seconds": 0.07347814738750458,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00026682810857892036
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 3.028556238859892e-05,
+          "fit_plus_shared_initialization_seconds": 0.10849020443856716,
+          "fit_seconds": 0.10849020443856716,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00012716308236122132
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 6.900529842823744e-06,
+          "fit_plus_shared_initialization_seconds": 0.8627112340182066,
+          "fit_seconds": 0.15722204372286797,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011632420122623444
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.7054891902953386
+    },
+    {
+      "anchor": 1,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 1.903502852655947e-05,
+          "fit_plus_shared_initialization_seconds": 0.002240600064396858,
+          "fit_seconds": 0.002240600064396858,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00027360239997506144
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 2.001458778977394e-05,
+          "fit_plus_shared_initialization_seconds": 0.7501265984028578,
+          "fit_seconds": 0.07500982843339443,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002790790796279907
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 6.909837247803808e-06,
+          "fit_plus_shared_initialization_seconds": 0.0007576197385787964,
+          "fit_seconds": 0.0007576197385787964,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011520272120833397
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 6.876065162941813e-06,
+          "fit_plus_shared_initialization_seconds": 0.7068062592297792,
+          "fit_seconds": 0.031689489260315895,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00012025380507111549
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6751167699694633
+    },
+    {
+      "anchor": 2,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 2.0304875215515493e-05,
+          "fit_plus_shared_initialization_seconds": 0.0017013605684041977,
+          "fit_seconds": 0.0017013605684041977,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002753767743706703
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 1.6702752327546476e-05,
+          "fit_plus_shared_initialization_seconds": 0.7671328391879797,
+          "fit_seconds": 0.07006310857832432,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002719680964946747
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 7.3905859608203174e-06,
+          "fit_plus_shared_initialization_seconds": 0.0009802300482988358,
+          "fit_seconds": 0.0009802300482988358,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0001211966946721077
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 7.276248652487993e-06,
+          "fit_plus_shared_initialization_seconds": 0.7708336599171162,
+          "fit_seconds": 0.07376392930746078,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00012340627610683442
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6970697306096554
+    },
+    {
+      "anchor": 3,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 2.2008997621014715e-05,
+          "fit_plus_shared_initialization_seconds": 0.0022437702864408493,
+          "fit_seconds": 0.0022437702864408493,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00028209516778588295
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 2.5014125276356937e-05,
+          "fit_plus_shared_initialization_seconds": 0.7513113282620907,
+          "fit_seconds": 0.06655705533921719,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0003001516871154308
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 9.645905811339616e-06,
+          "fit_plus_shared_initialization_seconds": 0.0035418402403593063,
+          "fit_seconds": 0.0035418402403593063,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011674379929900169
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 7.29659222997725e-06,
+          "fit_plus_shared_initialization_seconds": 0.7366173733025789,
+          "fit_seconds": 0.05186310037970543,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00012418780475854875
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6847542729228735
+    },
+    {
+      "anchor": 4,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 1.6243400750681758e-05,
+          "fit_plus_shared_initialization_seconds": 0.0006969887763261795,
+          "fit_seconds": 0.0006969887763261795,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.000264461375772953
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 2.0388868870213626e-05,
+          "fit_plus_shared_initialization_seconds": 0.7899803854525089,
+          "fit_seconds": 0.0910148173570633,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00026634499430656434
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 6.6437176428735255e-06,
+          "fit_plus_shared_initialization_seconds": 0.0003029610961675644,
+          "fit_seconds": 0.0003029610961675644,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011773280799388885
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 6.852525984868407e-06,
+          "fit_plus_shared_initialization_seconds": 0.7274564448744059,
+          "fit_seconds": 0.028490876778960228,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011898580938577651
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6989655680954456
+    },
+    {
+      "anchor": 5,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 1.64383789524436e-05,
+          "fit_plus_shared_initialization_seconds": 0.0007042698562145233,
+          "fit_seconds": 0.0007042698562145233,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00027666650712490084
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 2.1956057753413916e-05,
+          "fit_plus_shared_initialization_seconds": 0.7730645854026079,
+          "fit_seconds": 0.08859888464212418,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002725360915064812
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 6.628403207287193e-06,
+          "fit_plus_shared_initialization_seconds": 0.0003362279385328293,
+          "fit_seconds": 0.0003362279385328293,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0001243877038359642
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 6.846623728051782e-06,
+          "fit_plus_shared_initialization_seconds": 0.7117369491606951,
+          "fit_seconds": 0.027271248400211334,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011637559160590171
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6844657007604837
+    },
+    {
+      "anchor": 6,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 2.2389873629435896e-05,
+          "fit_plus_shared_initialization_seconds": 0.001686209812760353,
+          "fit_seconds": 0.001686209812760353,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00027534758672118184
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 1.6658089589327573e-05,
+          "fit_plus_shared_initialization_seconds": 0.7622286472469568,
+          "fit_seconds": 0.07010315917432308,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002735653892159462
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 7.459154585376382e-06,
+          "fit_plus_shared_initialization_seconds": 0.0010469518601894379,
+          "fit_seconds": 0.0010469518601894379,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00011733848601579667
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 7.025775266811251e-06,
+          "fit_plus_shared_initialization_seconds": 0.7501338236033916,
+          "fit_seconds": 0.058008335530757904,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0001284155994653702
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6921254880726337
+    },
+    {
+      "anchor": 7,
+      "arms": {
+        "dct_k1": {
+          "batch32_seconds_per_draw": 1.9094336312264205e-05,
+          "fit_plus_shared_initialization_seconds": 0.0022392012178897858,
+          "fit_seconds": 0.0022392012178897858,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0002643882855772972
+        },
+        "dct_k8": {
+          "batch32_seconds_per_draw": 2.0464375847950577e-05,
+          "fit_plus_shared_initialization_seconds": 0.7470573987811804,
+          "fit_seconds": 0.06675810739398003,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.00026790089905261996
+        },
+        "iso_k1": {
+          "batch32_seconds_per_draw": 6.92731118761003e-06,
+          "fit_plus_shared_initialization_seconds": 0.0007455982267856598,
+          "fit_seconds": 0.0007455982267856598,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.000134065393358469
+        },
+        "iso_k8": {
+          "batch32_seconds_per_draw": 6.839289562776685e-06,
+          "fit_plus_shared_initialization_seconds": 0.7148491907864809,
+          "fit_seconds": 0.03454989939928055,
+          "sample_teacher_nfe": 0,
+          "single_draw_seconds": 0.0001164475828409195
+        }
+      },
+      "n_fit": 16,
+      "shared_initialization_seconds": 0.6802992913872004
+    }
+  ],
+  "shared_initialization_seconds_total": 5.518286012113094
+}
