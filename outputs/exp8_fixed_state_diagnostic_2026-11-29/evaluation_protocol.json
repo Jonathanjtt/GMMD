@@ -1,0 +1,30 @@
+{
+  "source_sha256": "5b380d68dfc8fd25013012a4b2e5936c11c0ec65a048ec4bf8d43a49cfd67bc9",
+  "protocol_sha256": "940e1e4cbead5b54539486df2b073b0e05b911a78e35b80322de78214d72a295",
+  "old_nn_sha256": {
+    "nn_k1": "78dc12e27072eec71588852333c876d27cd2ba363aa9e6fce585aee58ce97817",
+    "nn_k4": "5c986f054cd3b8dc0fda1dc7b4da03cfa70a82d96a4a769533654e928101b849",
+    "nn20k_k1": "7c1c70c6aac3ebdad1f4fc85d06bc03c0fe50c9a38eb825ce2629659774658ba",
+    "nn20k_k4": "f5b8cd97077ce1aa1d8106fcd80923a97f48af9c09c8df98ebf9380b2ca2308d"
+  },
+  "methods": [
+    "pixel_diag_k1",
+    "pixel_diag_k4",
+    "pixel_factor_k1",
+    "pixel_factor_k4",
+    "haar_diag_k1",
+    "haar_diag_k4",
+    "haar_shared_detail_k4",
+    "nn_k1",
+    "nn_k4",
+    "nn20k_k1",
+    "nn20k_k4",
+    "teacher_train"
+  ],
+  "draws": 32,
+  "budget_extension_protocol_sha256": "e48a7882cf714718cf3a609e9cf78a4b1d913f5e8e60f77a6892d53f7e9f6107",
+  "adaptive_coarse_control_protocol_sha256": "c7d5d00ba5e5979aa097c4a01ebd45acbcd83d23c98cbaa569d0730c897cbf71",
+  "selection": "Mean validation conditional feature energy among6 direct models, locked before fresh test endpoints are evaluated.",
+  "primary": "Equal-K covariance controls, K1/K4 matched covariance, frozen NN and independent teacher32-vs-held16 baseline.",
+  "limits": "Four previously inspected root conditions; independent new continuation test samples. No unseen-condition generalization or acceleration claim."
+}

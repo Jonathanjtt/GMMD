@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "decisions": 384,
+  "chain_draws_recomputed": 96,
+  "conditional_draws_recomputed": 256,
+  "new_teacher_examples": 6016,
+  "quality_sha256": "89dea30ae56f2b929f4b8546ffea0d87a1f6075440f8aef81edb12e5248804fc"
+}

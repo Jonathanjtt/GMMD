@@ -1,0 +1,39 @@
+{
+  "stage": "Automated diagnostic batch: empirical fit, unseen-root calibration, covariance rank control, gated images and final report",
+  "sources": {
+    "gmmd/experiments/gmm_first_training_v2.py": "de71cf4c895fa026664ae8f390dbecd25e3a562bc5daca4161ca856726cdff6c",
+    "gmmd/experiments/gmm_first_model_v2.py": "2ab89eaa6192d6e34511f410095b3eeb80c029374a342b7bbd0294248a96a7de",
+    "gmmd/experiments/gmm_first_model.py": "8a4bcd06f96d3f3bca8fd7cc8c5f613a181bbeb6cf2cfa21b89fc1eda3d6af9b",
+    "gmmd/experiments/transition_student.py": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+    "gmmd/pipeline.py": "cde4a823004cd39130e21bf0fd0e14fb48e17d192b87c63b642934055475d2bf",
+    "gmmd/teachers/score_sde/teacher.py": "b56142796a36729cbc8cd4f528de8692ecb95efabb59718e4c8d9fc90bfb69be",
+    "gmmd/experiments/multiscale_transition.py": "788819f94a5ea2d09240621aa6274369fce2f92fec8e4d80a138da3dafcc922c",
+    "gmmd/experiments/single_segment_recovery.py": "a0db930eba88b878a3dcbf28ff0bfa742e33fab43b253c7f67d0ecc4a774a822",
+    "gmmd/experiments/conditional_mean_teacher_probe.py": "864b3bd6851d3e310f9cba7bf8b86325ac12c91bacfa2d2cf35bdc97230b8525",
+    "gmmd/experiments/conditional_mean_training.py": "b7123f8517b490c383c36a7d8ad2106ece3fb6a48df46bc8e00bbf4d26e2d474",
+    "gmmd/experiments/frozen_mean_covariance_training.py": "f106837ab685bfdb4f4318f8953faf13d00f71dd8f1364522878835f673184bb",
+    "gmmd/experiments/batched_covariance_training.py": "cc9862fe2d2acf25fd9bfc7eb2bff28c266b7580b634f11eb0367375ee981fdd"
+  },
+  "superseded_unlaunched_planning_protocol_sha256": "8da20f7e9e651ae7575312be07e881fb7827f9367f109da957f99ff64927e4ad",
+  "ranks": [
+    4,
+    16
+  ],
+  "arms": [
+    "native",
+    "composite"
+  ],
+  "mean_checkpoint_sha256": "2058780912e5b221bdbff3eb38401b2950a699862fde48c19945fa0cfb6450ce",
+  "max_total_full_updates": 48000,
+  "minimum_updates_before_early_stop": 4000,
+  "early_stop": "Stop a full-data arm after at least4000 updates and3000 updates since last eligible full-validation composite improvement. Keep best checkpoint and every curve; initial checkpoint eligible.",
+  "rank_initialization": "Rank4 retains exact original covariance. Rank16 keeps all original network weights/4 factor columns and adds original-constructor tiny random factor columns; extra covariance is small but not identically zero, so added columns receive gradients. Matched initialization within rank; factor capacity is the cross-rank intervention.",
+  "decision_order": [
+    "Does covariance fit four training roots without changing mean or destroying native likelihood?",
+    "Does full-data training improve train and held-out validation calibration, or only training?",
+    "Does rank16 improve the matched rank4 outcome?",
+    "Do eligible distributions improve conditional and final images against the frozen mean and same-budget teacher?"
+  ],
+  "execution": "Two independent rank diagnostics; each passing diagnostic releases two full fits. One failed rank never blocks the other. Validation runs after both fits end for that rank and handles failed/incomplete fits. CPU final report runs after both validations end, even on scheduler failures.",
+  "limits": "Exploratory reused validation; rank comparison cannot alone prove data sufficiency, Gaussian adequacy or optimizer optimality. No test, new transition collection, inference sweep or four-jump launch."
+}

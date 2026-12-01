@@ -1,0 +1,47 @@
+{
+  "completed": true,
+  "generated": true,
+  "eligible": [
+    "branches",
+    "proxy"
+  ],
+  "protocol_sha256": "48501c901abe2151c39b856352afceb04fd294908ea51033bd9029b80891c10a",
+  "conditional_energy": {
+    "0": {
+      "initial_k1": 0.6546763703227043,
+      "initial_k4": 0.66537956148386,
+      "branches": 0.6433524861931801,
+      "proxy": 0.6412652283906937
+    },
+    "16": {
+      "initial_k1": 0.6375605389475822,
+      "initial_k4": 0.6323334276676178,
+      "branches": 0.631081610918045,
+      "proxy": 0.6189139932394028
+    }
+  },
+  "final_mmd2": {
+    "teacher1616_distributed_suffix": -0.009346461935352934,
+    "k1": 0.09688919062593637,
+    "k4": 0.11303349175107091,
+    "branches": 0.08707193398359281,
+    "proxy": 0.07692631204775657
+  },
+  "final_cosine": {
+    "teacher2000_cached": 1.0000000074505806,
+    "teacher1616_distributed_suffix": 0.6182765774428844,
+    "k1": 0.4805199410766363,
+    "k4": 0.4234875119291246,
+    "branches": 0.47732330206781626,
+    "proxy": 0.5057256687432528
+  },
+  "final_spread": {
+    "teacher2000_cached": 1.3142324686050415,
+    "teacher1616_distributed_suffix": 1.2478996515274048,
+    "k1": 1.1914880275726318,
+    "k4": 1.1608954668045044,
+    "branches": 1.2113878726959229,
+    "proxy": 1.1990044116973877
+  },
+  "limits": "16 exposed validation roots,not a fresh test. Cached baseline tail timing is from a different job; compare quality but do not claim cross-job latency advantage. Inspect all images and conditional spread before conclusions."
+}

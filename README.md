@@ -1,5 +1,7 @@
 # GMMD
 
+Latest completed experiments: [Exp7–Exp16 — conditional GMM jumps, controls and results](EXPERIMENTS_7_16.md).
+
 Latest continuation: [Exp6 — autoencoder reconstruction, latent GMM results and next-session handoff](EXP6.md)
 on branch `exp6`. Resume there to increase teacher sample count and evaluate GMM fitting.
 

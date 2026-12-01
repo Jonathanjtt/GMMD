@@ -1,0 +1,19 @@
+{
+  "source_sha256": "97d241e422b42553ff583a406ffb3e7d27a4584e1f96216739c096d6e8ab9b86",
+  "model_sha256": "8a4bcd06f96d3f3bca8fd7cc8c5f613a181bbeb6cf2cfa21b89fc1eda3d6af9b",
+  "density_source_sha256": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+  "steps": 2500,
+  "cases": [
+    "k1_random",
+    "k4_random",
+    "k4_data_init"
+  ],
+  "conditional": true,
+  "rule": "Fresh targets every update; fixed held-out conditions; data initialization uses a separate training sample only. Full-network unmodified NLL/D gradients.",
+  "gate": {
+    "max_gap": 0.03,
+    "max_center_rmse": 0.12,
+    "max_weight_l1": 0.25
+  },
+  "limits": "Small synthetic conditional density. Passing does not establish real-image learnability or sample sufficiency."
+}

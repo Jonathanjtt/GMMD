@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "result": "9 passed in38.18s",
+  "tests": [
+    "tests/test_fixed_diagonal_recovery.py",
+    "tests/test_single_segment_recovery.py",
+    "tests/test_batched_covariance_training.py"
+  ],
+  "sources": {
+    "tests/test_fixed_diagonal_recovery.py": "82a000c733c2030ff1d7d1e45934820da55fbd082572dbda4ba8671da6ee3dec",
+    "tests/test_single_segment_recovery.py": "61a63e47041fb9ced985460374f96731c039ab1fe401124243a15ba201e17645",
+    "tests/test_batched_covariance_training.py": "fe103d9ada2fc19399897179347f1def2b814629d07894a19b422d1c93386cbb"
+  },
+  "report_preview_errors": {},
+  "counterfactual_completed": true
+}

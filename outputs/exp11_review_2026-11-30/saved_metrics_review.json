@@ -1,0 +1,508 @@
+{
+  "limits": "Post-hoc descriptive review of already generated test outputs. Paired-root bootstrap preserves shared-prefix dependence. No settings selected using these test metrics. No full-distribution certification from 64 roots.",
+  "curves": {
+    "1": [
+      {
+        "step": 0,
+        "train": {
+          "nll": 1.5488318136613337,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.2802321664057672,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.1155854179523885
+        },
+        "val": {
+          "nll": 1.5478263392738252,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.2783085932023823,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.116320725530386
+        }
+      },
+      {
+        "step": 1000,
+        "train": {
+          "nll": 1.4980442794002475,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.166496409336105,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.019719511969015
+        },
+        "val": {
+          "nll": 1.4979895141722879,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.1673324692528695,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0203442499041557
+        }
+      },
+      {
+        "step": 2000,
+        "train": {
+          "nll": 1.4971509261131035,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16176015231758356,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0032650625798851
+        },
+        "val": {
+          "nll": 1.4973973534955347,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16339990659616888,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0040911603718996
+        }
+      },
+      {
+        "step": 3000,
+        "train": {
+          "nll": 1.4965898421567962,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16294448997359723,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9973597298376262
+        },
+        "val": {
+          "nll": 1.4974192060903937,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.1668994864448905,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 0.9978275215253234
+        }
+      },
+      {
+        "step": 4000,
+        "train": {
+          "nll": 1.4958946237855684,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.15707472391659394,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.002810170641169
+        },
+        "val": {
+          "nll": 1.497497313452015,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16256926069036126,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0033175125718117
+        }
+      },
+      {
+        "step": 5000,
+        "train": {
+          "nll": 1.4951877824923587,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.1535560337943025,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9934161340352148
+        },
+        "val": {
+          "nll": 1.4978427611410556,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.1610997817479074,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 0.9937344370409846
+        }
+      },
+      {
+        "step": 6000,
+        "train": {
+          "nll": 1.4946579038314087,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.15398435905808583,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0023893497418612
+        },
+        "val": {
+          "nll": 1.497720673850424,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16329040611162782,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.002937258221209
+        }
+      },
+      {
+        "step": 7000,
+        "train": {
+          "nll": 1.4944104771512725,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.15222862252267078,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9948485204949975
+        },
+        "val": {
+          "nll": 1.4979222716197707,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16205275850370526,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 0.9949571881443262
+        }
+      },
+      {
+        "step": 8000,
+        "train": {
+          "nll": 1.4943188042654232,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.1525970947695896,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0041200825944543
+        },
+        "val": {
+          "nll": 1.4979250303254603,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.1621467052027583,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0041983537375927
+        }
+      },
+      {
+        "step": 9000,
+        "train": {
+          "nll": 1.4940607096833816,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.1529256529174745,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9979459922760725
+        },
+        "val": {
+          "nll": 1.4978514627210604,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16367116454057395,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 0.9983307532966137
+        }
+      },
+      {
+        "step": 10000,
+        "train": {
+          "nll": 1.4939213027084937,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.15232353622559458,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.004080785671249
+        },
+        "val": {
+          "nll": 1.4978873526939744,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16335319075733423,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0040115732699633
+        }
+      }
+    ],
+    "4": [
+      {
+        "step": 0,
+        "train": {
+          "nll": 1.538588535183163,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.2802114583319053,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.1140829073265195
+        },
+        "val": {
+          "nll": 1.5356954399428635,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.27828881796449423,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.114820322021842
+        }
+      },
+      {
+        "step": 1000,
+        "train": {
+          "nll": 1.4978276755088629,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.18044345662929118,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0259267687797546
+        },
+        "val": {
+          "nll": 1.497910396452665,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.18286620639264584,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0266144759953022
+        }
+      },
+      {
+        "step": 2000,
+        "train": {
+          "nll": 1.4970856831598158,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.173054086684715,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0107470576185733
+        },
+        "val": {
+          "nll": 1.497611583845714,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.17649415927007794,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.011395483277738
+        }
+      },
+      {
+        "step": 3000,
+        "train": {
+          "nll": 1.4960328571497858,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16592530970228836,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0082977768033743
+        },
+        "val": {
+          "nll": 1.4974525380854793,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.17156253778375685,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0089786816388369
+        }
+      },
+      {
+        "step": 4000,
+        "train": {
+          "nll": 1.4952774832768396,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16164940694579855,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.001914045540616
+        },
+        "val": {
+          "nll": 1.49761671938647,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.1682501567993313,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0024940809234977
+        }
+      },
+      {
+        "step": 5000,
+        "train": {
+          "nll": 1.494916740979766,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16231267136754468,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9996332656592131
+        },
+        "val": {
+          "nll": 1.4978829934788918,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.17098772781901062,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.000229300931096
+        }
+      },
+      {
+        "step": 6000,
+        "train": {
+          "nll": 1.4944840946580449,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16031053016195074,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0068545879330486
+        },
+        "val": {
+          "nll": 1.4976997209780656,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16988203767687082,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0075067477300763
+        }
+      },
+      {
+        "step": 7000,
+        "train": {
+          "nll": 1.4942107740849782,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.1583939908305183,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9993332854937762
+        },
+        "val": {
+          "nll": 1.4978247520252999,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.1693718151655048,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 0.999708941206336
+        }
+      },
+      {
+        "step": 8000,
+        "train": {
+          "nll": 1.4940085181278464,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.156723853724543,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.005215544719249
+        },
+        "val": {
+          "nll": 1.4979643770003057,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.16783745773136616,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.0052607599645853
+        }
+      },
+      {
+        "step": 9000,
+        "train": {
+          "nll": 1.494018515453468,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16076117643387988,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 1.0009712798055261
+        },
+        "val": {
+          "nll": 1.497971911729137,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.17234759079292417,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 1.001277407631278
+        }
+      },
+      {
+        "step": 10000,
+        "train": {
+          "nll": 1.493891069623196,
+          "gaussian_reference_nll": 1.5762941823340952,
+          "mean_mse": 0.16106391575885937,
+          "reference_mean_mse": 0.2981666970299557,
+          "variance_ratio": 0.9998956094495952
+        },
+        "val": {
+          "nll": 1.4981837373506628,
+          "gaussian_reference_nll": 1.5752477440983057,
+          "mean_mse": 0.17241408792324364,
+          "reference_mean_mse": 0.2967534987255931,
+          "variance_ratio": 0.9999837270006537
+        }
+      }
+    ]
+  },
+  "val_k4_minus_k1_nll": {
+    "mean": 5.518458994445419e-05,
+    "root_bootstrap_95": [
+      -4.375325404014927e-05,
+      0.00015070033502677981
+    ]
+  },
+  "repair_effect": {
+    "reference": {
+      "mean": -0.029001623392105103,
+      "root_bootstrap_95": [
+        -0.05439650230109692,
+        -0.0032983668148517577
+      ]
+    },
+    "k1": {
+      "mean": -0.01649562269449234,
+      "root_bootstrap_95": [
+        -0.03674083789810538,
+        0.003063975088298324
+      ]
+    },
+    "k4": {
+      "mean": -0.031803861260414124,
+      "root_bootstrap_95": [
+        -0.045851037558168176,
+        -0.018078295420855282
+      ]
+    }
+  },
+  "repaired_energy_k4_minus_k1": {
+    "mean": -0.004605047404766083,
+    "root_bootstrap_95": [
+      -0.0448844350874424,
+      0.03219258300960064
+    ]
+  },
+  "test_summary": {
+    "completed": true,
+    "mean_seconds": {
+      "teacher2000": 66.46693119250267,
+      "teacher1616": 53.664845691699156,
+      "k1": 53.67921391530399,
+      "k4": 53.685301532041194
+    },
+    "mean_paired_cosine": {
+      "teacher2000": 1.0000000027939677,
+      "teacher1616": 0.36870106076821685,
+      "k1": 0.47958301147446036,
+      "k4": 0.4896886348724365
+    },
+    "feature_mmd2": {
+      "teacher1616": 0.25477697000657074,
+      "k1": 0.10405823331140307,
+      "k4": 0.10197191395922878
+    },
+    "feature_spread": {
+      "teacher2000": 1.2714829444885254,
+      "teacher1616": 0.9720937609672546,
+      "k1": 1.231784462928772,
+      "k4": 1.2006655931472778
+    },
+    "bandwidth": 50.208649720445344,
+    "limits": "Single-interval test with800 native prefix calls charged; paired cosine alone cannot establish distributional quality.64 roots; MMD is descriptive and references share prefixes. Inspect all saved images/features. Not a four-jump acceleration result."
+  },
+  "paired_u_mmd2": {
+    "teacher1616": {
+      "value": 0.2560556272369422,
+      "root_bootstrap_95": [
+        0.24218083264197127,
+        0.2888494940723773
+      ]
+    },
+    "k1": {
+      "value": 0.10656133761557755,
+      "root_bootstrap_95": [
+        0.09770151989597971,
+        0.13608954147593655
+      ]
+    },
+    "k4": {
+      "value": 0.10441602975077421,
+      "root_bootstrap_95": [
+        0.09599958023644668,
+        0.13273902757593747
+      ]
+    }
+  },
+  "test_k4_minus_k1_paired_u_mmd2": {
+    "value": -0.0021453078648033456,
+    "root_bootstrap_95": [
+      -0.014104689492928023,
+      0.00936675318686141
+    ]
+  },
+  "test_k4_minus_k1_cosine": {
+    "mean": 0.01010562339797616,
+    "root_bootstrap_95": [
+      -0.014969506836496293,
+      0.03469590392778628
+    ]
+  },
+  "speedup": {
+    "teacher1616": {
+      "mean": 1.2385326080179442,
+      "root_bootstrap_95": [
+        1.2363850919224781,
+        1.2412620451471288
+      ]
+    },
+    "k1": {
+      "mean": 1.2381956734867923,
+      "root_bootstrap_95": [
+        1.2342207571108506,
+        1.2424156157684287
+      ]
+    },
+    "k4": {
+      "mean": 1.2381083179427912,
+      "root_bootstrap_95": [
+        1.2337287496304672,
+        1.2427599022677147
+      ]
+    }
+  }
+}

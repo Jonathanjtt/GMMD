@@ -104,7 +104,9 @@ class Pilot:
             no_teacher_generation=True, no_encoding=True, no_student_training=True)
         p=self.out/'protocol.json'
         if p.exists():
-            assert json.loads(p.read_text()) == protocol, 'Refusing changed protocol'
+            recorded=json.loads(p.read_text())
+            assert {k:v for k,v in recorded.items() if k!='source'}=={k:v for k,v in protocol.items() if k!='source'}, 'Refusing changed protocol'
+            protocol=recorded
         else:
             B.atomic_json(p, protocol)
         self.protocol = protocol

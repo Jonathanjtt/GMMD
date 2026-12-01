@@ -1,0 +1,94 @@
+{
+  "rank": 4,
+  "status": "固定对角噪声后，完整训练集的校准仍未达门槛。 逐条件自由因子可拟合，不能将网络失败直接归因于该协方差族不可能。",
+  "direct": {
+    "completed": true,
+    "steps": 2000,
+    "selected_step": 1500,
+    "empirical_gate_passed": true,
+    "limits": "Compare per-root free factor optimization with network factors in the same covariance family. Direct success only establishes empirical feasibility, not a usable conditional predictor. Direct factors are never used as an inference accelerator or for validation images.",
+    "initial_train": {
+      "native": 1.5002711805926827,
+      "composite": 3.897201132839969,
+      "calibration_error": 0.8622489695747693,
+      "excess_mean_mse": 0.009739208966493607
+    },
+    "train": {
+      "native": 1.318758999641561,
+      "composite": 0.2459455966532489,
+      "calibration_error": 0.48747740499675274,
+      "excess_mean_mse": 0.009739208966493607
+    },
+    "latest_train": {
+      "native": 1.3080380869366566,
+      "composite": 0.28303986752531773,
+      "calibration_error": 0.5947282500565052,
+      "excess_mean_mse": 0.009739208966493607
+    }
+  },
+  "models": {
+    "native": {
+      "steps": 5000,
+      "max_steps": 12000,
+      "selected_step": 2000,
+      "stop_reason": "validation_plateau",
+      "eligible_for_generation": false,
+      "train": {
+        "native": 1.496239582302139,
+        "composite": 1.8717887411332605,
+        "excess_mean_mse": 0.007100509712472558,
+        "calibration_error": 0.7958791705083665,
+        "p16_variance_ratio": 0.3745610769256018,
+        "p64_variance_ratio": 0.4040015809587203,
+        "p256_variance_ratio": 1.63559551211074,
+        "calibration_reduction": 0.0331550408485638
+      },
+      "val": {
+        "native": 1.4973665214209484,
+        "composite": 2.2146263642300648,
+        "excess_mean_mse": 0.01044316147454083,
+        "calibration_error": 0.8149214996568238,
+        "p16_variance_ratio": 0.370129874907434,
+        "p64_variance_ratio": 0.39157096529379487,
+        "p256_variance_ratio": 1.6367775471881032,
+        "calibration_reduction": 0.033355577816981175
+      }
+    },
+    "composite": {
+      "steps": 5000,
+      "max_steps": 12000,
+      "selected_step": 2000,
+      "stop_reason": "validation_plateau",
+      "eligible_for_generation": false,
+      "train": {
+        "native": 1.4963525278330674,
+        "composite": 1.856029022144606,
+        "excess_mean_mse": 0.007100509712472558,
+        "calibration_error": 0.7611504953504966,
+        "p16_variance_ratio": 0.39547170704463497,
+        "p64_variance_ratio": 0.4838305189041421,
+        "p256_variance_ratio": 1.9017555373720825,
+        "calibration_reduction": 0.07534391292690557
+      },
+      "val": {
+        "native": 1.4974474625571013,
+        "composite": 2.212237172262138,
+        "excess_mean_mse": 0.01044316147454083,
+        "calibration_error": 0.7699485383078961,
+        "p16_variance_ratio": 0.3910534200258553,
+        "p64_variance_ratio": 0.4700940125621855,
+        "p256_variance_ratio": 1.8832096615806222,
+        "calibration_reduction": 0.08670165134099617
+      }
+    }
+  },
+  "missing_arms": [],
+  "validation": {
+    "completed": true,
+    "generated": false,
+    "reason": "No trained arm passed registered validation efficiency gate; no additional teacher generation.",
+    "protocol_sha256": "ae51af6ef2682cd34a393eea22c1aaacedf6afe552626a5bed9607fd4161a11e"
+  },
+  "artifact_audit_passed": true,
+  "visual_review_completed": false
+}

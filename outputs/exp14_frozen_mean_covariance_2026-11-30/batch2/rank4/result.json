@@ -1,0 +1,9 @@
+{
+  "completed": false,
+  "status": "no_completed_fits",
+  "incomplete": [
+    "native",
+    "composite"
+  ],
+  "trained_accelerator": false
+}

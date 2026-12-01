@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "unique_checks": 8,
+  "runs": [
+    {
+      "result": "7 passed in31.20s",
+      "scope": "all four test modules before adding failure-isolation integration check"
+    },
+    {
+      "result": "2 passed in21.15s",
+      "scope": "rank expansion and newly added partial-failure validation integration"
+    }
+  ],
+  "test_sources": {
+    "tests/test_batched_covariance_training.py": "fe103d9ada2fc19399897179347f1def2b814629d07894a19b422d1c93386cbb",
+    "tests/test_frozen_mean_covariance_training.py": "bb0cb0a95604297cf4e03da4c1670002a2dad7d791ca162af33ea6e006729ae9",
+    "tests/test_single_segment_recovery.py": "61a63e47041fb9ced985460374f96731c039ab1fe401124243a15ba201e17645",
+    "tests/test_conditional_mean_training.py": "3a13e478d8c605890a28abd71442f7cc4dc56b957a13b169efb5dbf9cdc9c78e"
+  },
+  "report_preview_audit_errors": {}
+}

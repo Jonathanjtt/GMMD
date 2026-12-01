@@ -1,0 +1,50 @@
+{
+  "stage": "VALIDATION DIAGNOSTIC ONLY",
+  "seeds": [
+    11200001,
+    11200002,
+    11200003,
+    11200004,
+    11200005,
+    11200006,
+    11200007,
+    11200008,
+    11200009,
+    11200010,
+    11200011,
+    11200012,
+    11200013,
+    11200014,
+    11200015,
+    11200016
+  ],
+  "test_used": false,
+  "source_protocol_sha256": "63dc89dcfd968af67175a5992c996cc04dbd352f708bed0e43b321ef07076213",
+  "sources": {
+    "gmmd/experiments/gmm_first_training_v2.py": "de71cf4c895fa026664ae8f390dbecd25e3a562bc5daca4161ca856726cdff6c",
+    "gmmd/experiments/gmm_first_model_v2.py": "2ab89eaa6192d6e34511f410095b3eeb80c029374a342b7bbd0294248a96a7de",
+    "gmmd/experiments/gmm_first_model.py": "8a4bcd06f96d3f3bca8fd7cc8c5f613a181bbeb6cf2cfa21b89fc1eda3d6af9b",
+    "gmmd/experiments/transition_student.py": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+    "gmmd/pipeline.py": "cde4a823004cd39130e21bf0fd0e14fb48e17d192b87c63b642934055475d2bf",
+    "gmmd/teachers/score_sde/teacher.py": "b56142796a36729cbc8cd4f528de8692ecb95efabb59718e4c8d9fc90bfb69be",
+    "gmmd/experiments/exp11_budget_validation.py": "5855c527080b237d348a5dbd86c1e94709ea02e2e564220e601513eea09c0557"
+  },
+  "models": {
+    "1": "fd123d466342d410bab18e49f10c93a86fcbad2ca6f283bae7ebc7dfe20c0adf",
+    "4": "79a65b6a1cd45f79ef8f414e9e4d4c0e7ece21c1797b5ad162dc1c7a1f6728ef"
+  },
+  "purpose": "Disambiguate learned-jump quality from weakness of the original 25-stride teacher baseline. No tuning or sweep.",
+  "baseline": "Same cached native prefix800, then816 coarse updates over800:2000, maximum stride2. Total1616 calls. Final predictor mean returned.",
+  "reference": "Cached branch0 native endpoint1184, then816 native steps to2000. Total2000 offline+online calls. Prefix and384-step transition already cached; no recomputation.",
+  "gmm": "Frozen best K1/K4, shared per-root Gaussian draws;16 fine updates1184:1200 then800 fine updates1200:2000, with one continuous shared suffix noise stream.",
+  "timing": "Only generated tail wall time is timed, in batches of4 on one GPU. Reference has816 cached-tail calls; distributed teacher has816 tail calls; GMM has816 tail calls plus one student. Not an end-to-end speed measurement. Offline reference cache is not free inference.",
+  "draws_per_root": 1,
+  "root_batch": 4,
+  "methods": [
+    "teacher2000_cached",
+    "teacher1616_distributed_suffix",
+    "k1",
+    "k4"
+  ],
+  "limits": "16 previously used validation roots; one draw per root; exploratory quality comparison. No population claim or checkpoint selection."
+}

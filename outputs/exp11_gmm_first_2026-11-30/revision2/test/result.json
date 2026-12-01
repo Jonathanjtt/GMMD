@@ -1,0 +1,2014 @@
+{
+  "completed": true,
+  "roots": [
+    {
+      "seed": 11300001,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 68.49563138489611
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.642386860912666
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.784148355945945
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.64205176499672
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.30946773290634155,
+        "k1": 0.3738662302494049,
+        "k4": 0.4324243366718292
+      }
+    },
+    {
+      "seed": 11300002,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 68.24280491517857
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.119637231109664
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.11360579705797
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.03652545413934
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.40592536330223083,
+        "k1": 0.29495999217033386,
+        "k4": 0.401520311832428
+      }
+    },
+    {
+      "seed": 11300003,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 68.57606300385669
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.202753267018124
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.449625607114285
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.28603919199668
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.3243134319782257,
+        "k1": 0.5580529570579529,
+        "k4": 0.4545491635799408
+      }
+    },
+    {
+      "seed": 11300004,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.56632013898343
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.03056617383845
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.03381639090367
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.98234981298447
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.2636266350746155,
+        "k1": 0.2069290280342102,
+        "k4": 0.41943857073783875
+      }
+    },
+    {
+      "seed": 11300005,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.10103193111718
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.92897109594196
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.75886551709846
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.89839757187292
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.527531087398529,
+        "k1": 0.40605637431144714,
+        "k4": 0.5151069164276123
+      }
+    },
+    {
+      "seed": 11300006,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.65222260612063
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.99270982691087
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.97687963512726
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.834251628024504
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.34992891550064087,
+        "k1": 0.45726871490478516,
+        "k4": 0.49354857206344604
+      }
+    },
+    {
+      "seed": 11300007,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.87135199084878
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.04885612707585
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.124036085093394
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.088982444955036
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.40928298234939575,
+        "k1": 0.5971254706382751,
+        "k4": 0.44056007266044617
+      }
+    },
+    {
+      "seed": 11300008,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.52385037299246
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.03735869796947
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.961385139031336
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.98936852696352
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.4049000144004822,
+        "k1": 0.4944905638694763,
+        "k4": 0.45077431201934814
+      }
+    },
+    {
+      "seed": 11300009,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.61536349332891
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.05575666530058
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.0474969483912
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.99191839317791
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.31818777322769165,
+        "k1": 0.555280327796936,
+        "k4": 0.4930969178676605
+      }
+    },
+    {
+      "seed": 11300010,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 71.11907821707428
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.38191005215049
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.39975547604263
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.41511066700332
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.37129172682762146,
+        "k1": 0.5296828746795654,
+        "k4": 0.5101610422134399
+      }
+    },
+    {
+      "seed": 11300011,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.4983405531384
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.85613032709807
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.945273290155455
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.930883357068524
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.22166363894939423,
+        "k1": 0.5224885940551758,
+        "k4": 0.6023900508880615
+      }
+    },
+    {
+      "seed": 11300012,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.44470910704695
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.87806614814326
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.94159270194359
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.95991709618829
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.4477230906486511,
+        "k1": 0.5776041150093079,
+        "k4": 0.5895769000053406
+      }
+    },
+    {
+      "seed": 11300013,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.0120690590702
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.57349500013515
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.56350966193713
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.556947029195726
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.40398597717285156,
+        "k1": 0.586566686630249,
+        "k4": 0.48133209347724915
+      }
+    },
+    {
+      "seed": 11300014,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.45743830013089
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.89058666815981
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.89179500308819
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.91841643396765
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3379753828048706,
+        "k1": 0.4617927074432373,
+        "k4": 0.4410173296928406
+      }
+    },
+    {
+      "seed": 11300015,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.50897547998466
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.91555593418889
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.09984362917021
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.1584074201528
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.33540409803390503,
+        "k1": 0.49305179715156555,
+        "k4": 0.5077771544456482
+      }
+    },
+    {
+      "seed": 11300016,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.81892537977546
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.24439810193144
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.162823183927685
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.14576894696802
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.38985729217529297,
+        "k1": 0.31924253702163696,
+        "k4": 0.38697680830955505
+      }
+    },
+    {
+      "seed": 11300017,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.61785721499473
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.79317823587917
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.05146540678106
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.055884460918605
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.3703773319721222,
+        "k1": 0.5553046464920044,
+        "k4": 0.46069175004959106
+      }
+    },
+    {
+      "seed": 11300018,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.65199711499736
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.00127046206035
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.96809505694546
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.880482111824676
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.5804875493049622,
+        "k1": 0.45315659046173096,
+        "k4": 0.39282068610191345
+      }
+    },
+    {
+      "seed": 11300019,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.68367696600035
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.03728045593016
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.06729425606318
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.05533796013333
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.47051364183425903,
+        "k1": 0.7278112769126892,
+        "k4": 0.6280359625816345
+      }
+    },
+    {
+      "seed": 11300020,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.38976601185277
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.138670166023076
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.26363427308388
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.088213491020724
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.3608926236629486,
+        "k1": 0.3857555091381073,
+        "k4": 0.27890849113464355
+      }
+    },
+    {
+      "seed": 11300021,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.40945231518708
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.83463424700312
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.85459471307695
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.85832781018689
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.3324466049671173,
+        "k1": 0.44797375798225403,
+        "k4": 0.3681601285934448
+      }
+    },
+    {
+      "seed": 11300022,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.53844755422324
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.959253375185654
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.83570977905765
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.77390133612789
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.2613804340362549,
+        "k1": 0.7064504027366638,
+        "k4": 0.45099738240242004
+      }
+    },
+    {
+      "seed": 11300023,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.40456406096928
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.84321820992045
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.83279194217175
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.81857883394696
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999997615814209,
+        "teacher1616": 0.3764972984790802,
+        "k1": 0.3870498538017273,
+        "k4": 0.630925178527832
+      }
+    },
+    {
+      "seed": 11300024,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.54439673712477
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.937364489072934
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.8338422041852
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.94263373804279
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3602001965045929,
+        "k1": 0.36860811710357666,
+        "k4": 0.4613821506500244
+      }
+    },
+    {
+      "seed": 11300025,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 67.59645439498127
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 54.96921247802675
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 54.972946400986984
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.20677417493425
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.000000238418579,
+        "teacher1616": 0.3245343565940857,
+        "k1": 0.5649856925010681,
+        "k4": 0.6125556826591492
+      }
+    },
+    {
+      "seed": 11300026,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 66.50041443528607
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 53.59288551006466
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.46065149619244
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.69900047290139
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.5266425013542175,
+        "k1": 0.6305468082427979,
+        "k4": 0.6393121480941772
+      }
+    },
+    {
+      "seed": 11300027,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 65.74216070235707
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 53.13919882220216
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.10521306609735
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.65512655605562
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.2216133177280426,
+        "k1": 0.41593512892723083,
+        "k4": 0.40984806418418884
+      }
+    },
+    {
+      "seed": 11300028,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.01179985608906
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.802756996126845
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.77220733417198
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.62396005517803
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.22508245706558228,
+        "k1": 0.3121377229690552,
+        "k4": 0.44810178875923157
+      }
+    },
+    {
+      "seed": 11300029,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 69.49907036195509
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.07374801207334
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.07894510985352
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.546963853761554
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999997615814209,
+        "teacher1616": 0.4736229479312897,
+        "k1": 0.5307596325874329,
+        "k4": 0.6084181666374207
+      }
+    },
+    {
+      "seed": 11300030,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 67.58084646286443
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 54.14131596405059
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 54.329383781179786
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 54.31125857401639
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.36853092908859253,
+        "k1": 0.4295019209384918,
+        "k4": 0.4801364243030548
+      }
+    },
+    {
+      "seed": 11300031,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 66.8485995719675
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 54.07162363291718
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 54.134551655035466
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 54.78762653586455
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3818390667438507,
+        "k1": 0.5800308585166931,
+        "k4": 0.42536112666130066
+      }
+    },
+    {
+      "seed": 11300032,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 69.22720694099553
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.90952653391287
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.64775329595432
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.739725472871214
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.2185489386320114,
+        "k1": 0.4528665244579315,
+        "k4": 0.4230300486087799
+      }
+    },
+    {
+      "seed": 11300033,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 69.27027935208753
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.77444406412542
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.599284135270864
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.18109528720379
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.43018674850463867,
+        "k1": 0.6149575710296631,
+        "k4": 0.5336195230484009
+      }
+    },
+    {
+      "seed": 11300034,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 66.5553620159626
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 53.590834168251604
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.88710529729724
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.89632857707329
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.3237413167953491,
+        "k1": 0.45902514457702637,
+        "k4": 0.5066962838172913
+      }
+    },
+    {
+      "seed": 11300035,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 67.65361417806707
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.38950557890348
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.47164301807061
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.51762609090656
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.2874085009098053,
+        "k1": 0.3441900312900543,
+        "k4": 0.3192637264728546
+      }
+    },
+    {
+      "seed": 11300036,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 69.3022837988101
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.95816717296839
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.65694504091516
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.028779377928004
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3506873846054077,
+        "k1": 0.1411478966474533,
+        "k4": 0.14608234167099
+      }
+    },
+    {
+      "seed": 11300037,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 68.84510130085982
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.622258574003354
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.612885642796755
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.25674167484976
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3429148495197296,
+        "k1": 0.6156311631202698,
+        "k4": 0.6547546982765198
+      }
+    },
+    {
+      "seed": 11300038,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 66.34431947511621
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 53.25899537582882
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 53.38520727213472
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 54.281198964919895
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.1953844279050827,
+        "k1": 0.236555814743042,
+        "k4": 0.25242722034454346
+      }
+    },
+    {
+      "seed": 11300039,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 71.05413131183013
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 57.21600925293751
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.34531632903963
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 57.47530658496544
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.2976554036140442,
+        "k1": 0.4988235831260681,
+        "k4": 0.43683382868766785
+      }
+    },
+    {
+      "seed": 11300040,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 70.25723622995429
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 56.2758525442332
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.42558387503959
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.504962619859725
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.22998690605163574,
+        "k1": 0.4981490671634674,
+        "k4": 0.5325670838356018
+      }
+    },
+    {
+      "seed": 11300041,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 68.58373004524037
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.315502766054124
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.26682763709687
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.31999613204971
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.42463502287864685,
+        "k1": 0.5904325842857361,
+        "k4": 0.6807482242584229
+      }
+    },
+    {
+      "seed": 11300042,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 68.9766425488051
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 55.891506049083546
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 55.72088140202686
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 56.15200906293467
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.4525412619113922,
+        "k1": 0.48432907462120056,
+        "k4": 0.42335081100463867
+      }
+    },
+    {
+      "seed": 11300043,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 69.7678184218239
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 53.57014045212418
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 52.63688582694158
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 52.664666913915426
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.43216672539711,
+        "k1": 0.6144340634346008,
+        "k4": 0.5074543356895447
+      }
+    },
+    {
+      "seed": 11300044,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 58.996795132989064
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 47.73677059891634
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.80480829393491
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.588523390935734
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3395536541938782,
+        "k1": 0.5605907440185547,
+        "k4": 0.3984939455986023
+      }
+    },
+    {
+      "seed": 11300045,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 58.68668516795151
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 47.44971071602777
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.41444102395326
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.18244875990786
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.2871076464653015,
+        "k1": 0.26738521456718445,
+        "k4": 0.4150436520576477
+      }
+    },
+    {
+      "seed": 11300046,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 62.278002445120364
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 50.18090175627731
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.42050833813846
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.11733493418433
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.3329634666442871,
+        "k1": 0.7487852573394775,
+        "k4": 0.6995277404785156
+      }
+    },
+    {
+      "seed": 11300047,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 60.94804369774647
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 49.26961461803876
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.295881907921284
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.224877666914836
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.5249297022819519,
+        "k1": 0.504139244556427,
+        "k4": 0.5770642161369324
+      }
+    },
+    {
+      "seed": 11300048,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 60.31194753199816
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 48.61038259300403
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.11632544291206
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.114049543160945
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.22489790618419647,
+        "k1": 0.21722917258739471,
+        "k4": 0.21077394485473633
+      }
+    },
+    {
+      "seed": 11300049,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 58.76745016104542
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 47.49402605788782
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.47269273176789
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.648328174836934
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.4407881498336792,
+        "k1": 0.5922965407371521,
+        "k4": 0.5768727660179138
+      }
+    },
+    {
+      "seed": 11300050,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 62.43652638909407
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 50.1629422318656
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.70601910492405
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.69940513395704
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.3497105538845062,
+        "k1": 0.2548975646495819,
+        "k4": 0.43699532747268677
+      }
+    },
+    {
+      "seed": 11300051,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 60.72222042595968
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 48.9625187960919
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.092726138886064
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.02345022698864
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.46894338726997375,
+        "k1": 0.5323269367218018,
+        "k4": 0.748707115650177
+      }
+    },
+    {
+      "seed": 11300052,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 60.32026279508136
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 48.60283506521955
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.16687592910603
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.119519060244784
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.38237613439559937,
+        "k1": 0.7223048210144043,
+        "k4": 0.7293152809143066
+      }
+    },
+    {
+      "seed": 11300053,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 58.693812165176496
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 47.46544159529731
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.411707825027406
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.29459745809436
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.40578553080558777,
+        "k1": 0.4030262529850006,
+        "k4": 0.4248378872871399
+      }
+    },
+    {
+      "seed": 11300054,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 60.76618257095106
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 49.14643999002874
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.052087917225435
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.86455389414914
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.25486186146736145,
+        "k1": 0.5863670110702515,
+        "k4": 0.5063591599464417
+      }
+    },
+    {
+      "seed": 11300055,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 59.92693108692765
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 48.44912271993235
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.09603954292834
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.6770972518716
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999999403953552,
+        "teacher1616": 0.3136230409145355,
+        "k1": 0.3248967230319977,
+        "k4": 0.4291817247867584
+      }
+    },
+    {
+      "seed": 11300056,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 57.845523888012394
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 46.718981438083574
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 46.75417783902958
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 46.93661980004981
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.4902205765247345,
+        "k1": 0.6035981774330139,
+        "k4": 0.7374226450920105
+      }
+    },
+    {
+      "seed": 11300057,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 57.91140631795861
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 47.487444520927966
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.43768483796157
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.43208882003091
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.28110092878341675,
+        "k1": 0.6713324785232544,
+        "k4": 0.7022426724433899
+      }
+    },
+    {
+      "seed": 11300058,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 62.38320637214929
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 50.96694146213122
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 52.32122474722564
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 52.27002987614833
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.4366174638271332,
+        "k1": 0.5403675436973572,
+        "k4": 0.5983801484107971
+      }
+    },
+    {
+      "seed": 11300059,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 66.02955860295333
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 53.05854593892582
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 52.84451894974336
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 52.69121039076708
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.34516677260398865,
+        "k1": 0.5658863186836243,
+        "k4": 0.45389512181282043
+      }
+    },
+    {
+      "seed": 11300060,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 63.494833537144586
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 51.53254068410024
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 50.43552650907077
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.75917403399944
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.6423182487487793,
+        "k1": 0.2923031151294708,
+        "k4": 0.4454238712787628
+      }
+    },
+    {
+      "seed": 11300061,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 58.25719386013225
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 47.21064266911708
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.18565889704041
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.13999511813745
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 0.9999998807907104,
+        "teacher1616": 0.16258504986763,
+        "k1": 0.40235593914985657,
+        "k4": 0.5541719794273376
+      }
+    },
+    {
+      "seed": 11300062,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 57.675770132103935
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 46.7297047378961
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.59708741097711
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.260050242068246
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.4783676862716675,
+        "k1": 0.4212903380393982,
+        "k4": 0.44532346725463867
+      }
+    },
+    {
+      "seed": 11300063,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 61.291911092819646
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 49.3612191809807
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.31553478911519
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 49.22990031004883
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0,
+        "teacher1616": 0.49237245321273804,
+        "k1": 0.412661612033844,
+        "k4": 0.44315382838249207
+      }
+    },
+    {
+      "seed": 11300064,
+      "costs": {
+        "teacher2000": {
+          "teacher_calls": 2000,
+          "student_calls": 0,
+          "seconds": 59.77792763290927
+        },
+        "teacher1616": {
+          "teacher_calls": 1616,
+          "student_calls": 0,
+          "seconds": 48.045905131148174
+        },
+        "k1": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 48.05606473307125
+        },
+        "k4": {
+          "teacher_calls": 1616,
+          "student_calls": 1,
+          "seconds": 47.428201500093564
+        }
+      },
+      "cosine_to_teacher": {
+        "teacher2000": 1.0000001192092896,
+        "teacher1616": 0.5009937882423401,
+        "k1": 0.5882623195648193,
+        "k4": 0.4741523265838623
+      }
+    }
+  ],
+  "mean_seconds": {
+    "teacher2000": 66.46693119250267,
+    "teacher1616": 53.664845691699156,
+    "k1": 53.67921391530399,
+    "k4": 53.685301532041194
+  },
+  "mean_paired_cosine": {
+    "teacher2000": 1.0000000027939677,
+    "teacher1616": 0.36870106076821685,
+    "k1": 0.47958301147446036,
+    "k4": 0.4896886348724365
+  },
+  "feature_mmd2": {
+    "teacher1616": 0.25477697000657074,
+    "k1": 0.10405823331140307,
+    "k4": 0.10197191395922878
+  },
+  "feature_spread": {
+    "teacher2000": 1.2714829444885254,
+    "teacher1616": 0.9720937609672546,
+    "k1": 1.231784462928772,
+    "k4": 1.2006655931472778
+  },
+  "bandwidth": 50.208649720445344,
+  "limits": "Single-interval test with800 native prefix calls charged; paired cosine alone cannot establish distributional quality.64 roots; MMD is descriptive and references share prefixes. Inspect all saved images/features. Not a four-jump acceleration result."
+}

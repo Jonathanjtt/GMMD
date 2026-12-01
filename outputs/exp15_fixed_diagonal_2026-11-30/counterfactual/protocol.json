@@ -1,0 +1,47 @@
+{
+  "stage": "TRAINING-ROOT COUNTERFACTUAL ONLY; diagonal/factor attribution, not new fitting or held-out performance",
+  "sources": {
+    "gmmd/experiments/gmm_first_training_v2.py": "de71cf4c895fa026664ae8f390dbecd25e3a562bc5daca4161ca856726cdff6c",
+    "gmmd/experiments/gmm_first_model_v2.py": "2ab89eaa6192d6e34511f410095b3eeb80c029374a342b7bbd0294248a96a7de",
+    "gmmd/experiments/gmm_first_model.py": "8a4bcd06f96d3f3bca8fd7cc8c5f613a181bbeb6cf2cfa21b89fc1eda3d6af9b",
+    "gmmd/experiments/transition_student.py": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+    "gmmd/pipeline.py": "cde4a823004cd39130e21bf0fd0e14fb48e17d192b87c63b642934055475d2bf",
+    "gmmd/teachers/score_sde/teacher.py": "b56142796a36729cbc8cd4f528de8692ecb95efabb59718e4c8d9fc90bfb69be",
+    "gmmd/experiments/multiscale_transition.py": "788819f94a5ea2d09240621aa6274369fce2f92fec8e4d80a138da3dafcc922c",
+    "gmmd/experiments/single_segment_recovery.py": "a0db930eba88b878a3dcbf28ff0bfa742e33fab43b253c7f67d0ecc4a774a822",
+    "gmmd/experiments/conditional_mean_teacher_probe.py": "864b3bd6851d3e310f9cba7bf8b86325ac12c91bacfa2d2cf35bdc97230b8525",
+    "gmmd/experiments/conditional_mean_training.py": "b7123f8517b490c383c36a7d8ad2106ece3fb6a48df46bc8e00bbf4d26e2d474",
+    "gmmd/experiments/frozen_mean_covariance_training.py": "f106837ab685bfdb4f4318f8953faf13d00f71dd8f1364522878835f673184bb",
+    "gmmd/experiments/batched_covariance_training.py": "cc9862fe2d2acf25fd9bfc7eb2bff28c266b7580b634f11eb0367375ee981fdd",
+    "gmmd/experiments/covariance_tradeoff_audit.py": "8e50a5d463a7d188ce68a01538d0727a8c358662276e35a88650b5a99e45a011"
+  },
+  "checkpoints": {
+    "rank4/native/best": "383c484e3a1c956333a12a26238529714f72b3530892d986cb5ace69dd2e6008",
+    "rank4/native/latest": "8cbfe16f1f73126c506b950155ac71b09dc233fc4b91509a6f59c2a4b5e7b5c9",
+    "rank4/composite/best": "236c563c24047cb8e442ccbc4bc8de572998ec0d0803dfdda8395e18bd550ca5",
+    "rank4/composite/latest": "afd474830914bfbf13feca92d513418bdb58d31616f90d466c5103380a614442",
+    "rank16/native/best": "007468578cbaa43fd5e2d2f7f49dca3c7569eea8d1711367877913f9d66fe090",
+    "rank16/native/latest": "0fb3c4df116bd7f257bb237d24607868f36b38fbbf20c2fb3382cd0d614f4f98",
+    "rank16/composite/best": "56d82384a396b59071fa26f32aa4a505b1cb7bb995ef2b34613bd7bae3d0cd3b",
+    "rank16/composite/latest": "606a815b2d103a1910286c1427f3e87c199162b8a3d78431b407728e4d804962"
+  },
+  "mean_checkpoint_sha256": "2058780912e5b221bdbff3eb38401b2950a699862fde48c19945fa0cfb6450ce",
+  "roots": [
+    11100001,
+    11100002,
+    11100003,
+    11100004
+  ],
+  "branches": 8,
+  "interventions": [
+    "initial",
+    "adapted",
+    "restore_diagonal",
+    "restore_factors",
+    "preserve_marginals"
+  ],
+  "decomposition": "Native NLL/D=diagonal-only Gaussian NLL/D+exact low-rank correction. All counterfactuals retain exactly the selected Exp13 mean.",
+  "limits": "Counterfactuals reuse exposed training roots and learned checkpoints. They do not establish generalization, image quality, an accelerator or optimal covariance capacity.",
+  "no_teacher": true,
+  "no_test": true
+}

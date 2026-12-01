@@ -1,0 +1,169 @@
+{
+  "rank": 16,
+  "status": "完整验证校准门槛通过；需要联合图像、分布、多样性和同预算teacher判断质量。 逐条件自由因子可拟合，不能将网络失败直接归因于该协方差族不可能。",
+  "direct": {
+    "completed": true,
+    "steps": 2000,
+    "selected_step": 1000,
+    "empirical_gate_passed": true,
+    "limits": "Compare per-root free factor optimization with network factors in the same covariance family. Direct success only establishes empirical feasibility, not a usable conditional predictor. Direct factors are never used as an inference accelerator or for validation images.",
+    "initial_train": {
+      "native": 1.5002681583013273,
+      "composite": 3.8920315486407033,
+      "calibration_error": 0.8622014969587326,
+      "excess_mean_mse": 0.009739208966493607
+    },
+    "train": {
+      "native": 1.002777792574789,
+      "composite": -0.7043665130367607,
+      "calibration_error": 0.6776778808174034,
+      "excess_mean_mse": 0.009739208966493607
+    },
+    "latest_train": {
+      "native": 1.0056497544983727,
+      "composite": -0.5949933695093277,
+      "calibration_error": 1.2426205072551966,
+      "excess_mean_mse": 0.009739208966493607
+    }
+  },
+  "models": {
+    "native": {
+      "steps": 12000,
+      "max_steps": 12000,
+      "selected_step": 9000,
+      "stop_reason": "validation_plateau",
+      "eligible_for_generation": true,
+      "train": {
+        "native": 1.4937731746857295,
+        "composite": 0.9144795397244159,
+        "excess_mean_mse": 0.007100509712472558,
+        "calibration_error": 0.464244233167733,
+        "p16_variance_ratio": 0.6407155130291358,
+        "p64_variance_ratio": 0.9714276527520269,
+        "p256_variance_ratio": 2.2817947254516184,
+        "calibration_reduction": 0.4360089373589904
+      },
+      "val": {
+        "native": 1.4963976025749395,
+        "composite": 1.3529677655015873,
+        "excess_mean_mse": 0.01044316147454083,
+        "calibration_error": 0.4704342827438571,
+        "p16_variance_ratio": 0.6325913886539638,
+        "p64_variance_ratio": 0.9366867737844586,
+        "p256_variance_ratio": 2.2967474395409226,
+        "calibration_reduction": 0.4419600555620483
+      },
+      "energy_delta_vs_fixed_mean": {
+        "mean": -0.04964423179626465,
+        "low": -0.07725300323218107,
+        "high": -0.022398384101688876,
+        "roots": 16,
+        "interpretation": "Descriptive paired root bootstrap; exposed validation and selected checkpoints, not a confirmatory test."
+      },
+      "cosine_delta_vs_fixed_mean": {
+        "mean": -0.069226642139256,
+        "low": -0.12168522977735848,
+        "high": -0.02498308424837888,
+        "roots": 16,
+        "interpretation": "Descriptive paired root bootstrap; exposed validation and selected checkpoints, not a confirmatory test."
+      }
+    },
+    "composite": {
+      "steps": 7000,
+      "max_steps": 12000,
+      "selected_step": 4000,
+      "stop_reason": "validation_plateau",
+      "eligible_for_generation": true,
+      "train": {
+        "native": 1.4957694581243626,
+        "composite": 1.1759289092067018,
+        "excess_mean_mse": 0.007100509712472558,
+        "calibration_error": 0.41566059740792605,
+        "p16_variance_ratio": 0.7123281498206779,
+        "p64_variance_ratio": 1.0414321678690612,
+        "p256_variance_ratio": 2.2012661448679864,
+        "calibration_reduction": 0.49503118125886736
+      },
+      "val": {
+        "native": 1.4967426704528386,
+        "composite": 1.4627072585988796,
+        "excess_mean_mse": 0.01044316147454083,
+        "calibration_error": 0.414104069796546,
+        "p16_variance_ratio": 0.7066475567407906,
+        "p64_variance_ratio": 1.0197473736479878,
+        "p256_variance_ratio": 2.1992601035162807,
+        "calibration_reduction": 0.5087802471517224
+      },
+      "energy_delta_vs_fixed_mean": {
+        "mean": -0.06829293817281723,
+        "low": -0.09110750947147608,
+        "high": -0.045682773366570485,
+        "roots": 16,
+        "interpretation": "Descriptive paired root bootstrap; exposed validation and selected checkpoints, not a confirmatory test."
+      },
+      "cosine_delta_vs_fixed_mean": {
+        "mean": -0.06023566238582134,
+        "low": -0.0926609675399959,
+        "high": -0.02638125210069121,
+        "roots": 16,
+        "interpretation": "Descriptive paired root bootstrap; exposed validation and selected checkpoints, not a confirmatory test."
+      }
+    }
+  },
+  "missing_arms": [],
+  "validation": {
+    "completed": true,
+    "generated": true,
+    "eligible": [
+      "mean_frozen",
+      "native",
+      "composite"
+    ],
+    "protocol_sha256": "ae51af6ef2682cd34a393eea22c1aaacedf6afe552626a5bed9607fd4161a11e",
+    "conditional_energy": {
+      "0": {
+        "initial_k1": 0.6546763703227043,
+        "initial_k4": 0.66537956148386,
+        "mean_frozen": 0.6412652283906937,
+        "native": 0.5940110385417938,
+        "composite": 0.5716423466801643
+      },
+      "16": {
+        "initial_k1": 0.6375605389475822,
+        "initial_k4": 0.6323334276676178,
+        "mean_frozen": 0.6189139932394028,
+        "native": 0.5692697614431381,
+        "composite": 0.5506210550665855
+      }
+    },
+    "final_mmd2": {
+      "teacher1616_distributed_suffix": -0.009346461935352934,
+      "k1": 0.09688919062593637,
+      "k4": 0.11303349175107091,
+      "mean_frozen": 0.07692631204775657,
+      "native": 0.10399420589692498,
+      "composite": 0.0847561726219268
+    },
+    "final_cosine": {
+      "teacher2000_cached": 1.0000000074505806,
+      "teacher1616_distributed_suffix": 0.6182765774428844,
+      "k1": 0.4805199410766363,
+      "k4": 0.4234875119291246,
+      "mean_frozen": 0.5057256687432528,
+      "native": 0.43649902660399675,
+      "composite": 0.4454900063574314
+    },
+    "final_spread": {
+      "teacher2000_cached": 1.3142324686050415,
+      "teacher1616_distributed_suffix": 1.2478996515274048,
+      "k1": 1.1914880275726318,
+      "k4": 1.1608954668045044,
+      "mean_frozen": 1.1990044116973877,
+      "native": 1.1732038259506226,
+      "composite": 1.2235409021377563
+    },
+    "limits": "16 exposed validation roots,not a fresh test. Cached baseline tail timing is from a different job; compare quality but do not claim cross-job latency advantage. Inspect all images and conditional spread before conclusions."
+  },
+  "artifact_audit_passed": true,
+  "visual_review_completed": false
+}

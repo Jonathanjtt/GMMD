@@ -1,0 +1,71 @@
+{
+  "automated_report_complete": true,
+  "preview": false,
+  "reports": {
+    "4": {
+      "rank": 4,
+      "status": "固定4个输入的协方差拟合未过门槛；完整训练自动跳过。优化与该协方差族的限制仍需区分。",
+      "diagnostic": {
+        "passed": false,
+        "reason": "Empirical frozen-mean covariance fit failed registered gate; retain negative result, full fits and generation stop.",
+        "arms": {
+          "native": {
+            "initial_calibration": 0.8622489695747693,
+            "selected_calibration": 1.2770549307266872,
+            "native_nll_delta": -0.004993920968096033
+          },
+          "composite": {
+            "initial_calibration": 0.8622489695747693,
+            "selected_calibration": 0.8622489695747693,
+            "native_nll_delta": 0.0
+          }
+        }
+      },
+      "models": {},
+      "missing_arms": [
+        "native",
+        "composite"
+      ],
+      "validation": null,
+      "artifact_audit_passed": true,
+      "visual_review_completed": false,
+      "limits": "自动报告审核数值和文件，整理全部已保存图像；未声称人工视觉审阅、独立测试或加速成功。",
+      "preview": false
+    },
+    "16": {
+      "rank": 16,
+      "status": "固定4个输入的协方差拟合未过门槛；完整训练自动跳过。优化与该协方差族的限制仍需区分。",
+      "diagnostic": {
+        "passed": false,
+        "reason": "Empirical frozen-mean covariance fit failed registered gate; retain negative result, full fits and generation stop.",
+        "arms": {
+          "native": {
+            "initial_calibration": 0.8622014969587326,
+            "selected_calibration": 1.0272253199170032,
+            "native_nll_delta": -0.019965749383242137
+          },
+          "composite": {
+            "initial_calibration": 0.8622014969587326,
+            "selected_calibration": 0.8622014969587326,
+            "native_nll_delta": 0.0
+          }
+        }
+      },
+      "models": {},
+      "missing_arms": [
+        "native",
+        "composite"
+      ],
+      "validation": null,
+      "artifact_audit_passed": true,
+      "visual_review_completed": false,
+      "limits": "自动报告审核数值和文件，整理全部已保存图像；未声称人工视觉审阅、独立测试或加速成功。",
+      "preview": false
+    }
+  },
+  "audit_errors": {},
+  "protocol_sha256": "b3318a04472649fe90425534d3e29cbaaeaa74981fd67b8829354187a2b76deb",
+  "scheduler": "JobID|JobName|State|Elapsed|ExitCode\n25195613|gmmd-exp14b-r4_diagnostic|FAILED|00:04:14|1:0\n25195616|gmmd-exp14b-r4_native|CANCELLED|00:00:00|0:0\n25195617|gmmd-exp14b-r4_composite|CANCELLED|00:00:00|0:0\n25195618|gmmd-exp14b-r4_validation|COMPLETED|00:00:34|0:0\n25195625|gmmd-exp14b-r16_diagnostic|FAILED|00:04:23|1:0\n25195627|gmmd-exp14b-r16_native|CANCELLED|00:00:00|0:0\n25195628|gmmd-exp14b-r16_composite|CANCELLED|00:00:00|0:0\n25195629|gmmd-exp14b-r16_validation|COMPLETED|00:00:16|0:0\n25195630|gmmd-exp14b-report|RUNNING|00:00:06|0:0\n",
+  "finished_utc": "2026-11-30T13:28:33.019000+00:00",
+  "trained_accelerator": false
+}

@@ -1,0 +1,44 @@
+{
+  "source_sha256": "302f55a8256666ff4bbaa51d5b9067ae89fc9eb215cc64fd0325776eddb4a609",
+  "parent_protocol_sha256": "d92e588a6f9bfab153980670bc9e4e35e3ac76e880a054bdf4e131649aff754b",
+  "engine_sha256": "a4f46bbaf19c429973aa192d6a08d909df5261ae0cd1b188f88eeb9c6d5b9385",
+  "training_protocol_sha256": "e48a7882cf714718cf3a609e9cf78a4b1d913f5e8e60f77a6892d53f7e9f6107",
+  "methods": [
+    "k1_first",
+    "k1_rank",
+    "k4_first",
+    "k4_rank"
+  ],
+  "test_roots": [
+    940001,
+    940002,
+    940003,
+    940004,
+    940005,
+    940006,
+    940007,
+    940008,
+    940009,
+    940010,
+    940011,
+    940012,
+    940013,
+    940014,
+    940015,
+    940016
+  ],
+  "checkpoints": {
+    "1": "7c1c70c6aac3ebdad1f4fc85d06bc03c0fe50c9a38eb825ce2629659774658ba",
+    "4": "f5b8cd97077ce1aa1d8106fcd80923a97f48af9c09c8df98ebf9380b2ca2308d"
+  },
+  "reused_controls": {
+    "k1_first": "a278f2138e3fab9880a5fbadecca38c346a7792249c808806740f6be2d1701c6",
+    "k1_rank": "58ce4e3870b8f859c37f1030fd30e2391d53efe4eb1ffa423bc36a88add2a7b1",
+    "k4_first": "dba23354a0dae27c1ae8200b432f27d3b8e50db4aee02c7ced54fdb43ee11620",
+    "k4_rank": "2d58099d1a8d527fcf04a623ce00b18f397f5f2929e34a8850e0fcda81c492d9",
+    "teacher39": "6031cf34c9c3e3806b071d9dd44bf669bb43ffe70bfcbfc0efc6cf2f874e1abc",
+    "teacher1000": "00e0dabdc64e764ade019f8ad5b10a460ecbb5e0eab1e8513816ef8aa8737f7f"
+  },
+  "design": "Same16 previously inspected Exp7 test roots, same4-candidate noise, ranking and16 teacher repair updates;39 suffix calls/image. Original teacher39/native and4k images reused. No fresh-population confirmation or acceleration claim.",
+  "selection": "Only validation NLL selects checkpoints; all four methods and all16 roots reported. Extension was motivated by unfinished training, not selected by test outcomes."
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "counts": {
+    "train": {
+      "roots": 256,
+      "targets": 2048
+    },
+    "val": {
+      "roots": 64,
+      "targets": 512
+    }
+  },
+  "unique_branch_seeds": 2560,
+  "sources_verified": true,
+  "model_hashes_verified": true,
+  "training_objective_tests": "tests/test_gmm_first.py; recorded in submission manifest"
+}

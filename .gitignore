@@ -38,3 +38,8 @@ outputs/exp6_teacher_expansion_n1024/locks/
 outputs/exp6_teacher_expansion_n1024/samples/*.png
 !outputs/exp6_teacher_expansion_n1024/samples/batch1000064_1000067.png
 !outputs/exp6_teacher_expansion_n1024/samples/batch1000064_1000067.npz
+
+# Exp7–Exp16 publication: checkpoints and optimizer states remain local.
+outputs/**/*.pt
+outputs/**/*.pth
+outputs/**/*.ckpt

@@ -47,7 +47,11 @@ def initialize(out=OUT):
       no_teacher_sampling=True,no_student_training=True)
     out.mkdir(parents=True,exist_ok=True)
     p=out/'protocol.json'
-    if p.exists():assert json.loads(p.read_text())==protocol,'Protocol changed'
+    if p.exists():
+        recorded=json.loads(p.read_text())
+        # A teammate's checkout may live elsewhere; retain historical bytes/hashes.
+        assert {k:v for k,v in recorded.items() if k!='bank'}=={k:v for k,v in protocol.items() if k!='bank'},'Protocol changed'
+        return recorded
     else:atomic_json(p,protocol)
     return protocol
 

@@ -1,0 +1,69 @@
+{
+  "dimension": 196608,
+  "true_distribution": "Independent standard normal, perfectly inside the K1 diagonal family.",
+  "estimator": "Coordinatewise unregularized Gaussian MLE of mean and variance;16 independent test samples,three MC seeds.",
+  "rows": [
+    {
+      "n_train": 8,
+      "expected_excess_nll_per_coordinate": 0.2584311397626763,
+      "observed_excess_nll_per_coordinate": [
+        0.2607582480184052,
+        0.258174826056369,
+        0.2569815611095996
+      ],
+      "known_variance_mean_only_expected_excess": 0.0625,
+      "known_variance_mean_only_observed_excess": [
+        0.06239827134107534,
+        0.062096308164678815,
+        0.06252180952408404
+      ]
+    },
+    {
+      "n_train": 16,
+      "expected_excess_nll_per_coordinate": 0.0875041251292793,
+      "observed_excess_nll_per_coordinate": [
+        0.08721101468326853,
+        0.08729700172656707,
+        0.0869494667504973
+      ],
+      "known_variance_mean_only_expected_excess": 0.03125,
+      "known_variance_mean_only_observed_excess": [
+        0.03090905540471356,
+        0.031731855473925874,
+        0.03111493433172785
+      ]
+    },
+    {
+      "n_train": 32,
+      "expected_excess_nll_per_coordinate": 0.036788777416671414,
+      "observed_excess_nll_per_coordinate": [
+        0.0367243909003272,
+        0.036212260547501485,
+        0.03618395411916242
+      ],
+      "known_variance_mean_only_expected_excess": 0.015625,
+      "known_variance_mean_only_observed_excess": [
+        0.01547551993295282,
+        0.015020111169758321,
+        0.015328859818188878
+      ]
+    },
+    {
+      "n_train": 64,
+      "expected_excess_nll_per_coordinate": 0.01693421094981984,
+      "observed_excess_nll_per_coordinate": [
+        0.016842040293412852,
+        0.01632834143018047,
+        0.01738320285546835
+      ],
+      "known_variance_mean_only_expected_excess": 0.0078125,
+      "known_variance_mean_only_observed_excess": [
+        0.007666577181735246,
+        0.007316996435659862,
+        0.008155315864174506
+      ]
+    }
+  ],
+  "interpretation": "A held-out gap in a direct high-dimensional fit can occur even with the exactly correct model family. This control demonstrates finite-sample estimation error, not a proof that actual image transitions are Gaussian or that this alone explains their failures.",
+  "formula": "0.5*[digamma((n-1)/2)+log(2)-log(n)+(n+1)/(n-3)-1], n>3"
+}

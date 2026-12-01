@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "unique_tests": 8,
+  "checks": [
+    "6 original exact-density/gradient/global-sampling/initialization/conditioning tests",
+    "dense-reference projected covariance/composite score/all gradients",
+    "conditional features and previews NPZ round-trip"
+  ],
+  "executions": [
+    {
+      "command": "pytest -q tests/test_single_segment_recovery.py tests/test_gmm_first.py",
+      "result": "7 passed before artifact-only fix"
+    },
+    {
+      "command": "pytest -q tests/test_single_segment_recovery.py",
+      "result": "2 passed after artifact fix; original6 tests unchanged"
+    }
+  ],
+  "supporting_source_hashes": {
+    "run/start_exp12.py": "34d8d9030a228d46d55b3d8cf66944710e09decbfee2aa7cf63f8bf477a00cdd",
+    "run/exp12_status.py": "2f2f757210791f1c477b247d5aea2be9a3e7398d204ce8cbfcb3dbadddc73ef1",
+    "tests/test_single_segment_recovery.py": "61a63e47041fb9ced985460374f96731c039ab1fe401124243a15ba201e17645",
+    "tests/test_gmm_first.py": "43ca71c5fb3573d78b2c69c07613f1a892d484919847ae3bacbdc5af3bce449a",
+    "run/exp11_gmm_first.sbatch": "d20979ddcec6eea1b54ae4439271844e9b8a46633bb18b60b972a7a899ad30a4"
+  }
+}
