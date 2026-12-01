@@ -1,0 +1,580 @@
+{
+  "anchor": 7,
+  "complete": true,
+  "n_branches": 80,
+  "nfe": 4800,
+  "prefix_verification": {
+    "atol": 0.0001,
+    "draw_indices": [
+      0,
+      16,
+      48
+    ],
+    "max_abs_error": 9.5367431640625e-07,
+    "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+    "passed": true,
+    "required": true,
+    "rmse": 9.99220286143024e-08,
+    "rtol": 1e-05
+  },
+  "prefix_verification_nfe": 120,
+  "prefix_verification_seconds": 17.057702062651515,
+  "provenance": {
+    "argv": [
+      "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+      "--config",
+      "exp7_pixel_jump_1000_1100",
+      "ablate-banks",
+      "--anchors",
+      "1",
+      "3",
+      "5",
+      "7"
+    ],
+    "config": {
+      "anchors": {
+        "expected_grid_index": 1000,
+        "n_anchors": 8,
+        "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+        "state_slot": 5,
+        "xT_seed_base": 3200000
+      },
+      "banks": {
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "pilot_eval": 8,
+        "seed_namespace": 71000
+      },
+      "continuation": {
+        "fid_reference_splits": [
+          "train",
+          "validation"
+        ],
+        "n_per_anchor": 8,
+        "pr_k": 3,
+        "pr_subset_seed": 76000,
+        "seed_namespace": 75000
+      },
+      "dct": {
+        "n_radial": 48
+      },
+      "evaluation": {
+        "alpha": 0.05,
+        "bootstrap_seed": 74000,
+        "draw_seed_base": 73000,
+        "feature": "dinov2_vitb14",
+        "n_boot": 10000,
+        "n_draws": 32,
+        "n_perm": 500,
+        "n_projections": 256,
+        "pixel_downsample": 8
+      },
+      "fitting": {
+        "iterations": 100,
+        "k_gmm": 8,
+        "near_empty_mass": 1e-06,
+        "negligible_weight": 0.01,
+        "restarts": 5,
+        "seed_base": 72000,
+        "shrinkage_nu": 0.0,
+        "tol": 1e-08,
+        "variance_floor_frac": 0.0001
+      },
+      "interval": {
+        "i_end": 1100,
+        "i_start": 1000
+      },
+      "jump_ablation": {
+        "arms": [
+          "iso_k1",
+          "dct_k1"
+        ],
+        "baseline_implementation_sha256": "9a51018546dfd17b2a31cceab8dbb310670129ec6c131d88ef2765b16c3c8c33",
+        "baseline_metric_sha256": "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971",
+        "lengths": [
+          30,
+          60,
+          100
+        ],
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "output_dir": "outputs/exp7_pixel_jump_length_ablation",
+        "prefix_verify_atol": 0.0001,
+        "prefix_verify_draw_indices": [
+          0,
+          16,
+          48
+        ],
+        "prefix_verify_rtol": 1e-05,
+        "teacher_checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424"
+      },
+      "name": "exp7_pixel_jump_1000_1100",
+      "output": {
+        "dir": "outputs/exp7_pixel_jump_1000_1100"
+      },
+      "stability": {
+        "diagnostic_anchors": [
+          0,
+          1
+        ],
+        "diagnostic_fit": 64,
+        "min_components_with_N_ge_1": 4,
+        "min_effective_components": 4.0,
+        "min_weight": 0.01
+      },
+      "teacher": {
+        "allow_tf32": false,
+        "batch_size": 64,
+        "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+        "config": "ve/celebahq_256_ncsnpp_continuous",
+        "corrector": "none",
+        "noise_removal": true,
+        "predictor": "reverse_diffusion",
+        "use_ema": true
+      }
+    },
+    "git": {
+      "branch": "exp6-dct-fisher",
+      "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+      "dirty": true
+    },
+    "machine": {
+      "gpu": {
+        "allow_tf32": false,
+        "cudnn_deterministic": true,
+        "index": 0,
+        "name": "NVIDIA H200 NVL",
+        "total_memory_gb": 139.8
+      },
+      "hostname": "atlas",
+      "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+      "torch_cuda": "13.0"
+    },
+    "packages": {
+      "PIL": "12.2.0",
+      "einops": "0.8.2",
+      "jax": "0.10.1",
+      "jaxlib": "0.10.1",
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "pyarrow": "25.0.1",
+      "python": "3.12.13",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.0",
+      "torch": "2.12.1+cu130",
+      "torchvision": "0.27.1+cu130",
+      "umap": "0.5.12"
+    },
+    "timestamp": "2026-11-30T07:54:14+00:00"
+  },
+  "reused_100": true,
+  "seconds": 140.06849277578294,
+  "seed_order": [
+    [
+      "fit",
+      0,
+      8637199430668420277
+    ],
+    [
+      "fit",
+      1,
+      1769007313300003201
+    ],
+    [
+      "fit",
+      2,
+      1918756789148507620
+    ],
+    [
+      "fit",
+      3,
+      276947770337520610
+    ],
+    [
+      "fit",
+      4,
+      7144235597564019523
+    ],
+    [
+      "fit",
+      5,
+      1346909021522774772
+    ],
+    [
+      "fit",
+      6,
+      3351721555247459328
+    ],
+    [
+      "fit",
+      7,
+      1994416309876552033
+    ],
+    [
+      "fit",
+      8,
+      6726345320821952990
+    ],
+    [
+      "fit",
+      9,
+      3894704588132294343
+    ],
+    [
+      "fit",
+      10,
+      6884482977262146079
+    ],
+    [
+      "fit",
+      11,
+      5135619088377393867
+    ],
+    [
+      "fit",
+      12,
+      4374201981782873621
+    ],
+    [
+      "fit",
+      13,
+      8215449368563972497
+    ],
+    [
+      "fit",
+      14,
+      6913280211275008301
+    ],
+    [
+      "fit",
+      15,
+      7143612224854178706
+    ],
+    [
+      "eval_a",
+      0,
+      6309969693008685122
+    ],
+    [
+      "eval_a",
+      1,
+      1691513186090117176
+    ],
+    [
+      "eval_a",
+      2,
+      4366434488003116928
+    ],
+    [
+      "eval_a",
+      3,
+      5829980323055560377
+    ],
+    [
+      "eval_a",
+      4,
+      3303651971465383800
+    ],
+    [
+      "eval_a",
+      5,
+      3828196649226668165
+    ],
+    [
+      "eval_a",
+      6,
+      5574756275303690798
+    ],
+    [
+      "eval_a",
+      7,
+      8745665558734790165
+    ],
+    [
+      "eval_a",
+      8,
+      6734706619788892440
+    ],
+    [
+      "eval_a",
+      9,
+      8345678428555496964
+    ],
+    [
+      "eval_a",
+      10,
+      7578177144688785009
+    ],
+    [
+      "eval_a",
+      11,
+      2113673938294738755
+    ],
+    [
+      "eval_a",
+      12,
+      1429937407127692538
+    ],
+    [
+      "eval_a",
+      13,
+      9032100759443941845
+    ],
+    [
+      "eval_a",
+      14,
+      8150694077375157093
+    ],
+    [
+      "eval_a",
+      15,
+      7785074465395525275
+    ],
+    [
+      "eval_a",
+      16,
+      4259997102288787446
+    ],
+    [
+      "eval_a",
+      17,
+      371563953911517815
+    ],
+    [
+      "eval_a",
+      18,
+      7301066425816437102
+    ],
+    [
+      "eval_a",
+      19,
+      3340021596684903327
+    ],
+    [
+      "eval_a",
+      20,
+      4459208784309273579
+    ],
+    [
+      "eval_a",
+      21,
+      9034116277630766588
+    ],
+    [
+      "eval_a",
+      22,
+      630398746850725784
+    ],
+    [
+      "eval_a",
+      23,
+      1739270746228967562
+    ],
+    [
+      "eval_a",
+      24,
+      2244737661357495624
+    ],
+    [
+      "eval_a",
+      25,
+      323164399205353207
+    ],
+    [
+      "eval_a",
+      26,
+      8646507940507684281
+    ],
+    [
+      "eval_a",
+      27,
+      2136334190076122593
+    ],
+    [
+      "eval_a",
+      28,
+      2603529752479014880
+    ],
+    [
+      "eval_a",
+      29,
+      8368302701940658547
+    ],
+    [
+      "eval_a",
+      30,
+      883577018395110429
+    ],
+    [
+      "eval_a",
+      31,
+      7021362259258295892
+    ],
+    [
+      "eval_b",
+      0,
+      4475182644639645547
+    ],
+    [
+      "eval_b",
+      1,
+      252986409551671245
+    ],
+    [
+      "eval_b",
+      2,
+      6016672203420796362
+    ],
+    [
+      "eval_b",
+      3,
+      2811915248724814679
+    ],
+    [
+      "eval_b",
+      4,
+      5284731030341866154
+    ],
+    [
+      "eval_b",
+      5,
+      5722481752831449070
+    ],
+    [
+      "eval_b",
+      6,
+      6076419788437547981
+    ],
+    [
+      "eval_b",
+      7,
+      8239213640572476174
+    ],
+    [
+      "eval_b",
+      8,
+      1646066348615731364
+    ],
+    [
+      "eval_b",
+      9,
+      2919091488698339577
+    ],
+    [
+      "eval_b",
+      10,
+      711617724390073944
+    ],
+    [
+      "eval_b",
+      11,
+      6877788278864366780
+    ],
+    [
+      "eval_b",
+      12,
+      1468773761955579981
+    ],
+    [
+      "eval_b",
+      13,
+      9016991362075827026
+    ],
+    [
+      "eval_b",
+      14,
+      506851917655149060
+    ],
+    [
+      "eval_b",
+      15,
+      4336486348071831769
+    ],
+    [
+      "eval_b",
+      16,
+      6580442134266329656
+    ],
+    [
+      "eval_b",
+      17,
+      6361524707241043775
+    ],
+    [
+      "eval_b",
+      18,
+      1978606652952604783
+    ],
+    [
+      "eval_b",
+      19,
+      693482358249307248
+    ],
+    [
+      "eval_b",
+      20,
+      3793096545843736530
+    ],
+    [
+      "eval_b",
+      21,
+      672809187502316916
+    ],
+    [
+      "eval_b",
+      22,
+      3779630604540814092
+    ],
+    [
+      "eval_b",
+      23,
+      2780128894854567875
+    ],
+    [
+      "eval_b",
+      24,
+      3257869852670896733
+    ],
+    [
+      "eval_b",
+      25,
+      5183352950463703476
+    ],
+    [
+      "eval_b",
+      26,
+      1129131275647780237
+    ],
+    [
+      "eval_b",
+      27,
+      5963301765919835359
+    ],
+    [
+      "eval_b",
+      28,
+      8942650285638671519
+    ],
+    [
+      "eval_b",
+      29,
+      8613208111524741762
+    ],
+    [
+      "eval_b",
+      30,
+      2699661021624494706
+    ],
+    [
+      "eval_b",
+      31,
+      4149152316712190244
+    ]
+  ],
+  "targets": [
+    1030,
+    1060
+  ]
+}

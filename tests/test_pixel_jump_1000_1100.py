@@ -11,6 +11,8 @@ from gmmd import pipeline as P
 from gmmd.exp5.grid import SeededGenerators
 from gmmd.experiments.pixel_jump_1000_1100 import coarse_ancestral_one
 from gmmd.experiments.pixel_jump_1000_1100 import suffix_checkpointed
+from gmmd.experiments.pixel_jump_1000_1100 import ablation_config, interval, snapshot_rollouts, metric_protocol_sha256
+from gmmd.config import load_config
 from test_teacher_toy import make_teacher
 
 
@@ -111,3 +113,35 @@ def test_suffix_resume_restores_the_exact_noise_stream(tmp_path):
     _,expected,nfe=P.fine_steps(teacher,x.clone(),1100,1300,SeededGenerators(seeds,"cpu"))
     assert torch.equal(resumed,expected)
     assert meta["resumed_from"] == 1200 and meta["nfe"] == nfe == 400
+
+
+def test_ablation_snapshot_stream_matches_each_uninterrupted_prefix():
+    teacher=make_teacher(N=2000)
+    x=torch.tensor([[[[1.2]],[[-0.3]]]],dtype=torch.float32).expand(2,2,1,1).clone()
+    original=x.clone(); seeds=[400,401]
+    saved={}; nfe=0
+    for target,y,nn,_ in snapshot_rollouts(teacher,x,[1030,1060,1100],SeededGenerators(seeds,"cpu")):
+        saved[target]=y.clone();nfe+=nn
+    for target,y in saved.items():
+        expected,_,count=P.fine_steps(teacher,x.clone(),1000,target,SeededGenerators(seeds,"cpu"))
+        assert torch.equal(y,expected)
+        assert count==2*(target-1000)
+    assert nfe==200 and torch.equal(x,original)
+
+
+def test_ablation_views_keep_counts_arms_and_metric_definitions_fixed(monkeypatch):
+    cfg=load_config('exp7_pixel_jump_1000_1100')
+    teacher=make_teacher(N=2000)
+    for n in (30,60,100):
+        c=ablation_config(cfg,n)
+        iv=interval(c,teacher)
+        assert iv['n_updates']==n and iv['predictor_updates']==list(range(1000,1000+n))
+        assert c['banks']['n_fit']==16 and c['banks']['n_eval_a']==c['banks']['n_eval_b']==32
+        assert c['evaluation']==cfg['evaluation']
+        assert c['output']['dir']!=cfg['output']['dir']
+    assert cfg['interval']['i_end']==1100
+    assert metric_protocol_sha256()==cfg['jump_ablation']['baseline_metric_sha256']
+    from gmmd.experiments import pixel_jump_1000_1100 as E
+    monkeypatch.setattr(E.featurize,'__module__','__main__')
+    monkeypatch.setattr(E.compare_features,'__module__','__main__')
+    assert metric_protocol_sha256()==cfg['jump_ablation']['baseline_metric_sha256']

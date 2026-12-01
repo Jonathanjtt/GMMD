@@ -1,0 +1,368 @@
+{
+  "anchor": 2,
+  "eval_a_seeds": [
+    5889331899873153679,
+    4096141391958369048,
+    6717358926756706774,
+    4025770820214280139,
+    5861756464941419675,
+    4392451585460266484,
+    9023812747879201963,
+    1901470268419623442,
+    1401539221989750481,
+    276746071112299307,
+    2456005122076183972,
+    6610283705910513127,
+    3367870343626655685,
+    2448583285133868964,
+    8683594204323694079,
+    4091904380031351612,
+    2479843529904458778,
+    5721063119963929646,
+    3345459892774815205,
+    8162012850140492797,
+    1759493093457074618,
+    2883135551587177903,
+    5956868649239307464,
+    7038411291023004285,
+    812161808902293409,
+    5788862223351343458,
+    270874958511809098,
+    5947390445175529810,
+    130775016368263169,
+    5968065226733162232,
+    1714105378495810821,
+    2460502877656069784
+  ],
+  "eval_b_seeds": [
+    1679774105304017628,
+    6161514694116567359,
+    232476694780979851,
+    4883454200371121048,
+    7966619721814342402,
+    7090308311995739097,
+    3112387933995058988,
+    1186605378136968094,
+    5787002256697477600,
+    3287216468614633723,
+    3371353474158277600,
+    6815412666909823699,
+    5088902533804160691,
+    396749881225395638,
+    7399243093483781597,
+    3615898059506179113,
+    7397859631090883640,
+    424435474500657214,
+    8000590533933343889,
+    9004867643648495533,
+    3216612564898812990,
+    602393319375185485,
+    8071034614775370599,
+    6379251885991015720,
+    477079351748702999,
+    3166348959613824275,
+    3774620090659106928,
+    1188233890224228991,
+    4401093457020286209,
+    4496072583674382019,
+    9043977341003727476,
+    2676979134563466394
+  ],
+  "interval": {
+    "continuous_sigma_end": 1.5904473066329956,
+    "continuous_sigma_start": 1.8607006072998047,
+    "discrete_sigma_end": 1.59036123752594,
+    "discrete_sigma_start": 1.8606022596359253,
+    "end_state": "raw stochastic state after updates [0,1030)",
+    "i_end": 1030,
+    "i_start": 1000,
+    "n_updates": 30,
+    "predictor_updates": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029
+    ],
+    "start_state": "raw stochastic state after updates [0,1000)",
+    "t_end": 0.4847475290298462,
+    "t_start": 0.4997549057006836
+  },
+  "methods": {
+    "dct_k1": {
+      "K": 1,
+      "arm": "dct_k1",
+      "component_draw_counts": [
+        32
+      ],
+      "draws_finite": true,
+      "effective_components": 1.0,
+      "family": "dct",
+      "fit_detail": {
+        "closed_form": true,
+        "variance_denominator": "n (maximum likelihood)"
+      },
+      "fit_seconds": 0.15320663340389729,
+      "metrics": {
+        "dinov2": {
+          "bandwidth": 21.197537817040264,
+          "excess": 0.00693762399530562,
+          "mmd2_floor": 0.006612678718763698,
+          "mmd2_model": 0.013550302714069318,
+          "p_floor": 0.11976047904191617,
+          "p_model": 0.027944111776447105,
+          "swd_floor": 0.17671911678725158,
+          "swd_model": 0.19033524886616324
+        },
+        "pixel": {
+          "bandwidth": 8.260875895176014,
+          "excess": 0.02027890480317618,
+          "mmd2_floor": -0.0006543852235172398,
+          "mmd2_model": 0.01962451957965894,
+          "p_floor": 0.9341317365269461,
+          "p_model": 0.001996007984031936
+        }
+      },
+      "n_draws": 32,
+      "n_eval_per_bank": 32,
+      "n_fit": 16,
+      "nll": 1.2737316154828067,
+      "nll_a": 1.2734989388825098,
+      "nll_b": 1.2739642920831034,
+      "sample_seconds": 0.0008219480514526367,
+      "sample_seconds_per_draw": 2.5685876607894897e-05,
+      "weight_entropy": -0.0,
+      "weights": [
+        1.0
+      ]
+    },
+    "iso_k1": {
+      "K": 1,
+      "arm": "iso_k1",
+      "component_draw_counts": [
+        32
+      ],
+      "draws_finite": true,
+      "effective_components": 1.0,
+      "family": "iso",
+      "fit_detail": {
+        "closed_form": true,
+        "variance_denominator": "n (maximum likelihood)"
+      },
+      "fit_seconds": 0.10302546620368958,
+      "metrics": {
+        "dinov2": {
+          "bandwidth": 21.197537817040264,
+          "excess": 0.007983755068823983,
+          "mmd2_floor": 0.006612678718763698,
+          "mmd2_model": 0.014596433787587682,
+          "p_floor": 0.11976047904191617,
+          "p_model": 0.023952095808383235,
+          "swd_floor": 0.17671911678725158,
+          "swd_model": 0.19168561653631344
+        },
+        "pixel": {
+          "bandwidth": 8.260875895176014,
+          "excess": 0.020563948301722146,
+          "mmd2_floor": -0.0006543852235172398,
+          "mmd2_model": 0.019909563078204906,
+          "p_floor": 0.9341317365269461,
+          "p_model": 0.001996007984031936
+        }
+      },
+      "n_draws": 32,
+      "n_eval_per_bank": 32,
+      "n_fit": 16,
+      "nll": 1.2736994553957073,
+      "nll_a": 1.273473043148098,
+      "nll_b": 1.2739258676433165,
+      "sample_seconds": 0.003911839798092842,
+      "sample_seconds_per_draw": 0.00012224499369040132,
+      "weight_entropy": -0.0,
+      "weights": [
+        1.0
+      ]
+    }
+  },
+  "n_fit": 16,
+  "pilot": false,
+  "provenance": {
+    "argv": [
+      "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+      "--config",
+      "exp7_pixel_jump_1000_1100",
+      "ablate-evaluate",
+      "--anchors",
+      "2",
+      "4",
+      "6"
+    ],
+    "config": {
+      "anchors": {
+        "expected_grid_index": 1000,
+        "n_anchors": 8,
+        "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+        "state_slot": 5,
+        "xT_seed_base": 3200000
+      },
+      "banks": {
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "pilot_eval": 8,
+        "seed_namespace": 71000
+      },
+      "continuation": {
+        "fid_reference_splits": [
+          "train",
+          "validation"
+        ],
+        "n_per_anchor": 8,
+        "pr_k": 3,
+        "pr_subset_seed": 76000,
+        "seed_namespace": 75000
+      },
+      "dct": {
+        "n_radial": 48
+      },
+      "evaluation": {
+        "alpha": 0.05,
+        "bootstrap_seed": 74000,
+        "draw_seed_base": 73000,
+        "feature": "dinov2_vitb14",
+        "n_boot": 10000,
+        "n_draws": 32,
+        "n_perm": 500,
+        "n_projections": 256,
+        "pixel_downsample": 8
+      },
+      "fitting": {
+        "iterations": 100,
+        "k_gmm": 8,
+        "near_empty_mass": 1e-06,
+        "negligible_weight": 0.01,
+        "restarts": 5,
+        "seed_base": 72000,
+        "shrinkage_nu": 0.0,
+        "tol": 1e-08,
+        "variance_floor_frac": 0.0001
+      },
+      "interval": {
+        "i_end": 1030,
+        "i_start": 1000
+      },
+      "jump_ablation": {
+        "arms": [
+          "iso_k1",
+          "dct_k1"
+        ],
+        "baseline_implementation_sha256": "9a51018546dfd17b2a31cceab8dbb310670129ec6c131d88ef2765b16c3c8c33",
+        "baseline_metric_sha256": "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971",
+        "lengths": [
+          30,
+          60,
+          100
+        ],
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "output_dir": "outputs/exp7_pixel_jump_length_ablation",
+        "prefix_verify_atol": 0.0001,
+        "prefix_verify_draw_indices": [
+          0,
+          16,
+          48
+        ],
+        "prefix_verify_rtol": 1e-05,
+        "teacher_checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424"
+      },
+      "name": "exp7_pixel_jump_1000_1100_jump30",
+      "output": {
+        "dir": "outputs/exp7_pixel_jump_length_ablation/jump030"
+      },
+      "stability": {
+        "diagnostic_anchors": [
+          0,
+          1
+        ],
+        "diagnostic_fit": 64,
+        "min_components_with_N_ge_1": 4,
+        "min_effective_components": 4.0,
+        "min_weight": 0.01
+      },
+      "teacher": {
+        "allow_tf32": false,
+        "batch_size": 64,
+        "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+        "config": "ve/celebahq_256_ncsnpp_continuous",
+        "corrector": "none",
+        "noise_removal": true,
+        "predictor": "reverse_diffusion",
+        "use_ema": true
+      }
+    },
+    "git": {
+      "branch": "exp6-dct-fisher",
+      "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+      "dirty": true
+    },
+    "machine": {
+      "gpu": {
+        "allow_tf32": false,
+        "cudnn_deterministic": true,
+        "index": 0,
+        "name": "NVIDIA H200 NVL",
+        "total_memory_gb": 139.8
+      },
+      "hostname": "atlas",
+      "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+      "torch_cuda": "13.0"
+    },
+    "packages": {
+      "PIL": "12.2.0",
+      "einops": "0.8.2",
+      "jax": "0.10.1",
+      "jaxlib": "0.10.1",
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "pyarrow": "25.0.1",
+      "python": "3.12.13",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.0",
+      "torch": "2.12.1+cu130",
+      "torchvision": "0.27.1+cu130",
+      "umap": "0.5.12"
+    },
+    "timestamp": "2026-11-30T07:55:44+00:00"
+  },
+  "shared_draw_seed": 75016,
+  "teacher_floor": {
+    "dinov2_mmd2": 0.006612678718763698,
+    "dinov2_swd": 0.17671911678725158
+  }
+}

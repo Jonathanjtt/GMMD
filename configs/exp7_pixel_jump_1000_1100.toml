@@ -70,3 +70,21 @@ fid_reference_splits = ["train", "validation"]
 pr_k = 3
 pr_subset_seed = 76000
 
+# Local K=1 jump-length comparison. The parent output remains the original 100-step run;
+# all ablation artifacts go into this separate directory. No K=8 fits or continuation.
+[jump_ablation]
+output_dir = "outputs/exp7_pixel_jump_length_ablation"
+lengths = [30, 60, 100]
+arms = ["iso_k1", "dct_k1"]
+n_fit = 16
+n_eval_a = 32
+n_eval_b = 32
+# Fingerprints recorded from the audited original implementation, before this extension.
+baseline_implementation_sha256 = "9a51018546dfd17b2a31cceab8dbb310670129ec6c131d88ef2765b16c3c8c33"
+baseline_metric_sha256 = "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971"
+teacher_checkpoint_sha256 = "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424"
+# Verify one fit, one A, and one B stream per anchor by continuing x_1060 to x_1100.
+prefix_verify_draw_indices = [0, 16, 48]
+prefix_verify_atol = 1.0e-4
+prefix_verify_rtol = 1.0e-5
+
