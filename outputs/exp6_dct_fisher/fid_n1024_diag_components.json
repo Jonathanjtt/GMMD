@@ -1,0 +1,207 @@
+{
+  "tag": "n1024_diag_components",
+  "n_images": 1024,
+  "n_reference": 30000,
+  "reference_splits": [
+    "train",
+    "validation"
+  ],
+  "fid_extractor": "inception-v3-compat/2048",
+  "pr_extractor": "vgg16/fc2_relu",
+  "pr_k": 3,
+  "preprocessing": "sampler float output -> clip(x*255, 0, 255).astype(uint8), identical for every method",
+  "collapse_definition": "mean intensity < 0.10 ([0, 1] scale; exp5's)",
+  "methods": {
+    "teacher": {
+      "fid": 22.552345775689588,
+      "precision": 0.7685546875,
+      "recall": 0.4638671875,
+      "f_score": 0.5785475064381933,
+      "image_stats": {
+        "contrast_mean": 0.25745324113218293,
+        "contrast_sd": 0.039377642220595054,
+        "intensity_mean": 0.417916521897503,
+        "intensity_sd": 0.11975746926056924,
+        "laplacian_rms_mean": 0.089452939088935,
+        "laplacian_rms_sd": 0.023367696603190945,
+        "near_black": 1
+      },
+      "bootstrap": {
+        "sd": 0.7060881757182838
+      }
+    },
+    "exp6:student_dct_endpoints": {
+      "fid": 88.76802023136977,
+      "precision": 0.771484375,
+      "recall": 0.033203125,
+      "f_score": 0.06366618628640777,
+      "image_stats": {
+        "contrast_mean": 0.17182100513451629,
+        "contrast_sd": 0.05023866724915913,
+        "intensity_mean": 0.26264060735702516,
+        "intensity_sd": 0.14199061248820646,
+        "laplacian_rms_mean": 0.05065484281946438,
+        "laplacian_rms_sd": 0.012717604477732335,
+        "near_black": 170
+      },
+      "bootstrap": {
+        "sd": 1.1526501236693776,
+        "diff_vs_teacher_ci95": [
+          62.253328820005706,
+          67.12330103320916
+        ]
+      }
+    },
+    "exp6:student_dct_endpoints_excl26_j01": {
+      "fid": 83.20878320837846,
+      "precision": 0.8212890625,
+      "recall": 0.01953125,
+      "f_score": 0.03815512485481998,
+      "image_stats": {
+        "contrast_mean": 0.19118395569109464,
+        "contrast_sd": 0.0324166886690953,
+        "intensity_mean": 0.34178761294464655,
+        "intensity_sd": 0.10638017639051373,
+        "laplacian_rms_mean": 0.055823301856363645,
+        "laplacian_rms_sd": 0.010206760854695749,
+        "near_black": 6
+      },
+      "bootstrap": {
+        "sd": 0.869423866869582,
+        "diff_vs_teacher_ci95": [
+          56.74643192622886,
+          60.66933487615779
+        ]
+      }
+    },
+    "exp6:student_dct_endpoints_mask_j0x0123456_j1x0123467_j2x0234567": {
+      "fid": 82.26554726167197,
+      "precision": 0.8359375,
+      "recall": 0.0107421875,
+      "f_score": 0.02121179354094579,
+      "image_stats": {
+        "contrast_mean": 0.1979653985804743,
+        "contrast_sd": 0.03087858010528461,
+        "intensity_mean": 0.3759252357521867,
+        "intensity_sd": 0.08302478822876361,
+        "laplacian_rms_mean": 0.0648645425354936,
+        "laplacian_rms_sd": 0.013032015950692583,
+        "near_black": 0
+      },
+      "bootstrap": {
+        "sd": 0.8611708702745875,
+        "diff_vs_teacher_ci95": [
+          55.78828486610151,
+          59.69929666494307
+        ]
+      }
+    },
+    "exp5:student:ablation_endpoints": {
+      "fid": 74.33967087016026,
+      "precision": 0.66015625,
+      "recall": 0.0166015625,
+      "f_score": 0.03238861832611833,
+      "image_stats": {
+        "contrast_mean": 0.17630308086794544,
+        "contrast_sd": 0.04156448692914646,
+        "intensity_mean": 0.3619116098273034,
+        "intensity_sd": 0.12628216388091573,
+        "laplacian_rms_mean": 0.07612571498423315,
+        "laplacian_rms_sd": 0.016080699264169582,
+        "near_black": 49
+      },
+      "bootstrap": {
+        "sd": 0.8536862012736876,
+        "diff_vs_teacher_ci95": [
+          46.61675908016446,
+          50.54534584142783
+        ]
+      }
+    },
+    "exp5:coarse:ancestral:20": {
+      "fid": 69.12629474907118,
+      "precision": 0.7431640625,
+      "recall": 0.017578125,
+      "f_score": 0.034343910462130936,
+      "image_stats": {
+        "contrast_mean": 0.19755499474777244,
+        "contrast_sd": 0.03680516781456664,
+        "intensity_mean": 0.41003688936140026,
+        "intensity_sd": 0.10362725532856917,
+        "laplacian_rms_mean": 0.023038233691780572,
+        "laplacian_rms_sd": 0.0050419481145018204,
+        "near_black": 1
+      },
+      "bootstrap": {
+        "sd": 0.9390784855672633,
+        "diff_vs_teacher_ci95": [
+          41.51032709600774,
+          45.892187427331024
+        ]
+      }
+    }
+  },
+  "pairwise_diff_ci95": {
+    "teacher - exp6:student_dct_endpoints": [
+      -67.12330103320916,
+      -62.253328820005706
+    ],
+    "teacher - exp6:student_dct_endpoints_excl26_j01": [
+      -60.66933487615779,
+      -56.74643192622886
+    ],
+    "teacher - exp6:student_dct_endpoints_mask_j0x0123456_j1x0123467_j2x0234567": [
+      -59.69929666494307,
+      -55.78828486610151
+    ],
+    "teacher - exp5:student:ablation_endpoints": [
+      -50.54534584142783,
+      -46.61675908016446
+    ],
+    "teacher - exp5:coarse:ancestral:20": [
+      -45.892187427331024,
+      -41.51032709600775
+    ],
+    "exp6:student_dct_endpoints - exp6:student_dct_endpoints_excl26_j01": [
+      4.305859687433992,
+      7.759526148903257
+    ],
+    "exp6:student_dct_endpoints - exp6:student_dct_endpoints_mask_j0x0123456_j1x0123467_j2x0234567": [
+      4.961449977831525,
+      8.854076775249645
+    ],
+    "exp6:student_dct_endpoints - exp5:student:ablation_endpoints": [
+      13.57948000074987,
+      18.544357822226054
+    ],
+    "exp6:student_dct_endpoints - exp5:coarse:ancestral:20": [
+      18.12511071444554,
+      23.77105180648396
+    ],
+    "exp6:student_dct_endpoints_excl26_j01 - exp6:student_dct_endpoints_mask_j0x0123456_j1x0123467_j2x0234567": [
+      -0.33122211605721785,
+      2.144592423385015
+    ],
+    "exp6:student_dct_endpoints_excl26_j01 - exp5:student:ablation_endpoints": [
+      8.149858647447953,
+      12.034826633416605
+    ],
+    "exp6:student_dct_endpoints_excl26_j01 - exp5:coarse:ancestral:20": [
+      12.572580773036282,
+      17.408084851631735
+    ],
+    "exp6:student_dct_endpoints_mask_j0x0123456_j1x0123467_j2x0234567 - exp5:student:ablation_endpoints": [
+      7.35010331823757,
+      11.034085541776387
+    ],
+    "exp6:student_dct_endpoints_mask_j0x0123456_j1x0123467_j2x0234567 - exp5:coarse:ancestral:20": [
+      11.665829903228506,
+      16.43254828314519
+    ],
+    "exp5:student:ablation_endpoints - exp5:coarse:ancestral:20": [
+      2.534389547791215,
+      7.253827135151389
+    ]
+  },
+  "real_subset_fid_same_n": 15.057124227929819
+}

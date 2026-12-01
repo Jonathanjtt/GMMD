@@ -1,0 +1,216 @@
+{
+  "label": "POST-HOC",
+  "n_student_chains": 256,
+  "n_teacher_trajectories": 76,
+  "definition": "POST-HOC diagnostic: where along the ten-step chain does a student lose the teacher's global diversity?\n\n    CUDA_VISIBLE_DEVICES=0 python -m gmmd.exp6.diag_diversity [--n 256]\n\nAt every interval boundary b = 1..9 (the start state of interval b, noise level sigma_b) and at the final\nimage (b = 10), the states of 256 student chains (x_T seeds 1,000,000+, identical for every student) are\ncompared with the TEACHER's own trajectory states at the same boundary (exp5's cached anchors: train, val and\ntest trajectories, 76 independent x_T; final images: exp4's 1,024 teacher images).  Each state is\nTweedie-denoised by the fp32 teacher at its boundary time (the final images are used as they are), then\nsummarised across images by\n\n* brightness: the SD over images of each image's mean pixel value (global brightness), and its mean;\n* low-frequency dispersion: the root-mean-square deviation (over images) of the lowest-frequency DCT\n  coefficients (radial bands 0-2 of every channel, ~1.3 k coefficients incl. the DC terms), per coefficient.\n\nRatios student / teacher < 1 mean the student's images are more alike than the teacher's at that point.\nStudents: exp5's isotropic endpoint student, exp6's DCT endpoint student, and the DCT student with only the\nactive component drawn at j0-j2 (gmmd/exp6/diag_components.py).  Writes pilot/diag_chain_diversity.json.\n",
+  "rows": {
+    "teacher": {
+      "1": {
+        "brightness_sd": 0.0738188698887825,
+        "brightness_mean": 0.43774574995040894,
+        "lowfreq_dispersion": 1.9232828935677875
+      },
+      "2": {
+        "brightness_sd": 0.10203708708286285,
+        "brightness_mean": 0.41623982787132263,
+        "lowfreq_dispersion": 2.121613177737923
+      },
+      "3": {
+        "brightness_sd": 0.1109481081366539,
+        "brightness_mean": 0.42404234409332275,
+        "lowfreq_dispersion": 2.5461748998288587
+      },
+      "4": {
+        "brightness_sd": 0.11941692978143692,
+        "brightness_mean": 0.42165353894233704,
+        "lowfreq_dispersion": 2.8790682944712858
+      },
+      "5": {
+        "brightness_sd": 0.11908368021249771,
+        "brightness_mean": 0.4225357472896576,
+        "lowfreq_dispersion": 2.9941761222396552
+      },
+      "6": {
+        "brightness_sd": 0.11910732835531235,
+        "brightness_mean": 0.4226180613040924,
+        "lowfreq_dispersion": 3.0296994999547624
+      },
+      "7": {
+        "brightness_sd": 0.1190866157412529,
+        "brightness_mean": 0.42257440090179443,
+        "lowfreq_dispersion": 3.0371292027612946
+      },
+      "8": {
+        "brightness_sd": 0.11906873434782028,
+        "brightness_mean": 0.42244917154312134,
+        "lowfreq_dispersion": 3.036863979786466
+      },
+      "9": {
+        "brightness_sd": 0.11908267438411713,
+        "brightness_mean": 0.4224413335323334,
+        "lowfreq_dispersion": 3.036926834257124
+      },
+      "10": {
+        "brightness_sd": 0.11981599032878876,
+        "brightness_mean": 0.41791653633117676,
+        "lowfreq_dispersion": 3.1061876641852604
+      }
+    },
+    "exp5:ablation_endpoints": {
+      "1": {
+        "brightness_sd": 0.12452954053878784,
+        "brightness_mean": 0.38813865184783936,
+        "lowfreq_dispersion": 2.2529467818148574
+      },
+      "2": {
+        "brightness_sd": 0.13248424232006073,
+        "brightness_mean": 0.37582093477249146,
+        "lowfreq_dispersion": 2.186824487856604
+      },
+      "3": {
+        "brightness_sd": 0.13959233462810516,
+        "brightness_mean": 0.3634369671344757,
+        "lowfreq_dispersion": 2.3637136372264336
+      },
+      "4": {
+        "brightness_sd": 0.13934414088726044,
+        "brightness_mean": 0.3597205579280853,
+        "lowfreq_dispersion": 2.4036340863946863
+      },
+      "5": {
+        "brightness_sd": 0.13830316066741943,
+        "brightness_mean": 0.3582576811313629,
+        "lowfreq_dispersion": 2.391384362297505
+      },
+      "6": {
+        "brightness_sd": 0.13774323463439941,
+        "brightness_mean": 0.35838741064071655,
+        "lowfreq_dispersion": 2.383154446887003
+      },
+      "7": {
+        "brightness_sd": 0.1371724158525467,
+        "brightness_mean": 0.3586018681526184,
+        "lowfreq_dispersion": 2.376469899259535
+      },
+      "8": {
+        "brightness_sd": 0.13670428097248077,
+        "brightness_mean": 0.358784019947052,
+        "lowfreq_dispersion": 2.3715958984746335
+      },
+      "9": {
+        "brightness_sd": 0.13640697300434113,
+        "brightness_mean": 0.35888248682022095,
+        "lowfreq_dispersion": 2.3687457249840764
+      },
+      "10": {
+        "brightness_sd": 0.1363900750875473,
+        "brightness_mean": 0.3589349687099457,
+        "lowfreq_dispersion": 2.368620323386333
+      }
+    },
+    "dct:lw": {
+      "1": {
+        "brightness_sd": 0.23029440641403198,
+        "brightness_mean": 0.2935836613178253,
+        "lowfreq_dispersion": 3.5297911483438233
+      },
+      "2": {
+        "brightness_sd": 0.2423941045999527,
+        "brightness_mean": 0.2652232050895691,
+        "lowfreq_dispersion": 3.451113547447917
+      },
+      "3": {
+        "brightness_sd": 0.21088753640651703,
+        "brightness_mean": 0.26883041858673096,
+        "lowfreq_dispersion": 3.230056795533931
+      },
+      "4": {
+        "brightness_sd": 0.1988878697156906,
+        "brightness_mean": 0.2642035484313965,
+        "lowfreq_dispersion": 3.191879039659956
+      },
+      "5": {
+        "brightness_sd": 0.19448235630989075,
+        "brightness_mean": 0.26425984501838684,
+        "lowfreq_dispersion": 3.1620744025839076
+      },
+      "6": {
+        "brightness_sd": 0.19147989153862,
+        "brightness_mean": 0.26558035612106323,
+        "lowfreq_dispersion": 3.136615855155369
+      },
+      "7": {
+        "brightness_sd": 0.18943078815937042,
+        "brightness_mean": 0.266554057598114,
+        "lowfreq_dispersion": 3.1171915760561446
+      },
+      "8": {
+        "brightness_sd": 0.18776419758796692,
+        "brightness_mean": 0.2673720419406891,
+        "lowfreq_dispersion": 3.1005100472370115
+      },
+      "9": {
+        "brightness_sd": 0.18695372343063354,
+        "brightness_mean": 0.2677919268608093,
+        "lowfreq_dispersion": 3.092114354756767
+      },
+      "10": {
+        "brightness_sd": 0.1868506520986557,
+        "brightness_mean": 0.2678426504135132,
+        "lowfreq_dispersion": 3.090992669271899
+      }
+    },
+    "dct:lw_den": {
+      "1": {
+        "brightness_sd": 0.09873973578214645,
+        "brightness_mean": 0.41301247477531433,
+        "lowfreq_dispersion": 1.8163848678376175
+      },
+      "2": {
+        "brightness_sd": 0.1223069429397583,
+        "brightness_mean": 0.39937281608581543,
+        "lowfreq_dispersion": 2.0533213278809352
+      },
+      "3": {
+        "brightness_sd": 0.12777923047542572,
+        "brightness_mean": 0.38792622089385986,
+        "lowfreq_dispersion": 2.2513646290321754
+      },
+      "4": {
+        "brightness_sd": 0.12527437508106232,
+        "brightness_mean": 0.38847529888153076,
+        "lowfreq_dispersion": 2.330608191739265
+      },
+      "5": {
+        "brightness_sd": 0.12482508271932602,
+        "brightness_mean": 0.38952040672302246,
+        "lowfreq_dispersion": 2.3382725882866153
+      },
+      "6": {
+        "brightness_sd": 0.12435983121395111,
+        "brightness_mean": 0.3907076120376587,
+        "lowfreq_dispersion": 2.3366332896341597
+      },
+      "7": {
+        "brightness_sd": 0.12411481142044067,
+        "brightness_mean": 0.3914637267589569,
+        "lowfreq_dispersion": 2.3322711877842393
+      },
+      "8": {
+        "brightness_sd": 0.12390844523906708,
+        "brightness_mean": 0.39177703857421875,
+        "lowfreq_dispersion": 2.330633287690938
+      },
+      "9": {
+        "brightness_sd": 0.12389526516199112,
+        "brightness_mean": 0.39186280965805054,
+        "lowfreq_dispersion": 2.3307541832045544
+      },
+      "10": {
+        "brightness_sd": 0.1238863617181778,
+        "brightness_mean": 0.39188557863235474,
+        "lowfreq_dispersion": 2.3308545225728277
+      }
+    }
+  }
+}

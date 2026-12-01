@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "j": 1,
+      "compare": "tf32 vs fp32",
+      "mean_shift_component_sd_max": 0.00017142761498689651,
+      "mean_shift_component_sd_median": 0.00014652581012342125,
+      "logvar_absdiff_max": 0.0002405484585397133,
+      "logvar_absdiff_median": 2.4612713347416104e-05,
+      "stopped": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "j": 1,
+      "compare": "fp32_replicate vs fp32",
+      "mean_shift_component_sd_max": 0.001890006591565907,
+      "mean_shift_component_sd_median": 0.0012698767241090536,
+      "logvar_absdiff_max": 0.007062137080372288,
+      "logvar_absdiff_median": 0.001209586612930913,
+      "stopped": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "j": 5,
+      "compare": "tf32 vs fp32",
+      "mean_shift_component_sd_max": 0.00024869368644431233,
+      "mean_shift_component_sd_median": 0.0002372911258134991,
+      "logvar_absdiff_max": 0.00017784419029065468,
+      "logvar_absdiff_median": 2.5524976676849498e-05,
+      "stopped": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "j": 5,
+      "compare": "fp32_replicate vs fp32",
+      "mean_shift_component_sd_max": 0.02856212481856346,
+      "mean_shift_component_sd_median": 0.023323295637965202,
+      "logvar_absdiff_max": 0.07178361819713641,
+      "logvar_absdiff_median": 0.0009711895428798911,
+      "stopped": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "j": 8,
+      "compare": "tf32 vs fp32",
+      "mean_shift_component_sd_max": 0.0007077535847201943,
+      "mean_shift_component_sd_median": 0.0005519826663658023,
+      "logvar_absdiff_max": 0.0006984255082471691,
+      "logvar_absdiff_median": 7.346575627931173e-05,
+      "stopped": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "j": 8,
+      "compare": "fp32_replicate vs fp32",
+      "mean_shift_component_sd_max": 0.10556011646986008,
+      "mean_shift_component_sd_median": 0.08892487734556198,
+      "logvar_absdiff_max": 0.04620262920285789,
+      "logvar_absdiff_median": 0.0016756382184528462,
+      "stopped": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "settings": {
+    "step": 0.5,
+    "iterations": 25,
+    "K": 8,
+    "M": 4,
+    "anchors": "train 0-3",
+    "metric": "||dm|| / (sqrt(d) * mean band SD); |d log lambda|"
+  },
+  "part": "tf32",
+  "wall_s": 829.9601120855659,
+  "git": {
+    "commit": "cd0167f05fb1025f6fbb7982eac259d6756046e1",
+    "branch": "exp6-dct-fisher",
+    "dirty": true
+  },
+  "cuda_visible_devices": "0",
+  "nvidia_smi": "0, 66247 MiB, 38 %\n1, 2459 MiB, 61 %\n2, 0 MiB, 0 %\n3, 1 MiB, 0 %"
+}
