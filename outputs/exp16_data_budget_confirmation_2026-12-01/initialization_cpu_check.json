@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "hashes": {
+    "1": [
+      "a63aacba4d87d68c968d4f82b072962e5765facd429f4f0b70f91462ef3583fe",
+      "a63aacba4d87d68c968d4f82b072962e5765facd429f4f0b70f91462ef3583fe",
+      "a63aacba4d87d68c968d4f82b072962e5765facd429f4f0b70f91462ef3583fe",
+      "a63aacba4d87d68c968d4f82b072962e5765facd429f4f0b70f91462ef3583fe"
+    ],
+    "4": [
+      "2a1feb0cfa5f1ec9b853d5ff8e32fa8579c1a72c97b67cec7b05cf92afb8479c",
+      "2a1feb0cfa5f1ec9b853d5ff8e32fa8579c1a72c97b67cec7b05cf92afb8479c",
+      "2a1feb0cfa5f1ec9b853d5ff8e32fa8579c1a72c97b67cec7b05cf92afb8479c",
+      "2a1feb0cfa5f1ec9b853d5ff8e32fa8579c1a72c97b67cec7b05cf92afb8479c"
+    ]
+  },
+  "method": "Stream only common64x2 training intersection; do not load unused branches into a full CPU cache.",
+  "prior_attempt": "Redundant full64x8 cached CPU-load check hit login-node memory limit; production32GB worker jobs unaffected."
+}

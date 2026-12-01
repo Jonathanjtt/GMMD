@@ -1,0 +1,21 @@
+{
+  "source_sha256": "7fe73a7c5cf967d095c26d79ef5770857e7d7a320726a6e249a0799f4acca6b8",
+  "training_protocol_sha256": "960d9d6c585111d4747b52eca5b80f6437fd15e2539da62be1bd5176570af888",
+  "chain_engine_sha256": "302f55a8256666ff4bbaa51d5b9067ae89fc9eb215cc64fd0325776eddb4a609",
+  "parent_chain_engine_sha256": "a4f46bbaf19c429973aa192d6a08d909df5261ae0cd1b188f88eeb9c6d5b9385",
+  "parent_protocol_sha256": "d92e588a6f9bfab153980670bc9e4e35e3ac76e880a054bdf4e131649aff754b",
+  "objective": "energy",
+  "methods": [
+    "k1_first",
+    "k1_rank",
+    "k4_first",
+    "k4_rank"
+  ],
+  "feature_engine_sha256": "9e69facd8289ae48afa0b1f80c4477a09ba476bb6b44b5d3ccead0afd2570091",
+  "fixed_state_protocol_sha256": "940e1e4cbead5b54539486df2b073b0e05b911a78e35b80322de78214d72a295",
+  "checkpoints": {
+    "1": "eaf355fcf0f8a073364a5c0a6439227595748bc27006ab16c9b70e04d9a89d52",
+    "4": "60913e48d25eec2e417232b21fcf15a774acfc3cbfb759dae743097799989ed0"
+  },
+  "evaluation": "All16 previously inspected roots;39 suffix calls/image. Four reused fixed-root conditions x3 times x16 held endpoints. Same old test data, no new checkpoint selection. Exploratory, not independent population confirmation."
+}

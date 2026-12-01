@@ -1,0 +1,69 @@
+{
+  "reviewed_utc": "2026-12-01T02:26:19.177398+00:00",
+  "scope": "Saved numerical artifacts only. No training, new teacher calls, test reads, or hyperparameter selection.",
+  "source": "outputs/exp15_fixed_diagonal_2026-11-30/rank16/models/composite/result.json",
+  "source_sha256": "89d77dc66012ec6991ea3502c54a02bcab9c05dddd579cc25eaafee7df3f5a29",
+  "roots": {
+    "train": 256,
+    "val": 64
+  },
+  "branches_per_root": 8,
+  "mean_error_diagnosis": {
+    "train": {
+      "16": {
+        "aggregate_excess_mean_error_to_branch_variance": 0.26598131461222213,
+        "descriptive_root_bootstrap95": [
+          0.2535640329509467,
+          0.2792818144624106
+        ],
+        "branch_mean_estimation_noise_subtracted": true
+      },
+      "64": {
+        "aggregate_excess_mean_error_to_branch_variance": 0.40712328314450896,
+        "descriptive_root_bootstrap95": [
+          0.3699563276860493,
+          0.44743451187386035
+        ],
+        "branch_mean_estimation_noise_subtracted": true
+      },
+      "256": {
+        "aggregate_excess_mean_error_to_branch_variance": 0.800745032679087,
+        "descriptive_root_bootstrap95": [
+          0.674001591358917,
+          0.9367286469333395
+        ],
+        "branch_mean_estimation_noise_subtracted": true
+      }
+    },
+    "val": {
+      "16": {
+        "aggregate_excess_mean_error_to_branch_variance": 0.45319418006275825,
+        "descriptive_root_bootstrap95": [
+          0.41896043677279826,
+          0.4908967390798239
+        ],
+        "branch_mean_estimation_noise_subtracted": true
+      },
+      "64": {
+        "aggregate_excess_mean_error_to_branch_variance": 0.5485473341948494,
+        "descriptive_root_bootstrap95": [
+          0.48009494237255856,
+          0.6275124354764345
+        ],
+        "branch_mean_estimation_noise_subtracted": true
+      },
+      "256": {
+        "aggregate_excess_mean_error_to_branch_variance": 0.8266032752502012,
+        "descriptive_root_bootstrap95": [
+          0.5999426913876038,
+          1.1034988017311227
+        ],
+        "branch_mean_estimation_noise_subtracted": true
+      }
+    }
+  },
+  "interpretation": "Remaining fixed-mean error is material in pooled projections. For an unconstrained Gaussian with fixed mean m, population NLL-optimal covariance is Cov(Y|x)+(E[Y|x]-m)(E[Y|x]-m)^T. This identity explains a possible coupling; these descriptive ratios do not establish it as the causal explanation for this constrained network or final artifacts. Ratios use aggregate error divided by aggregate variance, not averages of per-root ratios.",
+  "data_adequacy": "No controlled root-count or branch-count learning curve exists. Data shortage remains plausible; not established as sole or principal cause. Eight branches imply rank<=7 for empirical centered per-root covariance; direct fit success on reused endpoints is only empirical feasibility.",
+  "primary_existing_evidence": "Exp10 full-moment matched Gaussian removes demonstrated conditional K4 advantage in four explored roots. Exp15 pooled calibration gains do not translate into final-generation gains on exposed validation.",
+  "limits": "Repeatedly exposed validation; estimated moment ratios from eight branches; root bootstrap is descriptive. No claim of distributional equivalence, population Gaussianity, full covariance recovery, universal GMM failure, or novel theorem."
+}

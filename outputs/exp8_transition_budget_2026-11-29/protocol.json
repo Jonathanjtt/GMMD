@@ -1,0 +1,22 @@
+{
+  "source_sha256": "3816be2d4985520425fdc0895f20668f8781a8da0435face72425cce640f2666",
+  "engine_sha256": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+  "parent_protocol_sha256": "d92e588a6f9bfab153980670bc9e4e35e3ac76e880a054bdf4e131649aff754b",
+  "original_checkpoints": {
+    "1": {
+      "latest": "52164149ae4978c5690d5ead9427070a4008f4699cecdc3902bd448ec0589006",
+      "best": "78dc12e27072eec71588852333c876d27cd2ba363aa9e6fce585aee58ce97817"
+    },
+    "4": {
+      "latest": "48f3dae974eceee26f57852db46d21f5ea3a05690dc8c72ce79f8fa06512ff20",
+      "best": "5c986f054cd3b8dc0fda1dc7b4da03cfa70a82d96a4a769533654e928101b849"
+    }
+  },
+  "steps": 20000,
+  "batch": 4,
+  "validation_every": 200,
+  "training": "Restore saved4000-step weights, optimizer and NumPy data RNG; same old64 train/8 validation roots, loss, architecture, lr and data ordering. No oracle-condition data enter neural training. GPU roundoff may differ across devices.",
+  "selection": "Best validation NLL among original and continued checkpoints; no test-based checkpoint selection.",
+  "purpose": "Single budget control for premature stopping, not a hyperparameter sweep.",
+  "evaluation": "Compare both frozen4k and extended20k checkpoints in the independent fixed-condition diagnostic."
+}

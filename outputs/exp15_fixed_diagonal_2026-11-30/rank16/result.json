@@ -1,0 +1,63 @@
+{
+  "completed": true,
+  "status": "validation_complete_needs_review",
+  "validation": {
+    "completed": true,
+    "generated": true,
+    "eligible": [
+      "mean_frozen",
+      "native",
+      "composite"
+    ],
+    "protocol_sha256": "ae51af6ef2682cd34a393eea22c1aaacedf6afe552626a5bed9607fd4161a11e",
+    "conditional_energy": {
+      "0": {
+        "initial_k1": 0.6546763703227043,
+        "initial_k4": 0.66537956148386,
+        "mean_frozen": 0.6412652283906937,
+        "native": 0.5940110385417938,
+        "composite": 0.5716423466801643
+      },
+      "16": {
+        "initial_k1": 0.6375605389475822,
+        "initial_k4": 0.6323334276676178,
+        "mean_frozen": 0.6189139932394028,
+        "native": 0.5692697614431381,
+        "composite": 0.5506210550665855
+      }
+    },
+    "final_mmd2": {
+      "teacher1616_distributed_suffix": -0.009346461935352934,
+      "k1": 0.09688919062593637,
+      "k4": 0.11303349175107091,
+      "mean_frozen": 0.07692631204775657,
+      "native": 0.10399420589692498,
+      "composite": 0.0847561726219268
+    },
+    "final_cosine": {
+      "teacher2000_cached": 1.0000000074505806,
+      "teacher1616_distributed_suffix": 0.6182765774428844,
+      "k1": 0.4805199410766363,
+      "k4": 0.4234875119291246,
+      "mean_frozen": 0.5057256687432528,
+      "native": 0.43649902660399675,
+      "composite": 0.4454900063574314
+    },
+    "final_spread": {
+      "teacher2000_cached": 1.3142324686050415,
+      "teacher1616_distributed_suffix": 1.2478996515274048,
+      "k1": 1.1914880275726318,
+      "k4": 1.1608954668045044,
+      "mean_frozen": 1.1990044116973877,
+      "native": 1.1732038259506226,
+      "composite": 1.2235409021377563
+    },
+    "limits": "16 exposed validation roots,not a fresh test. Cached baseline tail timing is from a different job; compare quality but do not claim cross-job latency advantage. Inspect all images and conditional spread before conclusions."
+  },
+  "incomplete_arms": [],
+  "mean_frozen": true,
+  "diagonal_frozen": true,
+  "protocol_sha256": "ae51af6ef2682cd34a393eea22c1aaacedf6afe552626a5bed9607fd4161a11e",
+  "trained_accelerator": false,
+  "limits": "16 repeatedly exposed validation roots, no test. Mean imperfect; diagonal noise deliberately fixed, total marginal variance may change through factors. Three student forwards and1616 teacher calls; no compressed acceleration claim."
+}

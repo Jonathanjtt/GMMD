@@ -1,0 +1,31 @@
+{
+  "source_sha256": "788819f94a5ea2d09240621aa6274369fce2f92fec8e4d80a138da3dafcc922c",
+  "parent_protocol_sha256": "d92e588a6f9bfab153980670bc9e4e35e3ac76e880a054bdf4e131649aff754b",
+  "parent_source_sha256": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+  "initial_protocol_sha256": "e48a7882cf714718cf3a609e9cf78a4b1d913f5e8e60f77a6892d53f7e9f6107",
+  "initial_checkpoints": {
+    "1": "7c1c70c6aac3ebdad1f4fc85d06bc03c0fe50c9a38eb825ce2629659774658ba",
+    "4": "f5b8cd97077ce1aa1d8106fcd80923a97f48af9c09c8df98ebf9380b2ca2308d"
+  },
+  "parent_diagnostic_quality_sha256": "6ad6f1bc37fe16da6fc213b974e4bce827f64bee5931d87fc027c3467a0968db",
+  "design": "2x2:K1/K4, original NLL-only vs NLL+pooled-energy. Both objectives restart AdamW from the same validation-selected20k weights. Architecture/data/augmentation/batch/lr/4000-step budget match. Old64 train/8 val roots only; no fixed-test endpoints enter training.",
+  "density": "Original full196608-coordinate global mixture, component-specific positive diagonal+rank4. Pooling only evaluates additional linear marginal scores; no coordinate is removed from the model or sampler.",
+  "steps": 4000,
+  "batch": 4,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "seed": 20261129,
+  "validation_every": 200,
+  "scales": [
+    16,
+    32,
+    64
+  ],
+  "energy_weight": 1.0,
+  "train_draws_per_component": 2,
+  "validation_draws_per_component": 8,
+  "objective": "Exact native NLL/dimension + average proper energy score of raw normalized residuals pooled16/32/64. Existing detached-logit gradient preconditioner retained. NLL-only control omits additional energy gradients.",
+  "selection": "SAME validation criterion NLL/dimension+pooled-energy for BOTH objectives, fixed common validation noise. Initial weights eligible; no test-based checkpoint choice.",
+  "rationale": "Exp8 direct K4 improves held-out conditional feature energy while neural K4 largely lacks the gain; likelihood/covariance changes alone do not track perceptual quality. Test a distribution score that emphasizes coarse variability.",
+  "evaluation": "All16 previously inspected full-chain roots with same39 suffix calls; reused4 fixed roots with held-out continuation endpoints. Exploratory follow-up, not fresh population confirmation; no acceleration claim."
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "completed_candidates": [
+    "vq_f4_n64_r16_diag_k1",
+    "vq_f4_n64_r16_diag_k4",
+    "vq_f4_n64_r16_full_k1",
+    "vq_f4_n64_r16_full_k4",
+    "vq_f4_n64_r16_spherical_k1",
+    "vq_f4_n64_r16_spherical_k4"
+  ],
+  "reused_in_full_run": true,
+  "no_test_evaluation": true
+}

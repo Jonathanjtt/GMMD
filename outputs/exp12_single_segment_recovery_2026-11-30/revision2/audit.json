@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "source_copies_verified": true,
+  "selected_checkpoints_and_full_curves_verified": true,
+  "incomplete_arms": [],
+  "protocol_sha256": "b59372eeca19bd2a174eb6a7ef6ab5181ac52c4fa1440e328eb728e12c2770d5",
+  "audit_protocol_sha256": "f4eaebda999f3e3911354b349bbcdf7c3de41bed0711d20b12c1a7c3e2540cc0",
+  "finished_utc": "2026-11-30T09:17:50.962249+00:00",
+  "limits": "Integrity audit is not a quality/acceleration success claim. All data hashes verified during each fit; no new teacher/test computation here."
+}

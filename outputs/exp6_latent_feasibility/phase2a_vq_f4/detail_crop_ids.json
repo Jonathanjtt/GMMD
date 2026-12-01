@@ -1,0 +1,19 @@
+{
+  "selection": "Four lowest validation VQ DINO cosines; failure cases",
+  "mosaic_indices": [
+    18,
+    9,
+    27,
+    56
+  ],
+  "crop": {
+    "y": [
+      64,
+      160
+    ],
+    "x": [
+      48,
+      208
+    ]
+  }
+}

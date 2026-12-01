@@ -1,0 +1,6 @@
+{
+  "completed": true,
+  "generated": false,
+  "reason": "No trained arm passed registered validation efficiency gate; no additional teacher generation.",
+  "protocol_sha256": "ae51af6ef2682cd34a393eea22c1aaacedf6afe552626a5bed9607fd4161a11e"
+}

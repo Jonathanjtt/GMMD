@@ -1,0 +1,24 @@
+{
+  "selected": "pixel_factor_k4",
+  "validation_energy": {
+    "pixel_diag_k1": 0.15967082604765892,
+    "pixel_diag_k4": 0.11666524534424146,
+    "pixel_factor_k1": 0.15470411504308382,
+    "pixel_factor_k4": 0.11490364248553912,
+    "haar_diag_k1": 0.19191263243556023,
+    "haar_diag_k4": 0.16099957997600237
+  },
+  "selection_uses_only_validation": true,
+  "selected_with_adaptive_control": "pixel_factor_k4",
+  "adaptive_validation_energy": {
+    "pixel_diag_k1": 0.15967082604765892,
+    "pixel_diag_k4": 0.11666524534424146,
+    "pixel_factor_k1": 0.15470411504308382,
+    "pixel_factor_k4": 0.11490364248553912,
+    "haar_diag_k1": 0.19191263243556023,
+    "haar_diag_k4": 0.16099957997600237,
+    "haar_shared_detail_k4": 0.1825051394601663
+  },
+  "source_metrics_sha256": "273cad604843194a2a047ab985d154e8455612264d45b83aa306f73b65d3b9bd",
+  "rule": "Select one direct variant by validation conditional DINO energy, save selection before evaluating fresh test endpoints; report every fixed variant without selecting again on test."
+}

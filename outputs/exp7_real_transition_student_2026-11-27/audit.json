@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "data_files": 264,
+  "disjoint_roots": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+  },
+  "decisions": 192,
+  "draws_recomputed": 48,
+  "usable_data_teacher_examples": 310088,
+  "resumed_new_teacher_examples": 200068,
+  "cancelled_inflight_work_unmetered": true,
+  "evaluation_new_teacher_examples": 4272,
+  "all_test_roots_retained": true,
+  "checkpoint_selection_validation_only": true,
+  "protocol_sha256": "d92e588a6f9bfab153980670bc9e4e35e3ac76e880a054bdf4e131649aff754b",
+  "quality_sha256": "1a0b1ddbfb3c169b36ea84835402ba6072d4cd6efd7769ba8ebaa79e77cbee86",
+  "practical_teacher_margin_passed": true
+}

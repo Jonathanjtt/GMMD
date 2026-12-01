@@ -1,0 +1,12 @@
+{
+  "approved": false,
+  "results_sha256": "aed315ccc6cca3968e7d6e431074b84e9f96c1d4695f6eb3a380b0c9abfa3a20",
+  "decision": "Defer Phase 2B: validation SSIM and paired DINO similarity fail the fixed pilot screen.",
+  "observations": "Faces remain recognizable; reconstruction changes local eyes, lips/teeth, hair and background detail. No wholesale image collapse. This is a conservative research gate, not a universal VAE adequacy standard.",
+  "figures": [
+    "val_comparison.png",
+    "lowest_psnr.png"
+  ],
+  "no_gmm_fit": true,
+  "no_teacher_generation": true
+}

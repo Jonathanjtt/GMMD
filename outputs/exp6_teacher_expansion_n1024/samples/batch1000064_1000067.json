@@ -1,0 +1,125 @@
+{
+  "method": "teacher",
+  "protocol_sha256": "7bf9a4a2db740849ea1c7d01c888d2bea5f16244d10aa1b35f8bb9f40693515e",
+  "teacher": {
+    "kind": "VESDE",
+    "N": 2000,
+    "T": 1.0,
+    "eps": 1e-05,
+    "device": "cuda",
+    "image_shape": [
+      3,
+      256,
+      256
+    ],
+    "checkpoint": "/scratch/jt4994/GMMD/data/checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+    "checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424",
+    "step": 2400005,
+    "use_ema": true,
+    "n_params": 65574549,
+    "ema_num_updates": 2400005,
+    "config_name": "ve/celebahq_256_ncsnpp_continuous",
+    "allow_tf32": false,
+    "upstream_commit": "cb1f359f4aadf0ff9a5e122fe8fffc9451fd6e44",
+    "sigma_min": 0.01,
+    "sigma_max": 348.0,
+    "config": {
+      "training": {
+        "continuous": true,
+        "likelihood_weighting": false,
+        "reduce_mean": false,
+        "sde": "vesde"
+      },
+      "sampling": {
+        "n_steps_each": 1,
+        "noise_removal": true,
+        "probability_flow": false,
+        "snr": 0.075,
+        "method": "pc",
+        "predictor": "reverse_diffusion",
+        "corrector": "langevin"
+      },
+      "data": {
+        "dataset": "CelebAHQ",
+        "image_size": 256,
+        "random_flip": true,
+        "uniform_dequantization": false,
+        "centered": false,
+        "num_channels": 3
+      },
+      "model": {
+        "sigma_max": 348,
+        "sigma_min": 0.01,
+        "num_scales": 2000,
+        "beta_min": 0.1,
+        "beta_max": 20.0,
+        "dropout": 0.0,
+        "embedding_type": "fourier",
+        "name": "ncsnpp",
+        "scale_by_sigma": true,
+        "ema_rate": 0.999,
+        "normalization": "GroupNorm",
+        "nonlinearity": "swish",
+        "nf": 128,
+        "ch_mult": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "num_res_blocks": 2,
+        "attn_resolutions": [
+          16
+        ],
+        "resamp_with_conv": true,
+        "conditional": true,
+        "fir": true,
+        "fir_kernel": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "skip_rescale": true,
+        "resblock_type": "biggan",
+        "progressive": "output_skip",
+        "progressive_input": "input_skip",
+        "progressive_combine": "sum",
+        "attention_type": "ddpm",
+        "init_scale": 0.0,
+        "fourier_scale": 16,
+        "conv_size": 3
+      }
+    }
+  },
+  "seeds": [
+    1000064,
+    1000065,
+    1000066,
+    1000067
+  ],
+  "steps": 2000,
+  "nfe_per_image": 2000,
+  "sampling_s": 182.81765628326684,
+  "seconds_per_image": 45.70441407081671,
+  "model_load_s": 3.906564903911203,
+  "gpu": "NVIDIA H200",
+  "peak_cuda_gib": 1.4289612770080566,
+  "raw_range": {
+    "min": -0.006305232644081116,
+    "max": 1.0054093599319458,
+    "mean": 0.4100515842437744,
+    "clipped_fraction": 0.016541798909505207
+  },
+  "image_sha256": [
+    "88e7e6f0136d19cf8f2c22ea7d98577b382878e04de9e53e201728e5a3527213",
+    "1cfd30fdb90898f2c140feb6a3293a70cd522233e9c6d4848abf0220e5be31e6",
+    "412fb03e1afbe3c430896209b34048c80f592d18ad6b2ca2f87075f55c07959a",
+    "e9c233ae03ba5eba28ebe0931b2959ff874375fead9bdf703bbca1c54e6caeba"
+  ],
+  "job_id": "21715354",
+  "torch": "2.10.0+cu130"
+}

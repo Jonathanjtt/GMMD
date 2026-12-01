@@ -1,0 +1,134 @@
+{
+  "records": {
+    "kl_f8": {
+      "source": "outputs/exp6_latent_feasibility/phase2a/arrays.npz",
+      "source_sha256": "a24173bc36d595a5b08467efd2d6d000a4525a8b5a5227374568aa54d9eb2cf6",
+      "export": "outputs/exp6_latent_feasibility/resume_cache/kl_f8.npz",
+      "export_sha256": "f9b6c1c9302b6aaa1b8e9c08ab981ca0bc5680da933dd08330bc2674a1ba5ddb",
+      "arrays": {
+        "ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64"
+        },
+        "dino_original": {
+          "shape": [
+            64,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "dino_reconstructed": {
+          "shape": [
+            64,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "psnr": {
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        "ssim": {
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        "cosine": {
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        "latents": {
+          "shape": [
+            64,
+            4,
+            32,
+            32
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "vq_f4": {
+      "source": "outputs/exp6_latent_feasibility/phase2a_vq_f4/arrays.npz",
+      "source_sha256": "cea58bd8a1b776a8a63a47fa47d76bd0710c95e30db9bc2bdede60fae4bfe3f0",
+      "export": "outputs/exp6_latent_feasibility/resume_cache/vq_f4.npz",
+      "export_sha256": "a01fb5da8e9eca35f54eee191b65231067c9ecc919c4ab91b42e18567268190a",
+      "arrays": {
+        "ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64"
+        },
+        "dino_original": {
+          "shape": [
+            64,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "dino_reconstructed": {
+          "shape": [
+            64,
+            768
+          ],
+          "dtype": "float32"
+        },
+        "psnr": {
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        "ssim": {
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        "cosine": {
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        "latents_prequant": {
+          "shape": [
+            64,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32"
+        },
+        "latents_quantized": {
+          "shape": [
+            64,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32"
+        },
+        "code_indices": {
+          "shape": [
+            64,
+            64,
+            64
+          ],
+          "dtype": "int64"
+        }
+      }
+    }
+  },
+  "source_teacher_grid_sha256": "52fa76b3297e334f35b76a7c84aedae374f059b2f8c0889352b12288b28f5343",
+  "teacher_bank_sha256": "1c4c980a5da5bb335d4c06531b9ac03b530c329deec560f4c8f22cf3d627c9af",
+  "note": "Exact cached latents/features and source grid; full reconstructed images are retained locally. Do not re-encode these 64 images just to increase the bank."
+}

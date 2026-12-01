@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-11-02T10:12:20.009285+00:00",
+  "passed": true,
+  "verification": "Saved-array audit only; no model inference, fitting or teacher sampling",
+  "branch": "main",
+  "commit": "985d848d56b4fcb6ae3242be92885013f501870c",
+  "images": 64,
+  "splits": {
+    "train": 32,
+    "val": 16,
+    "test": 16
+  },
+  "validation_screen": {
+    "mean_psnr_ge_28": true,
+    "p05_psnr_ge_24": true,
+    "mean_ssim_ge_085": false,
+    "mean_dino_cosine_ge_095": false
+  },
+  "phase2b": "deferred: failed representation screen and insufficient data",
+  "larger_cache": {
+    "documented_images": 1024,
+    "tracked_json_records": 16,
+    "expected_path": "outputs/exp4_interval_replacement/generation/teacher/chunk*.npz",
+    "arrays_present_at_expected_path": false
+  },
+  "hashes": {
+    "outputs/exp6_latent_feasibility/review/outputs/exp5_ibw_amortized_10step_k8/figures/grid_teacher_64.png": "52fa76b3297e334f35b76a7c84aedae374f059b2f8c0889352b12288b28f5343",
+    "outputs/exp6_latent_feasibility/teacher_images.npz": "1c4c980a5da5bb335d4c06531b9ac03b530c329deec560f4c8f22cf3d627c9af",
+    "outputs/exp6_latent_feasibility/phase2a/results.json": "aed315ccc6cca3968e7d6e431074b84e9f96c1d4695f6eb3a380b0c9abfa3a20",
+    "outputs/exp6_latent_feasibility/phase2a/arrays.npz": "a24173bc36d595a5b08467efd2d6d000a4525a8b5a5227374568aa54d9eb2cf6",
+    "data/vae/sd-vae-ft-mse/diffusion_pytorch_model.safetensors": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"
+  }
+}

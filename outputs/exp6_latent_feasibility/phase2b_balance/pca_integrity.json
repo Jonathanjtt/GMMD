@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "representations": {
+    "kl_f8": {
+      "relative_train_latent_mse_rank31": 1.658687664175584e-30,
+      "validation_latent_mse_rank31": 13.318521214958826,
+      "orthonormal_whitening_pass": true
+    },
+    "vq_f4": {
+      "relative_train_latent_mse_rank31": 2.0356445036140056e-30,
+      "validation_latent_mse_rank31": 0.7137958568900707,
+      "orthonormal_whitening_pass": true
+    }
+  },
+  "note": "Rank-31 inverse recovers training latents to numerical precision. Poor validation images are not caused by a PCA scale/reshape error."
+}

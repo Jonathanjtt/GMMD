@@ -1,0 +1,36 @@
+{
+  "source_sha256": "782ecde333cb340992b6d523314163a2e0babbc3262ac6b70a067b46dc9d5e82",
+  "parent_protocol_sha256": "940e1e4cbead5b54539486df2b073b0e05b911a78e35b80322de78214d72a295",
+  "source_method": "pixel_factor_k4",
+  "models": {
+    "940001_j0": "dda566d5504bdde68b2b1d302f32e5b87d47a3031686c3f73094ae255581326a",
+    "940001_j1": "c7cd9f184fe6f0f7a081e55a0ba4e415a81f3041f664b6234e1045ff6baaad4f",
+    "940001_j2": "2e7e555e2d42e8510b403f4c652d2309cd78646f46856692a57924dfcd19e15a",
+    "940005_j0": "e8ca004f9780c1875e6fd78b7f30b50e16f1856a68c5d4a5642be38169e17af8",
+    "940005_j1": "4081e9a55ed6efa6a2cf5f78f9f74b2189e8a5bef9842faa6319d20b897b8d1e",
+    "940005_j2": "5dd7f8f279aeb8915a46658676f8374c97cb8c9c38cd3cc97413b585ba0835cb",
+    "940009_j0": "bda8fab77e99518a1892d551774072950acaee5ca9a213bb72378e5b838accc8",
+    "940009_j1": "846d8f13bb3cebd5e76624da4bb3cc326be8bcd841e52039a6cd8d3aa7fe53fe",
+    "940009_j2": "2f2df95c10faf66e2afec92879c708c9ec4ce8454e37568cedcb8f63f14a2aff",
+    "940013_j0": "c9aa6608cadfc2c2fd87aa2a8af5acb9c86a939feb88da8e34da1585f9d3dabc",
+    "940013_j1": "0f4a224e3257f97ef8f93b34106ca14d6035f1ca8ecdc3639f82822f13ed9393",
+    "940013_j2": "a4f50e0c27d6165d3a9a868939ba19a1c01399e720ae83e883385395da8e017a"
+  },
+  "seeds": [
+    940001,
+    940005,
+    940009,
+    940013
+  ],
+  "draws": 128,
+  "methods": [
+    "original_k4",
+    "matched_k1"
+  ],
+  "dimension": 196608,
+  "construction": "K1 mean equals global K4 mean. Covariance equals weighted K4 diagonal+weighted within factors+between-component mean covariance. All20 factor columns retained. Full native coordinates, no PCA/flow/temperature change.",
+  "comparison": "Same full first and second moments, differing higher distributional structure.128 draws per method/case, same diagonal-noise stream, shared old validation/test teacher features. No fit, tuning or selection.",
+  "rationale": "Exp8 direct pixel-factor K4 improves feature energy but differs from original K1 covariance. Its12 models all select clustering initialization, not later EM. This control separates mixture shape from full covariance.",
+  "limits": "Four previously inspected fixed roots x3 times; adaptive exploratory capacity diagnosis, not unseen-state generalization or acceleration. Finite feature metrics cannot prove equality of distributions.",
+  "maximum_new_teacher_score_examples": 2048
+}

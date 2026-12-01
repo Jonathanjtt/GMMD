@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "n_models": 16,
+  "decoded_images_checked": 1024,
+  "checks": [
+    "Disjoint complete 32/16/16 teacher split",
+    "Both representations and both covariance-coordinate families have K=1,4,8,16",
+    "Training-only mixture IDs, positive weights and regularized variances",
+    "All mixtures converged",
+    "Validation/test coefficients reproduce their independent recorded seeds",
+    "Finite saved arrays, valid image shapes/ranges and training-only nearest neighbors",
+    "Recomputed MMD2 and SWD exactly match all saved metrics",
+    "Bandwidths derive from training teacher features only"
+  ],
+  "selected_on_validation": "kl_f8_native_k16",
+  "no_model_inference": true
+}

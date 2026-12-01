@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "full_moment_models_checked": 12,
+  "draws_recomputed": 3072,
+  "new_teacher_score_examples": 2048,
+  "quality_sha256": "c26ada25d3b07ad85b93ce59f250060db0de935501ad75b95c0d50cf2c18dfd3"
+}

@@ -1,0 +1,39 @@
+{
+  "evaluation_source_sha256": "a4f46bbaf19c429973aa192d6a08d909df5261ae0cd1b188f88eeb9c6d5b9385",
+  "training_source_sha256": "491eab48673c4a5b6858dec7860d531a2a8688dd6e1d639bf87b1d36ef37b579",
+  "protocol_sha256": "d92e588a6f9bfab153980670bc9e4e35e3ac76e880a054bdf4e131649aff754b",
+  "models": {
+    "1": "78dc12e27072eec71588852333c876d27cd2ba363aa9e6fce585aee58ce97817",
+    "4": "5c986f054cd3b8dc0fda1dc7b4da03cfa70a82d96a4a769533654e928101b849"
+  },
+  "methods": [
+    "k1_first",
+    "k1_rank",
+    "k4_first",
+    "k4_rank",
+    "teacher39",
+    "teacher1000"
+  ],
+  "test_roots": [
+    940001,
+    940002,
+    940003,
+    940004,
+    940005,
+    940006,
+    940007,
+    940008,
+    940009,
+    940010,
+    940011,
+    940012,
+    940013,
+    940014,
+    940015,
+    940016
+  ],
+  "conditional_draws": 16,
+  "branches": 4,
+  "rule": "All test roots retained; settings/checkpoints fixed before test metrics. No selection using reference endpoints.",
+  "limits": "16 roots,8 validation roots; paired similarity favors conditional means and is not by itself a stochastic-density test."
+}

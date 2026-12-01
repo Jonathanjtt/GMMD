@@ -1,0 +1,2299 @@
+{
+  "rows": [
+    {
+      "seed": 940001,
+      "j": 0,
+      "teacher_trace_variance": 0.13889840245246887,
+      "models": {
+        "1": {
+          "energy": 0.16343587636947632,
+          "trace_variance": 0.1419607402934376,
+          "trace_ratio_to_teacher": 1.0220473222650395,
+          "variance_decomposition": {
+            "diagonal": 0.14188173702400084,
+            "factor": 7.900243121065572e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.2041536569595337,
+          "trace_variance": 0.15597590500150305,
+          "trace_ratio_to_teacher": 1.122949596593655,
+          "variance_decomposition": {
+            "diagonal": 0.15589672954365394,
+            "factor": 6.224894101423949e-05,
+            "between_components": 1.6924999364751908e-05
+          },
+          "effective_prior_components": 1.6996707392903194,
+          "weights": [
+            0.0008177374838851392,
+            0.17814527451992035,
+            0.8107227683067322,
+            0.010314231738448143
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940001,
+      "j": 1,
+      "teacher_trace_variance": 0.006168503779917955,
+      "models": {
+        "1": {
+          "energy": 0.18905726075172424,
+          "trace_variance": 0.005973647446869297,
+          "trace_ratio_to_teacher": 0.968411086383212,
+          "variance_decomposition": {
+            "diagonal": 0.005969839819457537,
+            "factor": 3.807550102593006e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.19913998246192932,
+          "trace_variance": 0.006405614298257305,
+          "trace_ratio_to_teacher": 1.038438902981835,
+          "variance_decomposition": {
+            "diagonal": 0.0064009467267426646,
+            "factor": 3.257417998255609e-06,
+            "between_components": 1.4099781153088292e-06
+          },
+          "effective_prior_components": 1.902724046472077,
+          "weights": [
+            0.0008149961358867586,
+            0.22198008000850677,
+            0.7530922889709473,
+            0.024112723767757416
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            12,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940001,
+      "j": 2,
+      "teacher_trace_variance": 0.00027996613061986864,
+      "models": {
+        "1": {
+          "energy": 0.21085336804389954,
+          "trace_variance": 0.00023155372393225625,
+          "trace_ratio_to_teacher": 0.8270776304961488,
+          "variance_decomposition": {
+            "diagonal": 0.00023145036322457728,
+            "factor": 1.0335346530651375e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.19396916031837463,
+          "trace_variance": 0.000225290750549788,
+          "trace_ratio_to_teacher": 0.8047071624377393,
+          "variance_decomposition": {
+            "diagonal": 0.00022508155341313958,
+            "factor": 8.299687664858082e-08,
+            "between_components": 1.262106026317513e-07
+          },
+          "effective_prior_components": 2.99109807240624,
+          "weights": [
+            0.0015183205250650644,
+            0.30113843083381653,
+            0.40866318345069885,
+            0.28868016600608826
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940002,
+      "j": 0,
+      "teacher_trace_variance": 0.1442682296037674,
+      "models": {
+        "1": {
+          "energy": 0.17355096340179443,
+          "trace_variance": 0.14261334844774345,
+          "trace_ratio_to_teacher": 0.9885291365911326,
+          "variance_decomposition": {
+            "diagonal": 0.142535562914268,
+            "factor": 7.779395474063125e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.19225949048995972,
+          "trace_variance": 0.15938822803859787,
+          "trace_ratio_to_teacher": 1.1048047687031133,
+          "variance_decomposition": {
+            "diagonal": 0.15930465944587494,
+            "factor": 6.458021665496485e-05,
+            "between_components": 1.8993252478376685e-05
+          },
+          "effective_prior_components": 1.7245080558567558,
+          "weights": [
+            0.0008393279858864844,
+            0.1838897317647934,
+            0.8036139607429504,
+            0.011657054536044598
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            10,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940002,
+      "j": 1,
+      "teacher_trace_variance": 0.006972234696149826,
+      "models": {
+        "1": {
+          "energy": 0.09463274478912354,
+          "trace_variance": 0.006214596178418074,
+          "trace_ratio_to_teacher": 0.8913349089998173,
+          "variance_decomposition": {
+            "diagonal": 0.0062102081882469675,
+            "factor": 4.387828589206291e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.10915708541870117,
+          "trace_variance": 0.00759784249815157,
+          "trace_ratio_to_teacher": 1.089728448519843,
+          "variance_decomposition": {
+            "diagonal": 0.007590323470919466,
+            "factor": 3.917454308951298e-06,
+            "between_components": 3.6019783892639637e-06
+          },
+          "effective_prior_components": 2.3592891210408244,
+          "weights": [
+            0.001333683030679822,
+            0.28549134731292725,
+            0.6330632567405701,
+            0.0801117867231369
+          ],
+          "draw_component_counts": [
+            0,
+            7,
+            8,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940002,
+      "j": 2,
+      "teacher_trace_variance": 0.0003068906080443412,
+      "models": {
+        "1": {
+          "energy": 0.0972510278224945,
+          "trace_variance": 0.00024425500053441726,
+          "trace_ratio_to_teacher": 0.7959024946736917,
+          "variance_decomposition": {
+            "diagonal": 0.0002441590673395042,
+            "factor": 9.594567451482461e-08,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.08672076463699341,
+          "trace_variance": 0.0002833332051811502,
+          "trace_ratio_to_teacher": 0.9232384366100012,
+          "variance_decomposition": {
+            "diagonal": 0.00028318201967958114,
+            "factor": 6.942030511286602e-08,
+            "between_components": 8.176206327804876e-08
+          },
+          "effective_prior_components": 2.9878176145285154,
+          "weights": [
+            0.001902198069728911,
+            0.3023984432220459,
+            0.416637659072876,
+            0.2790617048740387
+          ],
+          "draw_component_counts": [
+            1,
+            2,
+            10,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940003,
+      "j": 0,
+      "teacher_trace_variance": 0.14038188755512238,
+      "models": {
+        "1": {
+          "energy": 0.21674764156341553,
+          "trace_variance": 0.1435132304371894,
+          "trace_ratio_to_teacher": 1.0223058895745183,
+          "variance_decomposition": {
+            "diagonal": 0.1434310653323511,
+            "factor": 8.216123707442732e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.23977208137512207,
+          "trace_variance": 0.15612606451148658,
+          "trace_ratio_to_teacher": 1.1121524808546408,
+          "variance_decomposition": {
+            "diagonal": 0.15604581511662602,
+            "factor": 6.32808498627883e-05,
+            "between_components": 1.6970011492717743e-05
+          },
+          "effective_prior_components": 1.6882231561470504,
+          "weights": [
+            0.0007679244154132903,
+            0.17557840049266815,
+            0.8139082193374634,
+            0.009745463728904724
+          ],
+          "draw_component_counts": [
+            0,
+            1,
+            15,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940003,
+      "j": 1,
+      "teacher_trace_variance": 0.005751770455390215,
+      "models": {
+        "1": {
+          "energy": 0.17519310116767883,
+          "trace_variance": 0.005826865301176163,
+          "trace_ratio_to_teacher": 1.0130559531831758,
+          "variance_decomposition": {
+            "diagonal": 0.005823016651164089,
+            "factor": 3.848597679055974e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.16838565468788147,
+          "trace_variance": 0.005826928830017107,
+          "trace_ratio_to_teacher": 1.0130669982764102,
+          "variance_decomposition": {
+            "diagonal": 0.005823276886082529,
+            "factor": 2.743923548439263e-06,
+            "between_components": 9.080516124391071e-07
+          },
+          "effective_prior_components": 1.7478894419231805,
+          "weights": [
+            0.0008695028955116868,
+            0.1893499195575714,
+            0.7968517541885376,
+            0.012928846292197704
+          ],
+          "draw_component_counts": [
+            0,
+            1,
+            15,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940003,
+      "j": 2,
+      "teacher_trace_variance": 0.0002798899367917329,
+      "models": {
+        "1": {
+          "energy": 0.08358104526996613,
+          "trace_variance": 0.00024346788961746412,
+          "trace_ratio_to_teacher": 0.8698701082584096,
+          "variance_decomposition": {
+            "diagonal": 0.0002433502443925889,
+            "factor": 1.1762357964914157e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.10313619673252106,
+          "trace_variance": 0.00020920532802992453,
+          "trace_ratio_to_teacher": 0.7474556978645321,
+          "variance_decomposition": {
+            "diagonal": 0.0002089237676644898,
+            "factor": 1.1487026169375387e-07,
+            "between_components": 1.6668641280910088e-07
+          },
+          "effective_prior_components": 2.8926597076897105,
+          "weights": [
+            0.0010309923673048615,
+            0.30424439907073975,
+            0.46626392006874084,
+            0.22846071422100067
+          ],
+          "draw_component_counts": [
+            0,
+            6,
+            7,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940004,
+      "j": 0,
+      "teacher_trace_variance": 0.14362011849880219,
+      "models": {
+        "1": {
+          "energy": 0.3803476095199585,
+          "trace_variance": 0.14326422002141057,
+          "trace_ratio_to_teacher": 0.9975219455246823,
+          "variance_decomposition": {
+            "diagonal": 0.143183825242142,
+            "factor": 8.039338629757605e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.42624276876449585,
+          "trace_variance": 0.15661945162778992,
+          "trace_ratio_to_teacher": 1.0905119231543885,
+          "variance_decomposition": {
+            "diagonal": 0.15653977813395276,
+            "factor": 6.23274529262993e-05,
+            "between_components": 1.7346680942055925e-05
+          },
+          "effective_prior_components": 1.6942020545075394,
+          "weights": [
+            0.0008495099609717727,
+            0.17670033872127533,
+            0.8124199509620667,
+            0.010030075907707214
+          ],
+          "draw_component_counts": [
+            0,
+            0,
+            15,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940004,
+      "j": 1,
+      "teacher_trace_variance": 0.006319331470876932,
+      "models": {
+        "1": {
+          "energy": 0.15544068813323975,
+          "trace_variance": 0.005829428182099046,
+          "trace_ratio_to_teacher": 0.9224754562985596,
+          "variance_decomposition": {
+            "diagonal": 0.005825542421489302,
+            "factor": 3.886096440208784e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.12366384267807007,
+          "trace_variance": 0.0060198054335436285,
+          "trace_ratio_to_teacher": 0.9526016258660129,
+          "variance_decomposition": {
+            "diagonal": 0.006015870380306356,
+            "factor": 2.9040040193888224e-06,
+            "between_components": 1.031043980710456e-06
+          },
+          "effective_prior_components": 1.7749159597763025,
+          "weights": [
+            0.000868274481035769,
+            0.19537228345870972,
+            0.7891477346420288,
+            0.014611617662012577
+          ],
+          "draw_component_counts": [
+            0,
+            2,
+            12,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940004,
+      "j": 2,
+      "teacher_trace_variance": 0.0004431636771187186,
+      "models": {
+        "1": {
+          "energy": 0.1554064154624939,
+          "trace_variance": 0.0002510810567847203,
+          "trace_ratio_to_teacher": 0.5665650633128457,
+          "variance_decomposition": {
+            "diagonal": 0.0002509902706322977,
+            "factor": 9.079534840714841e-08,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.15899693965911865,
+          "trace_variance": 0.0002364784926185656,
+          "trace_ratio_to_teacher": 0.5336143389640113,
+          "variance_decomposition": {
+            "diagonal": 0.00023624592208015366,
+            "factor": 9.27778439770318e-08,
+            "between_components": 1.3978909702819721e-07
+          },
+          "effective_prior_components": 2.8311191631360333,
+          "weights": [
+            0.0013030733680352569,
+            0.3071950078010559,
+            0.4932189881801605,
+            0.19828294217586517
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            7,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940005,
+      "j": 0,
+      "teacher_trace_variance": 0.13781045377254486,
+      "models": {
+        "1": {
+          "energy": 0.1957097053527832,
+          "trace_variance": 0.1429066498468704,
+          "trace_ratio_to_teacher": 1.0369797496112796,
+          "variance_decomposition": {
+            "diagonal": 0.14282632095838943,
+            "factor": 8.031969998591616e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.2405884861946106,
+          "trace_variance": 0.15605594907824885,
+          "trace_ratio_to_teacher": 1.1323955825282894,
+          "variance_decomposition": {
+            "diagonal": 0.15597650466930568,
+            "factor": 6.242329784139163e-05,
+            "between_components": 1.7014035336856857e-05
+          },
+          "effective_prior_components": 1.69645397920967,
+          "weights": [
+            0.0008004031260497868,
+            0.17744536697864532,
+            0.8116028904914856,
+            0.01015134621411562
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            12,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940005,
+      "j": 1,
+      "teacher_trace_variance": 0.0058148205280303955,
+      "models": {
+        "1": {
+          "energy": 0.19609802961349487,
+          "trace_variance": 0.005929605504224036,
+          "trace_ratio_to_teacher": 1.01974007205215,
+          "variance_decomposition": {
+            "diagonal": 0.0059257398231497135,
+            "factor": 3.865704142059862e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.173373281955719,
+          "trace_variance": 0.006018410090227712,
+          "trace_ratio_to_teacher": 1.0350121833022896,
+          "variance_decomposition": {
+            "diagonal": 0.006014480563754859,
+            "factor": 2.871639086967187e-06,
+            "between_components": 1.05768607946016e-06
+          },
+          "effective_prior_components": 1.795494640629459,
+          "weights": [
+            0.0009188065305352211,
+            0.1997971534729004,
+            0.7833855748176575,
+            0.01589842326939106
+          ],
+          "draw_component_counts": [
+            0,
+            2,
+            12,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940005,
+      "j": 2,
+      "teacher_trace_variance": 0.00018221966456621885,
+      "models": {
+        "1": {
+          "energy": 0.15237849950790405,
+          "trace_variance": 0.00022250214029346168,
+          "trace_ratio_to_teacher": 1.2210654696524486,
+          "variance_decomposition": {
+            "diagonal": 0.00022237664235293168,
+            "factor": 1.2549300067028478e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.1413477659225464,
+          "trace_variance": 0.00022529355664795792,
+          "trace_ratio_to_teacher": 1.236384432955017,
+          "variance_decomposition": {
+            "diagonal": 0.00022506055376321483,
+            "factor": 9.737653786733421e-08,
+            "between_components": 1.356138148683637e-07
+          },
+          "effective_prior_components": 2.967627565780737,
+          "weights": [
+            0.0017022467218339443,
+            0.3053465783596039,
+            0.42893409729003906,
+            0.2640170454978943
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            8,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940006,
+      "j": 0,
+      "teacher_trace_variance": 0.1389106959104538,
+      "models": {
+        "1": {
+          "energy": 0.14108145236968994,
+          "trace_variance": 0.1434266902802719,
+          "trace_ratio_to_teacher": 1.0325100550408968,
+          "variance_decomposition": {
+            "diagonal": 0.1433439633881775,
+            "factor": 8.273835381336914e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.14839524030685425,
+          "trace_variance": 0.15626267533741997,
+          "trace_ratio_to_teacher": 1.1249146389573328,
+          "variance_decomposition": {
+            "diagonal": 0.15618128746362395,
+            "factor": 6.361693904079535e-05,
+            "between_components": 1.776885077611261e-05
+          },
+          "effective_prior_components": 1.6981614631990758,
+          "weights": [
+            0.0007873288705013692,
+            0.17798127233982086,
+            0.8110154271125793,
+            0.010215945541858673
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            11,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940006,
+      "j": 1,
+      "teacher_trace_variance": 0.005779166240245104,
+      "models": {
+        "1": {
+          "energy": 0.1379341185092926,
+          "trace_variance": 0.00585588182741436,
+          "trace_ratio_to_teacher": 1.0132745077715575,
+          "variance_decomposition": {
+            "diagonal": 0.0058519324266496356,
+            "factor": 3.949604166399228e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.15004697442054749,
+          "trace_variance": 0.00614234460193097,
+          "trace_ratio_to_teacher": 1.062842691590485,
+          "variance_decomposition": {
+            "diagonal": 0.006137837770600358,
+            "factor": 3.2076418111313974e-06,
+            "between_components": 1.2993097545085122e-06
+          },
+          "effective_prior_components": 1.8329109621049335,
+          "weights": [
+            0.0008964663138613105,
+            0.208118736743927,
+            0.7725608348846436,
+            0.01842387393116951
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940006,
+      "j": 2,
+      "teacher_trace_variance": 0.00021078156714793295,
+      "models": {
+        "1": {
+          "energy": 0.14994663000106812,
+          "trace_variance": 0.00023404343334161053,
+          "trace_ratio_to_teacher": 1.1103600590337754,
+          "variance_decomposition": {
+            "diagonal": 0.0002339256199645043,
+            "factor": 1.1781885946618675e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.15039482712745667,
+          "trace_variance": 0.00022539399375680612,
+          "trace_ratio_to_teacher": 1.0693249737469583,
+          "variance_decomposition": {
+            "diagonal": 0.00022517888170235002,
+            "factor": 1.0514067475374996e-07,
+            "between_components": 1.0996840720815607e-07
+          },
+          "effective_prior_components": 2.851435123896103,
+          "weights": [
+            0.001958574401214719,
+            0.3081567883491516,
+            0.4883100688457489,
+            0.20157454907894135
+          ],
+          "draw_component_counts": [
+            0,
+            8,
+            7,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940007,
+      "j": 0,
+      "teacher_trace_variance": 0.14194686710834503,
+      "models": {
+        "1": {
+          "energy": 0.09294027090072632,
+          "trace_variance": 0.14318927934483985,
+          "trace_ratio_to_teacher": 1.008752656975138,
+          "variance_decomposition": {
+            "diagonal": 0.1431103102767506,
+            "factor": 7.896351232730663e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.11104631423950195,
+          "trace_variance": 0.15661668797242234,
+          "trace_ratio_to_teacher": 1.1033472676285285,
+          "variance_decomposition": {
+            "diagonal": 0.1565384620183076,
+            "factor": 6.154459277789608e-05,
+            "between_components": 1.6684986936640057e-05
+          },
+          "effective_prior_components": 1.6960031539622162,
+          "weights": [
+            0.0008221618481911719,
+            0.1772712916135788,
+            0.8117896914482117,
+            0.010116820223629475
+          ],
+          "draw_component_counts": [
+            0,
+            2,
+            14,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940007,
+      "j": 1,
+      "teacher_trace_variance": 0.006194850895553827,
+      "models": {
+        "1": {
+          "energy": 0.24545830488204956,
+          "trace_variance": 0.006088807854524305,
+          "trace_ratio_to_teacher": 0.9828820672494908,
+          "variance_decomposition": {
+            "diagonal": 0.006084847683647616,
+            "factor": 3.960307855857024e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.2685210704803467,
+          "trace_variance": 0.006375347050611372,
+          "trace_ratio_to_teacher": 1.0291364809421144,
+          "variance_decomposition": {
+            "diagonal": 0.0063709573708055686,
+            "factor": 3.0924756611925066e-06,
+            "between_components": 1.2974501127791777e-06
+          },
+          "effective_prior_components": 1.8644092242558223,
+          "weights": [
+            0.0009236874175257981,
+            0.21425504982471466,
+            0.7639619708061218,
+            0.02085927315056324
+          ],
+          "draw_component_counts": [
+            0,
+            7,
+            9,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940007,
+      "j": 2,
+      "teacher_trace_variance": 0.0002809139259625226,
+      "models": {
+        "1": {
+          "energy": 0.15863949060440063,
+          "trace_variance": 0.00021514067627717565,
+          "trace_ratio_to_teacher": 0.7658597755167114,
+          "variance_decomposition": {
+            "diagonal": 0.00021502059378603088,
+            "factor": 1.200835205325142e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.14603015780448914,
+          "trace_variance": 0.00025744900287246895,
+          "trace_ratio_to_teacher": 0.9164693490731955,
+          "variance_decomposition": {
+            "diagonal": 0.00025724970220334476,
+            "factor": 8.691334902774147e-08,
+            "between_components": 1.123900760567075e-07
+          },
+          "effective_prior_components": 2.9628725893215075,
+          "weights": [
+            0.002275083214044571,
+            0.3090667724609375,
+            0.43619677424430847,
+            0.25246137380599976
+          ],
+          "draw_component_counts": [
+            0,
+            8,
+            5,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940008,
+      "j": 0,
+      "teacher_trace_variance": 0.1396457403898239,
+      "models": {
+        "1": {
+          "energy": 0.21199816465377808,
+          "trace_variance": 0.14287371254183376,
+          "trace_ratio_to_teacher": 1.0231154358378487,
+          "variance_decomposition": {
+            "diagonal": 0.14279249383867534,
+            "factor": 8.121136803951512e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.217271625995636,
+          "trace_variance": 0.15608963947430968,
+          "trace_ratio_to_teacher": 1.1177543907789975,
+          "variance_decomposition": {
+            "diagonal": 0.156009515011095,
+            "factor": 6.281207310286315e-05,
+            "between_components": 1.731695413639624e-05
+          },
+          "effective_prior_components": 1.6950766497279748,
+          "weights": [
+            0.0008084522560238838,
+            0.17703191936016083,
+            0.812062680721283,
+            0.010096902027726173
+          ],
+          "draw_component_counts": [
+            0,
+            0,
+            16,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940008,
+      "j": 1,
+      "teacher_trace_variance": 0.006102291867136955,
+      "models": {
+        "1": {
+          "energy": 0.1359960436820984,
+          "trace_variance": 0.005861618860105912,
+          "trace_ratio_to_teacher": 0.9605602268342563,
+          "variance_decomposition": {
+            "diagonal": 0.005857606123961052,
+            "factor": 4.012685116588947e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.1519932746887207,
+          "trace_variance": 0.006203696056815063,
+          "trace_ratio_to_teacher": 1.0166173942325187,
+          "variance_decomposition": {
+            "diagonal": 0.006199317737864743,
+            "factor": 3.1446081158753804e-06,
+            "between_components": 1.2337320143487832e-06
+          },
+          "effective_prior_components": 1.8128973079446797,
+          "weights": [
+            0.0008597009000368416,
+            0.2036430388689041,
+            0.7783433794975281,
+            0.017153924331068993
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            11,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940008,
+      "j": 2,
+      "teacher_trace_variance": 0.00023938169761095196,
+      "models": {
+        "1": {
+          "energy": 0.2962726056575775,
+          "trace_variance": 0.00021104432869501182,
+          "trace_ratio_to_teacher": 0.8816226587130541,
+          "variance_decomposition": {
+            "diagonal": 0.00021090363373046274,
+            "factor": 1.4067794036796028e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.29718878865242004,
+          "trace_variance": 0.0002395646645342043,
+          "trace_ratio_to_teacher": 1.0007643312963286,
+          "variance_decomposition": {
+            "diagonal": 0.0002393895804816535,
+            "factor": 8.851036636550694e-08,
+            "between_components": 8.657537496580982e-08
+          },
+          "effective_prior_components": 2.8930520621019715,
+          "weights": [
+            0.0033264500088989735,
+            0.3145512342453003,
+            0.4752321243286133,
+            0.20689021050930023
+          ],
+          "draw_component_counts": [
+            0,
+            9,
+            5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940009,
+      "j": 0,
+      "teacher_trace_variance": 0.13944855332374573,
+      "models": {
+        "1": {
+          "energy": 0.22430038452148438,
+          "trace_variance": 0.1404328153568775,
+          "trace_ratio_to_teacher": 1.0070582448485261,
+          "variance_decomposition": {
+            "diagonal": 0.1403586416552434,
+            "factor": 7.41645834635409e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.2992546558380127,
+          "trace_variance": 0.15604502883296006,
+          "trace_ratio_to_teacher": 1.1190150425632865,
+          "variance_decomposition": {
+            "diagonal": 0.15596945376228571,
+            "factor": 5.9996622101282577e-05,
+            "between_components": 1.558306860506054e-05
+          },
+          "effective_prior_components": 1.6933960624862046,
+          "weights": [
+            0.0008070197654888034,
+            0.17653368413448334,
+            0.8126130104064941,
+            0.0100462781265378
+          ],
+          "draw_component_counts": [
+            0,
+            2,
+            14,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940009,
+      "j": 1,
+      "teacher_trace_variance": 0.005781497806310654,
+      "models": {
+        "1": {
+          "energy": 0.21612396836280823,
+          "trace_variance": 0.006046104099304858,
+          "trace_ratio_to_teacher": 1.0457677753860564,
+          "variance_decomposition": {
+            "diagonal": 0.006042276962341386,
+            "factor": 3.82692335260208e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.25625649094581604,
+          "trace_variance": 0.006533715463092901,
+          "trace_ratio_to_teacher": 1.130107747504666,
+          "variance_decomposition": {
+            "diagonal": 0.006529079808361525,
+            "factor": 3.2650095224018757e-06,
+            "between_components": 1.3708452895637211e-06
+          },
+          "effective_prior_components": 1.9029357735444918,
+          "weights": [
+            0.0007892497233115137,
+            0.22137221693992615,
+            0.7534257769584656,
+            0.024412844330072403
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            12,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940009,
+      "j": 2,
+      "teacher_trace_variance": 0.00018092594109475613,
+      "models": {
+        "1": {
+          "energy": 0.26112765073776245,
+          "trace_variance": 0.00019714673176026592,
+          "trace_ratio_to_teacher": 1.089654311412505,
+          "variance_decomposition": {
+            "diagonal": 0.00019702812739988434,
+            "factor": 1.1862444980490765e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.2547351121902466,
+          "trace_variance": 0.00020520238648135555,
+          "trace_ratio_to_teacher": 1.1341789090039065,
+          "variance_decomposition": {
+            "diagonal": 0.0002050058574276322,
+            "factor": 8.414214182256276e-08,
+            "between_components": 1.1238507288013431e-07
+          },
+          "effective_prior_components": 3.0071437978618576,
+          "weights": [
+            0.001410211669281125,
+            0.2943553924560547,
+            0.38631555438041687,
+            0.3179188370704651
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            9,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940010,
+      "j": 0,
+      "teacher_trace_variance": 0.13626201450824738,
+      "models": {
+        "1": {
+          "energy": 0.11004501581192017,
+          "trace_variance": 0.1427666983245655,
+          "trace_ratio_to_teacher": 1.047736589245306,
+          "variance_decomposition": {
+            "diagonal": 0.14268389706294113,
+            "factor": 8.280197990000425e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.13460654020309448,
+          "trace_variance": 0.1561284816219565,
+          "trace_ratio_to_teacher": 1.1457960766645403,
+          "variance_decomposition": {
+            "diagonal": 0.15604633104550655,
+            "factor": 6.422470197870032e-05,
+            "between_components": 1.7933876139134186e-05
+          },
+          "effective_prior_components": 1.698068776852903,
+          "weights": [
+            0.0007883301586844027,
+            0.1778946965932846,
+            0.811085045337677,
+            0.010231916792690754
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            12,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940010,
+      "j": 1,
+      "teacher_trace_variance": 0.005609794054180384,
+      "models": {
+        "1": {
+          "energy": 0.21644577383995056,
+          "trace_variance": 0.0057579252293945785,
+          "trace_ratio_to_teacher": 1.0264058134369136,
+          "variance_decomposition": {
+            "diagonal": 0.005753989762515293,
+            "factor": 3.936039717494332e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.22403797507286072,
+          "trace_variance": 0.006093522773116142,
+          "trace_ratio_to_teacher": 1.0862293186280674,
+          "variance_decomposition": {
+            "diagonal": 0.006089056735774202,
+            "factor": 3.220416512129626e-06,
+            "between_components": 1.245695409022021e-06
+          },
+          "effective_prior_components": 1.8177444657427195,
+          "weights": [
+            0.0008089037728495896,
+            0.2051762044429779,
+            0.7766064405441284,
+            0.017408568412065506
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940010,
+      "j": 2,
+      "teacher_trace_variance": 0.00015697233902756125,
+      "models": {
+        "1": {
+          "energy": 0.27775025367736816,
+          "trace_variance": 0.00022519869964156625,
+          "trace_ratio_to_teacher": 1.4346393831974804,
+          "variance_decomposition": {
+            "diagonal": 0.000225093577812397,
+            "factor": 1.0512007604460102e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.244448721408844,
+          "trace_variance": 0.0002096793222968871,
+          "trace_ratio_to_teacher": 1.3357724271412657,
+          "variance_decomposition": {
+            "diagonal": 0.00020946453531433453,
+            "factor": 1.0066085844362611e-07,
+            "between_components": 1.1412806242780862e-07
+          },
+          "effective_prior_components": 2.8768007916527334,
+          "weights": [
+            0.001767832087352872,
+            0.3074125051498413,
+            0.4770940840244293,
+            0.21372558176517487
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            12,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940011,
+      "j": 0,
+      "teacher_trace_variance": 0.13826541602611542,
+      "models": {
+        "1": {
+          "energy": 0.09958165884017944,
+          "trace_variance": 0.14176861006696,
+          "trace_ratio_to_teacher": 1.0253367338090018,
+          "variance_decomposition": {
+            "diagonal": 0.14169184950279456,
+            "factor": 7.676035529118984e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.1298958659172058,
+          "trace_variance": 0.15710927044847786,
+          "trace_ratio_to_teacher": 1.1362875472692553,
+          "variance_decomposition": {
+            "diagonal": 0.15703028373745942,
+            "factor": 6.20644298941195e-05,
+            "between_components": 1.693337686629875e-05
+          },
+          "effective_prior_components": 1.7017424182853151,
+          "weights": [
+            0.0008124368614517152,
+            0.17864273488521576,
+            0.8101154565811157,
+            0.010429355315864086
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            11,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940011,
+      "j": 1,
+      "teacher_trace_variance": 0.006108846515417099,
+      "models": {
+        "1": {
+          "energy": 0.12080579996109009,
+          "trace_variance": 0.0060642786154258875,
+          "trace_ratio_to_teacher": 0.9927043673664523,
+          "variance_decomposition": {
+            "diagonal": 0.006060217360386651,
+            "factor": 4.060795467464999e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.16193509101867676,
+          "trace_variance": 0.006720267093153505,
+          "trace_ratio_to_teacher": 1.100087729523625,
+          "variance_decomposition": {
+            "diagonal": 0.006715119819056358,
+            "factor": 3.4852182349873532e-06,
+            "between_components": 1.661694477771861e-06
+          },
+          "effective_prior_components": 1.960019587194487,
+          "weights": [
+            0.0008550307829864323,
+            0.2325628399848938,
+            0.7374206185340881,
+            0.029161540791392326
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            12,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940011,
+      "j": 2,
+      "teacher_trace_variance": 0.0002597337297629565,
+      "models": {
+        "1": {
+          "energy": 0.11853015422821045,
+          "trace_variance": 0.0002432328169017672,
+          "trace_ratio_to_teacher": 0.9364698883111997,
+          "variance_decomposition": {
+            "diagonal": 0.00024314743031718088,
+            "factor": 8.539895489904346e-08,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.11114239692687988,
+          "trace_variance": 0.0002484786262916738,
+          "trace_ratio_to_teacher": 0.9566667622200837,
+          "variance_decomposition": {
+            "diagonal": 0.0002483113456153452,
+            "factor": 7.298920238787309e-08,
+            "between_components": 9.429877509703961e-08
+          },
+          "effective_prior_components": 2.9259650342999897,
+          "weights": [
+            0.0013236114755272865,
+            0.30395597219467163,
+            0.45150986313819885,
+            0.24321043491363525
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940012,
+      "j": 0,
+      "teacher_trace_variance": 0.13762299716472626,
+      "models": {
+        "1": {
+          "energy": 0.09714329242706299,
+          "trace_variance": 0.14248965902841607,
+          "trace_ratio_to_teacher": 1.0353622720326656,
+          "variance_decomposition": {
+            "diagonal": 0.1424104405422264,
+            "factor": 7.922344177916895e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.11203068494796753,
+          "trace_variance": 0.15630569714137102,
+          "trace_ratio_to_teacher": 1.1357527474444022,
+          "variance_decomposition": {
+            "diagonal": 0.15622573300023926,
+            "factor": 6.232433588054036e-05,
+            "between_components": 1.7632952001375023e-05
+          },
+          "effective_prior_components": 1.7065112395139255,
+          "weights": [
+            0.0008332724682986736,
+            0.17970386147499084,
+            0.8087904453277588,
+            0.010672337375581264
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            11,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940012,
+      "j": 1,
+      "teacher_trace_variance": 0.0058447979390621185,
+      "models": {
+        "1": {
+          "energy": 0.0752825140953064,
+          "trace_variance": 0.005968245968958787,
+          "trace_ratio_to_teacher": 1.0211210090038592,
+          "variance_decomposition": {
+            "diagonal": 0.005964294383920448,
+            "factor": 3.951493202800851e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.09503534436225891,
+          "trace_variance": 0.006234805530348349,
+          "trace_ratio_to_teacher": 1.066727300986698,
+          "variance_decomposition": {
+            "diagonal": 0.006230311523049137,
+            "factor": 3.1432044515492746e-06,
+            "between_components": 1.3506137741866204e-06
+          },
+          "effective_prior_components": 1.86255656502381,
+          "weights": [
+            0.0009270117152482271,
+            0.21368278563022614,
+            0.7646108865737915,
+            0.020779361948370934
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            11,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940012,
+      "j": 2,
+      "teacher_trace_variance": 0.0002464192803017795,
+      "models": {
+        "1": {
+          "energy": 0.18126192688941956,
+          "trace_variance": 0.0002340609083305155,
+          "trace_ratio_to_teacher": 0.9498481938745653,
+          "variance_decomposition": {
+            "diagonal": 0.00023392962378219445,
+            "factor": 1.3128703222131403e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.15115734934806824,
+          "trace_variance": 0.00023721814178880626,
+          "trace_ratio_to_teacher": 0.9626606388034857,
+          "variance_decomposition": {
+            "diagonal": 0.00023702484996558493,
+            "factor": 9.154627931445723e-08,
+            "between_components": 1.0174722312662975e-07
+          },
+          "effective_prior_components": 2.9982778526521945,
+          "weights": [
+            0.002737941686064005,
+            0.3073362410068512,
+            0.41667550802230835,
+            0.2732502222061157
+          ],
+          "draw_component_counts": [
+            0,
+            6,
+            6,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940013,
+      "j": 0,
+      "teacher_trace_variance": 0.13857893645763397,
+      "models": {
+        "1": {
+          "energy": 0.1307229995727539,
+          "trace_variance": 0.14301717265914285,
+          "trace_ratio_to_teacher": 1.0320267734401738,
+          "variance_decomposition": {
+            "diagonal": 0.14293533046130413,
+            "factor": 8.18509178255859e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.15165114402770996,
+          "trace_variance": 0.15604458718640857,
+          "trace_ratio_to_teacher": 1.1260339498572653,
+          "variance_decomposition": {
+            "diagonal": 0.15596446831161626,
+            "factor": 6.299289588051614e-05,
+            "between_components": 1.7138410104708996e-05
+          },
+          "effective_prior_components": 1.6951000175949924,
+          "weights": [
+            0.0007845598156563938,
+            0.17716804146766663,
+            0.8119567036628723,
+            0.010090510360896587
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940013,
+      "j": 1,
+      "teacher_trace_variance": 0.005619309842586517,
+      "models": {
+        "1": {
+          "energy": 0.1702306568622589,
+          "trace_variance": 0.005717788901273748,
+          "trace_ratio_to_teacher": 1.0175251163302825,
+          "variance_decomposition": {
+            "diagonal": 0.005713961642264845,
+            "factor": 3.8269800293618044e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.18751046061515808,
+          "trace_variance": 0.00578191992248243,
+          "trace_ratio_to_teacher": 1.0289377315811197,
+          "variance_decomposition": {
+            "diagonal": 0.00577835554059983,
+            "factor": 2.6891605096670226e-06,
+            "between_components": 8.753986845021497e-07
+          },
+          "effective_prior_components": 1.7453683214295643,
+          "weights": [
+            0.0008508778410032392,
+            0.18856468796730042,
+            0.7977005243301392,
+            0.012883810326457024
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940013,
+      "j": 2,
+      "teacher_trace_variance": 0.00017294444842264056,
+      "models": {
+        "1": {
+          "energy": 0.3386937081813812,
+          "trace_variance": 0.00020654410138365014,
+          "trace_ratio_to_teacher": 1.1942800319261995,
+          "variance_decomposition": {
+            "diagonal": 0.00020642049693459443,
+            "factor": 1.236000824678974e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.27899065613746643,
+          "trace_variance": 0.00020678918518670354,
+          "trace_ratio_to_teacher": 1.1956971563571293,
+          "variance_decomposition": {
+            "diagonal": 0.0002065297992837615,
+            "factor": 1.0865916939137244e-07,
+            "between_components": 1.5072301216505044e-07
+          },
+          "effective_prior_components": 2.893478607998642,
+          "weights": [
+            0.0015177617315202951,
+            0.30721864104270935,
+            0.4681053161621094,
+            0.22315841913223267
+          ],
+          "draw_component_counts": [
+            0,
+            7,
+            7,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940014,
+      "j": 0,
+      "teacher_trace_variance": 0.13515371084213257,
+      "models": {
+        "1": {
+          "energy": 0.16547036170959473,
+          "trace_variance": 0.14172413258898287,
+          "trace_ratio_to_teacher": 1.0486144383747253,
+          "variance_decomposition": {
+            "diagonal": 0.1416458716948864,
+            "factor": 7.826475392520457e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.21181511878967285,
+          "trace_variance": 0.15610429191472,
+          "trace_ratio_to_teacher": 1.155012991815363,
+          "variance_decomposition": {
+            "diagonal": 0.15602519437963633,
+            "factor": 6.218251108070801e-05,
+            "between_components": 1.6907217993511516e-05
+          },
+          "effective_prior_components": 1.7023243434144992,
+          "weights": [
+            0.0007742348243482411,
+            0.17894227802753448,
+            0.8098188042640686,
+            0.010464758612215519
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            11,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940014,
+      "j": 1,
+      "teacher_trace_variance": 0.00595724955201149,
+      "models": {
+        "1": {
+          "energy": 0.137751966714859,
+          "trace_variance": 0.006060599655909909,
+          "trace_ratio_to_teacher": 1.0173486275832648,
+          "variance_decomposition": {
+            "diagonal": 0.006056657951056565,
+            "factor": 3.941697191650045e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.1589878797531128,
+          "trace_variance": 0.006363639918639159,
+          "trace_ratio_to_teacher": 1.0682177845798737,
+          "variance_decomposition": {
+            "diagonal": 0.00635910829905247,
+            "factor": 3.1744455005831398e-06,
+            "between_components": 1.356980984289101e-06
+          },
+          "effective_prior_components": 1.8695211285339535,
+          "weights": [
+            0.0009789906907826662,
+            0.21482741832733154,
+            0.7628768682479858,
+            0.021316684782505035
+          ],
+          "draw_component_counts": [
+            0,
+            1,
+            13,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940014,
+      "j": 2,
+      "teacher_trace_variance": 0.00027674430748447776,
+      "models": {
+        "1": {
+          "energy": 0.16836848855018616,
+          "trace_variance": 0.00025048594155258356,
+          "trace_ratio_to_teacher": 0.9051168706212069,
+          "variance_decomposition": {
+            "diagonal": 0.0002503878341326088,
+            "factor": 9.812103808304093e-08,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.14776009321212769,
+          "trace_variance": 0.00024837383948171226,
+          "trace_ratio_to_teacher": 0.8974849085040104,
+          "variance_decomposition": {
+            "diagonal": 0.0002481902545699699,
+            "factor": 8.636227659133011e-08,
+            "between_components": 9.721568722292742e-08
+          },
+          "effective_prior_components": 2.9301591478940816,
+          "weights": [
+            0.0014620190486311913,
+            0.30514341592788696,
+            0.44991329312324524,
+            0.2434813529253006
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            8,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940015,
+      "j": 0,
+      "teacher_trace_variance": 0.13584141433238983,
+      "models": {
+        "1": {
+          "energy": 0.24011772871017456,
+          "trace_variance": 0.14068539878453046,
+          "trace_ratio_to_teacher": 1.0356591137978577,
+          "variance_decomposition": {
+            "diagonal": 0.1406080774540528,
+            "factor": 7.732653314763276e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.24743133783340454,
+          "trace_variance": 0.15554754919504424,
+          "trace_ratio_to_teacher": 1.145067209138706,
+          "variance_decomposition": {
+            "diagonal": 0.15546935687501248,
+            "factor": 6.13578369043336e-05,
+            "between_components": 1.683878085835146e-05
+          },
+          "effective_prior_components": 1.7008455763158852,
+          "weights": [
+            0.0008350536809302866,
+            0.1783745139837265,
+            0.8104246258735657,
+            0.01036569569259882
+          ],
+          "draw_component_counts": [
+            0,
+            3,
+            13,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940015,
+      "j": 1,
+      "teacher_trace_variance": 0.005738238338381052,
+      "models": {
+        "1": {
+          "energy": 0.18759888410568237,
+          "trace_variance": 0.005780805278330793,
+          "trace_ratio_to_teacher": 1.0074181198896925,
+          "variance_decomposition": {
+            "diagonal": 0.005777038577472903,
+            "factor": 3.7662636335877985e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.1766110062599182,
+          "trace_variance": 0.006309831892904345,
+          "trace_ratio_to_teacher": 1.0996113303102288,
+          "variance_decomposition": {
+            "diagonal": 0.0063051555273489004,
+            "factor": 3.2753681923187087e-06,
+            "between_components": 1.4007481802901362e-06
+          },
+          "effective_prior_components": 1.8848752910007163,
+          "weights": [
+            0.0008591578807681799,
+            0.21859075129032135,
+            0.7580322623252869,
+            0.022517820820212364
+          ],
+          "draw_component_counts": [
+            0,
+            2,
+            14,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940015,
+      "j": 2,
+      "teacher_trace_variance": 0.00020473024051170796,
+      "models": {
+        "1": {
+          "energy": 0.1384182572364807,
+          "trace_variance": 0.00016877092114275097,
+          "trace_ratio_to_teacher": 0.824357558125857,
+          "variance_decomposition": {
+            "diagonal": 0.00016863300056782444,
+            "factor": 1.3791468123937573e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.14744681119918823,
+          "trace_variance": 0.00018596562394946912,
+          "trace_ratio_to_teacher": 0.9083446758264041,
+          "variance_decomposition": {
+            "diagonal": 0.00018577367827135184,
+            "factor": 8.894943171271745e-08,
+            "between_components": 1.0299459522377522e-07
+          },
+          "effective_prior_components": 2.9379556936189526,
+          "weights": [
+            0.0018821696285158396,
+            0.30717647075653076,
+            0.4482300877571106,
+            0.2427111715078354
+          ],
+          "draw_component_counts": [
+            0,
+            4,
+            8,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940016,
+      "j": 0,
+      "teacher_trace_variance": 0.141041561961174,
+      "models": {
+        "1": {
+          "energy": 0.16437608003616333,
+          "trace_variance": 0.14128003625021268,
+          "trace_ratio_to_teacher": 1.001690808622102,
+          "variance_decomposition": {
+            "diagonal": 0.14120552481146312,
+            "factor": 7.450123019229494e-05,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.17160773277282715,
+          "trace_variance": 0.15648513990663676,
+          "trace_ratio_to_teacher": 1.1094966457455573,
+          "variance_decomposition": {
+            "diagonal": 0.15640960368237622,
+            "factor": 5.970957477935978e-05,
+            "between_components": 1.5823619232447058e-05
+          },
+          "effective_prior_components": 1.6965396393500136,
+          "weights": [
+            0.0008242952753789723,
+            0.17727617919445038,
+            0.8117154836654663,
+            0.010183941572904587
+          ],
+          "draw_component_counts": [
+            0,
+            1,
+            15,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940016,
+      "j": 1,
+      "teacher_trace_variance": 0.005940325558185577,
+      "models": {
+        "1": {
+          "energy": 0.19759401679039001,
+          "trace_variance": 0.006188846178679028,
+          "trace_ratio_to_teacher": 1.0418361953497643,
+          "variance_decomposition": {
+            "diagonal": 0.006184973699795619,
+            "factor": 3.872713073551208e-06,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.21101698279380798,
+          "trace_variance": 0.006602248374970179,
+          "trace_ratio_to_teacher": 1.1114287104807739,
+          "variance_decomposition": {
+            "diagonal": 0.006597638237753834,
+            "factor": 3.2278289709810375e-06,
+            "between_components": 1.3820131237924653e-06
+          },
+          "effective_prior_components": 1.8958673481462183,
+          "weights": [
+            0.000898372323717922,
+            0.22054430842399597,
+            0.7551430463790894,
+            0.023414241150021553
+          ],
+          "draw_component_counts": [
+            0,
+            1,
+            14,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "seed": 940016,
+      "j": 2,
+      "teacher_trace_variance": 0.00021392137568909675,
+      "models": {
+        "1": {
+          "energy": 0.1964421421289444,
+          "trace_variance": 0.00019497801391102904,
+          "trace_ratio_to_teacher": 0.9114470832237023,
+          "variance_decomposition": {
+            "diagonal": 0.00019486144074745695,
+            "factor": 1.1658705622221307e-07,
+            "between_components": 0.0
+          },
+          "effective_prior_components": 1.0,
+          "weights": [
+            1.0
+          ],
+          "draw_component_counts": [
+            16
+          ]
+        },
+        "4": {
+          "energy": 0.18531434237957,
+          "trace_variance": 0.00021513784584467402,
+          "trace_ratio_to_teacher": 1.0056865292290622,
+          "variance_decomposition": {
+            "diagonal": 0.00021494873480294155,
+            "factor": 8.381189692292101e-08,
+            "between_components": 1.0529790015813027e-07
+          },
+          "effective_prior_components": 2.9637374663641816,
+          "weights": [
+            0.0017214155523106456,
+            0.30428239703178406,
+            0.4321092367172241,
+            0.26188692450523376
+          ],
+          "draw_component_counts": [
+            0,
+            5,
+            6,
+            5
+          ]
+        }
+      }
+    }
+  ],
+  "k4_minus_k1_energy": {
+    "mean": 0.008507093414664268,
+    "bootstrap95": [
+      0.0042111537108818695,
+      0.013629649470870694
+    ]
+  },
+  "by_interval": {
+    "0": {
+      "1": {
+        "energy": 0.17547307536005974,
+        "variance_ratio": 1.0228279478494309
+      },
+      "4": {
+        "energy": 0.20237642154097557,
+        "variance_ratio": 1.1238308037310827
+      }
+    },
+    "1": {
+      "1": {
+        "energy": 0.16572774201631546,
+        "variance_ratio": 0.9963663314449065
+      },
+      "4": {
+        "energy": 0.17597952485084534,
+        "variance_ratio": 1.05804952370666
+      }
+    },
+    "2": {
+      "1": {
+        "energy": 0.18655760399997234,
+        "variance_ratio": 0.9552585362718626
+      },
+      "4": {
+        "energy": 0.17492375522851944,
+        "variance_ratio": 0.9767781706270706
+      }
+    }
+  }
+}

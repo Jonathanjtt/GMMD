@@ -1,0 +1,10 @@
+{
+  "job_id": "22940487",
+  "node": "gl015",
+  "gpu": "NVIDIA L40S",
+  "torch_version": "2.10.0+cu130",
+  "device": "cuda",
+  "batch": 4,
+  "code_sha256": "be3cd17c82e3685186fc1283e69bfb127c42a1ec721da5a5a79cbd46894590c6",
+  "precision": "fp32; TF32 disabled"
+}

@@ -1,0 +1,142 @@
+{
+  "phase": "2A less compressed autoencoder comparison; no GMM",
+  "smoke": false,
+  "model": "CompVis/ldm-celebahq-256",
+  "revision": "03978f22272a3c2502da709c3940e227c9714bdd",
+  "model_class": "VQModel",
+  "weight_sha256": "051f55600f2ae1a018b1c1e4c7e3c7ac81aaff9bb1cb35bb646aed1e30e16ad3",
+  "teacher_bank_sha256": "1c4c980a5da5bb335d4c06531b9ac03b530c329deec560f4c8f22cf3d627c9af",
+  "baseline_results_sha256": "aed315ccc6cca3968e7d6e431074b84e9f96c1d4695f6eb3a380b0c9abfa3a20",
+  "encoding": "RGB [-1,1], encode continuous prequant latents -> nearest codebook entry -> decoder; no diffusion latent scaling; decode mapped/clipped to [0,1]",
+  "quantized_path_verified": true,
+  "latent_shape": [
+    3,
+    64,
+    64
+  ],
+  "latent_dim": 12288,
+  "pixel_dim": 196608,
+  "compression_ratio": 16.0,
+  "codebook_entries": 8192,
+  "metrics": [
+    {
+      "split": "train",
+      "n": 32,
+      "psnr_db": {
+        "mean": 32.10347020626068,
+        "sd": 2.2819417954044074,
+        "min": 27.800708770751953,
+        "p05": 29.21912612915039,
+        "median": 31.755659103393555
+      },
+      "ssim": {
+        "mean": 0.9106811378151178,
+        "sd": 0.03132343295634587,
+        "min": 0.8370857238769531,
+        "p05": 0.8535250067710877,
+        "median": 0.911624014377594
+      },
+      "dino_cosine": {
+        "mean": 0.9537235777825117,
+        "sd": 0.025031489168286184,
+        "min": 0.9025538563728333,
+        "p05": 0.9108600944280625,
+        "median": 0.9621680378913879
+      },
+      "mse": {
+        "mean": 0.0006945517493477382,
+        "sd": 0.0003279591441965503,
+        "min": 0.00014810649736318737,
+        "p05": 0.0002670495698112063,
+        "median": 0.0006674938776995987
+      }
+    },
+    {
+      "split": "val",
+      "n": 16,
+      "psnr_db": {
+        "mean": 32.394662499427795,
+        "sd": 1.7882919872820229,
+        "min": 29.599876403808594,
+        "p05": 30.27058744430542,
+        "median": 31.93589973449707
+      },
+      "ssim": {
+        "mean": 0.9060518443584442,
+        "sd": 0.03165926057671175,
+        "min": 0.8515284657478333,
+        "p05": 0.8641026616096497,
+        "median": 0.9116074740886688
+      },
+      "dino_cosine": {
+        "mean": 0.9550735726952553,
+        "sd": 0.025891087000162846,
+        "min": 0.892940104007721,
+        "p05": 0.9131556898355484,
+        "median": 0.9640074670314789
+      },
+      "mse": {
+        "mean": 0.0006210616793396184,
+        "sd": 0.00023698056051780247,
+        "min": 0.00029040075605735183,
+        "p05": 0.000323927823046688,
+        "median": 0.000641195016214624
+      }
+    },
+    {
+      "split": "test",
+      "n": 16,
+      "psnr_db": {
+        "mean": 32.01856970787048,
+        "sd": 1.5372390054238765,
+        "min": 27.393285751342773,
+        "p05": 30.2839617729187,
+        "median": 32.08707046508789
+      },
+      "ssim": {
+        "mean": 0.9113851152360439,
+        "sd": 0.0233762838682124,
+        "min": 0.8687944412231445,
+        "p05": 0.8739496469497681,
+        "median": 0.9135637283325195
+      },
+      "dino_cosine": {
+        "mean": 0.9651336930692196,
+        "sd": 0.01903798612763015,
+        "min": 0.9194936156272888,
+        "p05": 0.9246914237737656,
+        "median": 0.9681903123855591
+      },
+      "mse": {
+        "mean": 0.0006741836677974788,
+        "sd": 0.00032735965907038897,
+        "min": 0.00036593773984350264,
+        "p05": 0.0004023382061859593,
+        "median": 0.0006188366678543389
+      }
+    }
+  ],
+  "quantitative_screen_pass": true,
+  "screen_rule": "Same as baseline: validation mean PSNR >=28, p05 >=24, SSIM >=.85, DINO cosine >=.95; visual review also required",
+  "cost": {
+    "gpu": "NVIDIA L40S",
+    "precision": "fp32, TF32 off",
+    "batch": 4,
+    "model_load_s": 1.0847117130178958,
+    "encoder_ms_per_image": 9.846410976024345,
+    "quantizer_ms_per_image": 1.3403604352788534,
+    "decoder_without_quantizer_ms_per_image": 18.274840113008395,
+    "decoder_with_quantizer_ms_per_image": 19.61520054828725,
+    "vae_stage_peak_allocated_gib": 0.9737362861633301,
+    "note": "Warmed synchronized GPU compute; excludes transfers, DINO, metrics and I/O. Peak reset before VQ loop and read before DINO."
+  },
+  "output_clipped_fraction": {
+    "mean": 0.008434772634934973,
+    "sd": 0.01870911766895696,
+    "min": 0.0,
+    "p05": 0.0,
+    "median": 0.00046539306640625
+  },
+  "torch": "2.10.0+cu130",
+  "limitations": "Same 64-image pilot; model choice informed by prior baseline validation/test inspection. Test comparison is exploratory, not a fresh confirmatory evaluation. VQ is not a continuous KL VAE."
+}

@@ -1,0 +1,11 @@
+{
+  "visual_screen_pass_for_exploratory_latent_pilot": true,
+  "results_sha256": "51f953bbd1947491719f182756cfc76b1d2c5795db3b2ca100fbfe4c5712df70",
+  "figures": [
+    "val_comparison.png",
+    "validation_face_details.png",
+    "lowest_psnr.png"
+  ],
+  "observations": "VQ f4 preserves more eye, eyebrow, hair, teeth and skin texture than the KL f8 baseline. Faces and coarse structure remain recognizable, including low-PSNR examples. Residual smoothing and local detail changes remain; no wholesale collapse observed. This is a visual research screen, not identity verification.",
+  "decision": "Native f4 representation is adequate for a small exploratory Phase 2B. Statistical adequacy remains limited by 32 training images. Current user explicitly requested investigating the VAE/GMM balance with existing data."
+}

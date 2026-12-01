@@ -1,0 +1,26 @@
+{
+  "source_commit": "16b14f9caea49d4d2512dd1be6f122526cffed33",
+  "source_path": "outputs/exp4_interval_replacement/metrics_pilot.json",
+  "machine": {
+    "hostname": "atlas",
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+    "torch_cuda": "13.0",
+    "gpu": {
+      "name": "NVIDIA H200 NVL",
+      "index": 0,
+      "total_memory_gb": 139.8,
+      "cudnn_deterministic": false,
+      "allow_tf32": true
+    }
+  },
+  "argv": [
+    "/home/juntingwu/.gmmd/gmmd/experiments/interval_replacement.py",
+    "evaluate",
+    "--n-chunks",
+    "3",
+    "--tag",
+    "pilot"
+  ],
+  "expected_cache_path": "/home/juntingwu/.gmmd/outputs/exp4_interval_replacement/generation/teacher/chunk*.npz",
+  "dns_check": "atlas does not resolve from the current cluster; no remote connection attempted"
+}

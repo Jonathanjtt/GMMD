@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checked_utc": "2026-12-01T02:56:17.180349+00:00",
+  "protocol_sha256": "4c68af4ce0a17920ee4272f9577958ba36c571966484f498f845733ba591fe76",
+  "unique_targeted_tests_passed": 20,
+  "test_result": "20 passed in55.65s;5 new tests rechecked:5 passed in33.55s",
+  "command": ".venv/bin/python -m pytest -q tests/test_data_budget_confirmation.py tests/test_moment_matched_capacity.py tests/test_fixed_state_gmm.py tests/test_gmm_first.py tests/test_single_segment_recovery.py",
+  "checks": [
+    "nested root/branch isolation",
+    "no test chunks in direct-fit target requests",
+    "all2048 fresh branch streams unique",
+    "known four-mode EM recovery",
+    "full-moment equality and dense density reference",
+    "memory-bounded sampler full covariance/repeatability",
+    "root-paired MMD cross-term exclusion",
+    "native density,gradient,conditioning,projected density controls"
+  ],
+  "compiled_sources": [
+    "gmmd/experiments/data_budget_training.py",
+    "gmmd/experiments/data_budget_confirmation.py",
+    "run/start_exp16.py",
+    "run/exp16_status.py"
+  ],
+  "production_gpu_check": "A separate10-minute GPU preflight must pass before any fresh-root collection or full training.",
+  "automatic_report_synthetic_dry_run": "PASS:16-root aggregation,all3 primary contrasts,8 neural-budget and2 direct-branch contrasts,JSON/Chinese report rendering. No scientific results generated.",
+  "gpu_preflight_passed": true
+}

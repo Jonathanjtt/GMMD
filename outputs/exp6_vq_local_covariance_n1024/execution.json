@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "smoke_job": 22940461,
+  "full_job": 22940487,
+  "full_dependency": "afterok:22940461",
+  "partition": "l40s_courant",
+  "gpu": "l40s",
+  "cpus": 4,
+  "host_memory": "24G",
+  "smoke_time_limit": "5min",
+  "full_time_limit": "20min",
+  "cancelled_before_start": [
+    22939872,
+    22940078,
+    22940172,
+    22940181
+  ],
+  "cancelled_reason": "Unstarted L40S jobs were replaced with smaller requests; unstarted RTX replacements blocked by partition quota and replaced with valid L40S requests",
+  "cpu_checks": "4 passed; most recent run 10.71s",
+  "teacher_images_regenerated": 0,
+  "student_training": false,
+  "cpu_fits_complete": true,
+  "block4_fit_s": 11.209144676002325,
+  "block8_fit_s": 3.2092397469969,
+  "stages": {
+    "smoke": {
+      "state": "complete",
+      "utc": "2026-11-13T03:37:59.609298+00:00",
+      "job": "22940461"
+    },
+    "all": {
+      "state": "complete",
+      "utc": "2026-11-13T03:39:07.507383+00:00",
+      "job": "22940487"
+    },
+    "report": {
+      "state": "complete",
+      "utc": "2026-11-13T03:41:30.948665+00:00",
+      "job": "interactive"
+    }
+  },
+  "audit_passed": true,
+  "selected_side": 4,
+  "evaluated_batches": 5,
+  "smoke_elapsed": "00:00:46",
+  "full_elapsed": "00:01:14",
+  "scheduler_exit_codes": {
+    "22940461": "0:0",
+    "22940487": "0:0"
+  },
+  "completed_gpu": "NVIDIA L40S"
+}

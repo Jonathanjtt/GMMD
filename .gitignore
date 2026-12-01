@@ -1,3 +1,4 @@
+
 # Data: the teacher checkpoint (1.0 GB) and the CelebA-HQ shards (0.2 GB per shard).
 # Fetch with `python -m gmmd.download --checkpoint ve/celebahq_256_ncsnpp_continuous --celebahq validation`.
 data/
@@ -20,10 +21,31 @@ __pycache__/
 run/logs/
 outputs/**/*.npz
 
-# exp4: per-anchor x_t arrays (regenerable from the seeds in each anchor JSON) and smoke-test runs
+# exp4: per-anchor x_t arrays and smoke-test runs.
 outputs/**/*.npy
 outputs/_smoke*/
 
-# exp5: student checkpoints (~265 MB each) and transient work-claim locks
-outputs/**/*.pt
+# Exp6: small exact inputs and fitted parameters needed to resume the pilot.
+!outputs/exp6_latent_feasibility/teacher_images.npz
+!outputs/exp6_latent_feasibility/resume_cache/*.npz
+!outputs/exp6_latent_feasibility/phase2b_balance/**/gmm.npz
+!outputs/exp6_latent_feasibility/phase2b_balance/**/pca.npz
+!outputs/exp6_latent_feasibility/phase2b_balance_native/**/gmm.npz
+
+# Exp5's duplicated review checkout and broad local filesystem inventory are local only.
+outputs/exp6_latent_feasibility/review/
+outputs/exp6_latent_feasibility/cache_search_paths.txt
+
+# Exp6 teacher expansion: resumable state and large grids remain local.
+outputs/exp6_teacher_expansion_n1024/state/
+outputs/exp6_teacher_expansion_n1024/progress/
 outputs/**/locks/
+outputs/exp6_teacher_expansion_n1024/samples/*.png
+!outputs/exp6_teacher_expansion_n1024/samples/batch1000064_1000067.png
+!outputs/exp6_teacher_expansion_n1024/samples/batch1000064_1000067.npz
+
+# Exp5 and Exp7-Exp16: checkpoints and optimizer states remain local.
+outputs/**/*.pt
+outputs/**/*.pth
+outputs/**/*.ckpt
+

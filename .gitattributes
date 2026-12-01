@@ -1,0 +1,2 @@
+# Preserve standard CSV CRLF bytes and their recorded artifact hashes.
+outputs/exp6_latent_feasibility/**/*.csv -text whitespace=cr-at-eol

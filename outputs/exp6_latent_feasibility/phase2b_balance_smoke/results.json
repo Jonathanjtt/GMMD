@@ -1,0 +1,559 @@
+{
+  "smoke": true,
+  "stage": "Exploratory Phase 2B balance pilot",
+  "representations": {
+    "kl_f8": {
+      "latent_shape": [
+        4,
+        32,
+        32
+      ],
+      "native_dim": 4096,
+      "selected_rank": 4,
+      "rank_candidates": {
+        "4": {
+          "psnr_db": {
+            "mean": 12.707807540893555,
+            "sd": 1.0185984601964424,
+            "min": 11.67650318145752,
+            "p05": 11.726073122024536,
+            "median": 12.705492496490479
+          },
+          "ssim": {
+            "mean": 0.39646027237176895,
+            "sd": 0.04137137724727901,
+            "min": 0.35484418272972107,
+            "p05": 0.35704981684684756,
+            "median": 0.3937080204486847
+          },
+          "dino_cosine": {
+            "mean": 0.29162656515836716,
+            "sd": 0.030242962412217616,
+            "min": 0.26447364687919617,
+            "p05": 0.26699853539466856,
+            "median": 0.2835974842309952
+          },
+          "decoder_ms_per_image": 33.83027948439121,
+          "train_variance_fraction": 0.38850909942954126
+        }
+      },
+      "pca_test_reconstruction": {
+        "psnr_db": {
+          "mean": 12.876557350158691,
+          "sd": 0.823580506362085,
+          "min": 12.05555534362793,
+          "p05": 12.115648698806762,
+          "median": 12.749342918395996
+        },
+        "ssim": {
+          "mean": 0.36307356506586075,
+          "sd": 0.052871182690188354,
+          "min": 0.29268112778663635,
+          "p05": 0.30244901329278945,
+          "median": 0.3711334317922592
+        },
+        "dino_cosine": {
+          "mean": 0.27335788682103157,
+          "sd": 0.04158585406653391,
+          "min": 0.2288830429315567,
+          "p05": 0.2342221386730671,
+          "median": 0.26764537394046783
+        }
+      },
+      "pca_fit_s": 0.13911018380895257,
+      "model_load_s": 1.3591626677662134
+    },
+    "vq_f4": {
+      "latent_shape": [
+        3,
+        64,
+        64
+      ],
+      "native_dim": 12288,
+      "selected_rank": 4,
+      "rank_candidates": {
+        "4": {
+          "psnr_db": {
+            "mean": 12.776337623596191,
+            "sd": 0.8189577885823706,
+            "min": 11.799345970153809,
+            "p05": 11.889889907836913,
+            "median": 12.898895740509033
+          },
+          "ssim": {
+            "mean": 0.4150566831231117,
+            "sd": 0.052904729449494634,
+            "min": 0.3586665391921997,
+            "p05": 0.36205989122390747,
+            "median": 0.4194677025079727
+          },
+          "dino_cosine": {
+            "mean": 0.30625083297491074,
+            "sd": 0.020498114101803546,
+            "min": 0.27917981147766113,
+            "p05": 0.2832551240921021,
+            "median": 0.30851686000823975
+          },
+          "decoder_ms_per_image": 18.83454865310341,
+          "train_variance_fraction": 0.2744241520535741
+        }
+      },
+      "pca_test_reconstruction": {
+        "psnr_db": {
+          "mean": 13.08114767074585,
+          "sd": 0.976799023986033,
+          "min": 12.263527870178223,
+          "p05": 12.297287225723267,
+          "median": 12.811744213104248
+        },
+        "ssim": {
+          "mean": 0.38273856043815613,
+          "sd": 0.054038264765629986,
+          "min": 0.3101210296154022,
+          "p05": 0.3207132428884506,
+          "median": 0.39104485511779785
+        },
+        "dino_cosine": {
+          "mean": 0.28351446986198425,
+          "sd": 0.0713402960679426,
+          "min": 0.21575801074504852,
+          "p05": 0.22088766396045684,
+          "median": 0.2685617730021477
+        }
+      },
+      "pca_fit_s": 0.029081526212394238,
+      "model_load_s": 0.6656439378857613
+    }
+  },
+  "models": {
+    "kl_f8_pca4_k1": {
+      "representation": "kl_f8",
+      "kind": "pca",
+      "K": 1,
+      "dim": 4,
+      "fit_s": 0.19066514680162072,
+      "converged": true,
+      "iterations": 2,
+      "warnings": [],
+      "weights": [
+        1.0
+      ],
+      "training_assignments": [
+        32
+      ],
+      "covariances": [
+        1.01875
+      ],
+      "evaluations": {
+        "val": {
+          "dino": {
+            "mmd2": 0.3005778601229554,
+            "swd": 1.405769867516206,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": 0.03936664271814094,
+            "swd": 0.15994871160079957,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611020,
+          "nearest_training_dino_cosine": {
+            "mean": 0.428708553314209,
+            "sd": 0.03270815843626784,
+            "min": 0.40158146619796753,
+            "p05": 0.4021628350019455,
+            "median": 0.42056721448898315
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.028209362494780708,
+            "sd": 0.0062524144098404155,
+            "min": 0.02256946812239667,
+            "p05": 0.022760100196668687,
+            "median": 0.027100011978614245
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.046004774048924446,
+            "inverse_transform_cpu": 0.018509570509195328,
+            "decode_gpu": 16.506443731486797
+          }
+        },
+        "test": {
+          "dino": {
+            "mmd2": 0.2518127756016697,
+            "swd": 1.277759187464172,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": -0.008088220876274255,
+            "swd": 0.17364441792169025,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611120,
+          "nearest_training_dino_cosine": {
+            "mean": 0.43780433386564255,
+            "sd": 0.03005329982936857,
+            "min": 0.4099142551422119,
+            "p05": 0.41050166338682176,
+            "median": 0.43755607306957245
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.031173697228102565,
+            "sd": 0.009744953176261839,
+            "min": 0.02041077251909081,
+            "p05": 0.021196814103093854,
+            "median": 0.031621920919459014
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.032803742215037346,
+            "inverse_transform_cpu": 0.018245656974613667,
+            "decode_gpu": 16.56087557785213
+          }
+        }
+      }
+    },
+    "kl_f8_native_k1": {
+      "representation": "kl_f8",
+      "kind": "native",
+      "K": 1,
+      "dim": 4096,
+      "fit_s": 0.007761634886264801,
+      "converged": true,
+      "iterations": 2,
+      "warnings": [],
+      "weights": [
+        1.0
+      ],
+      "training_assignments": [
+        32
+      ],
+      "covariances": [
+        1.0499999999999998
+      ],
+      "evaluations": {
+        "val": {
+          "dino": {
+            "mmd2": 0.47012746530171623,
+            "swd": 1.5352517949750442,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": 0.03452870899699367,
+            "swd": 0.17009983490475167,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611021,
+          "nearest_training_dino_cosine": {
+            "mean": 0.20751137658953667,
+            "sd": 0.010576156679888758,
+            "min": 0.19374531507492065,
+            "p05": 0.19555615037679672,
+            "median": 0.20880869030952454
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.06080467626127768,
+            "sd": 0.004386732918722071,
+            "min": 0.055471369698608664,
+            "p05": 0.055996612775483554,
+            "median": 0.06149894440678033
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.0705615384504199,
+            "inverse_transform_cpu": 0.004159519448876381,
+            "decode_gpu": 16.543613048270345
+          }
+        },
+        "test": {
+          "dino": {
+            "mmd2": 0.4560020134662506,
+            "swd": 1.628540350313536,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": 0.03853835042957976,
+            "swd": 0.17991765210915212,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611121,
+          "nearest_training_dino_cosine": {
+            "mean": 0.20954780653119087,
+            "sd": 0.01861358795020022,
+            "min": 0.19340327382087708,
+            "p05": 0.19342807978391646,
+            "median": 0.20862402766942978
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.056806641300384465,
+            "sd": 0.0020747651314738497,
+            "min": 0.055134891849590854,
+            "p05": 0.0552303916887776,
+            "median": 0.05614541656055099
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.08068152237683535,
+            "inverse_transform_cpu": 0.0074713025242090225,
+            "decode_gpu": 16.469402238726616
+          }
+        }
+      }
+    },
+    "vq_f4_pca4_k1": {
+      "representation": "vq_f4",
+      "kind": "pca",
+      "K": 1,
+      "dim": 4,
+      "fit_s": 0.0031585693359375,
+      "converged": true,
+      "iterations": 2,
+      "warnings": [],
+      "weights": [
+        1.0
+      ],
+      "training_assignments": [
+        32
+      ],
+      "covariances": [
+        1.01875
+      ],
+      "evaluations": {
+        "val": {
+          "dino": {
+            "mmd2": 0.27651301043922083,
+            "swd": 1.2715293327531447,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": -0.07055463051892286,
+            "swd": 0.1393132537658958,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611030,
+          "nearest_training_dino_cosine": {
+            "mean": 0.48956451565027237,
+            "sd": 0.02965098070537449,
+            "min": 0.4598924219608307,
+            "p05": 0.4611519828438759,
+            "median": 0.49075013399124146
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.025067621360562318,
+            "sd": 0.009821561822544898,
+            "min": 0.016258077634899528,
+            "p05": 0.017053581982953297,
+            "median": 0.022462029020421378
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.027112546376883984,
+            "inverse_transform_cpu": 0.028142007067799568,
+            "decode_gpu": 18.67682975716889
+          }
+        },
+        "test": {
+          "dino": {
+            "mmd2": 0.24513762454538202,
+            "swd": 1.2427802916883404,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": -0.04541014436538893,
+            "swd": 0.15091218085874297,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611130,
+          "nearest_training_dino_cosine": {
+            "mean": 0.4792587384581566,
+            "sd": 0.05934249050064786,
+            "min": 0.4101572334766388,
+            "p05": 0.4183632105588913,
+            "median": 0.47674691677093506
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.031567678631879495,
+            "sd": 0.01557571185097343,
+            "min": 0.021647004135203273,
+            "p05": 0.022090229917682,
+            "median": 0.02490462641314084
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.035350676625967026,
+            "inverse_transform_cpu": 0.04204397555440664,
+            "decode_gpu": 18.794806441292167
+          }
+        }
+      }
+    },
+    "vq_f4_native_k1": {
+      "representation": "vq_f4",
+      "kind": "native",
+      "K": 1,
+      "dim": 12288,
+      "fit_s": 0.017359810881316662,
+      "converged": true,
+      "iterations": 2,
+      "warnings": [],
+      "weights": [
+        1.0
+      ],
+      "training_assignments": [
+        32
+      ],
+      "covariances": [
+        1.05
+      ],
+      "evaluations": {
+        "val": {
+          "dino": {
+            "mmd2": 0.4101206862062545,
+            "swd": 1.4231713669085926,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": 0.048420048980979846,
+            "swd": 0.16748402606196724,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611031,
+          "nearest_training_dino_cosine": {
+            "mean": 0.3082009628415108,
+            "sd": 0.053444483308819235,
+            "min": 0.2577565908432007,
+            "p05": 0.2596214860677719,
+            "median": 0.30217696726322174
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.02316846994195119,
+            "sd": 0.00048151854852642936,
+            "min": 0.022722334372291177,
+            "p05": 0.022737093757969416,
+            "median": 0.023106105152433602
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.17002527602016926,
+            "inverse_transform_cpu": 0.009075505658984184,
+            "decode_gpu": 18.799096229486167
+          }
+        },
+        "test": {
+          "dino": {
+            "mmd2": 0.40367379071469345,
+            "swd": 1.4473866616679283,
+            "bandwidth": 51.83875738241745,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "pixel": {
+            "mmd2": 0.06561546188754797,
+            "swd": 0.18400871179283024,
+            "bandwidth": 18.720499932900047,
+            "n_generated": 4,
+            "n_reference": 4
+          },
+          "seed": 202611131,
+          "nearest_training_dino_cosine": {
+            "mean": 0.3447510823607445,
+            "sd": 0.035495304281715254,
+            "min": 0.30369746685028076,
+            "p05": 0.30724778175354006,
+            "median": 0.3474165350198746
+          },
+          "nearest_training_pooled_pixel_mse": {
+            "mean": 0.02248010689938449,
+            "sd": 0.00047674885353819253,
+            "min": 0.021969346348623606,
+            "p05": 0.022023721044594147,
+            "median": 0.022419960650298217
+          },
+          "costs_ms_per_image": {
+            "gmm_draw_cpu": 0.16566284466534853,
+            "inverse_transform_cpu": 0.020055449567735195,
+            "decode_gpu": 18.78287293948233
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "teacher_train32_vs_val4": {
+      "dino": {
+        "mmd2": -0.018036638666339755,
+        "swd": 0.7707584221926055,
+        "bandwidth": 51.83875738241745,
+        "n_generated": 32,
+        "n_reference": 4
+      },
+      "pixel": {
+        "mmd2": 0.0010617102475956042,
+        "swd": 0.15562115523661812,
+        "bandwidth": 18.720499932900047,
+        "n_generated": 32,
+        "n_reference": 4
+      }
+    },
+    "teacher_train32_vs_test4": {
+      "dino": {
+        "mmd2": -0.010069104358337189,
+        "swd": 0.8010516515417958,
+        "bandwidth": 51.83875738241745,
+        "n_generated": 32,
+        "n_reference": 4
+      },
+      "pixel": {
+        "mmd2": -0.003920428913048779,
+        "swd": 0.16115713057635822,
+        "bandwidth": 18.720499932900047,
+        "n_generated": 32,
+        "n_reference": 4
+      }
+    },
+    "teacher_val_vs_test_different_sample_count": {
+      "dino": {
+        "mmd2": -0.044809743584449,
+        "swd": 0.9022366872936348,
+        "bandwidth": 51.83875738241745,
+        "n_generated": 4,
+        "n_reference": 4
+      },
+      "pixel": {
+        "mmd2": -0.05520641420403538,
+        "swd": 0.16665377637555168,
+        "bandwidth": 18.720499932900047,
+        "n_generated": 4,
+        "n_reference": 4
+      }
+    }
+  },
+  "selected_on_validation": "vq_f4_pca4_k1",
+  "selection": "Lowest validation DINO MMD2 among PCA-GMMs; no test metric enters this rule",
+  "gpu": "NVIDIA L40S",
+  "precision": "fp32 decoder and DINO, TF32 off; float64 CPU PCA/GMM",
+  "batch": 4,
+  "limitations": "Only 32 fitting images; K=16 has 2 images/component on average. Existing test images were inspected during Phase 2A, so this remains exploratory rather than a fresh confirmatory evaluation. VQ model is not a continuous KL VAE. Reconstruction may degrade severely after train-only PCA; that loss must be reported separately from GMM error. This pilot is not evidence of successful conditional diffusion replacement.",
+  "no_teacher_generation": true
+}

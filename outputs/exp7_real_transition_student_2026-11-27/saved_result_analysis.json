@@ -1,0 +1,117 @@
+{
+  "review_date": "2026-11-29",
+  "posthoc_saved_result_analysis": true,
+  "all16_images_visually_reviewed": true,
+  "training_and_execution_passed": true,
+  "practical_acceleration_established": false,
+  "narrow_automatic_flag_explanation": "Mean paired DINO difference alone exceeds -0.02. Confidence interval extends below -0.02; this is not a noninferiority result or a global-quality pass.",
+  "k4_minus_k1_nll_by_interval": [
+    0.001395589687294821,
+    0.00020881672040486132,
+    -0.04764185743616678
+  ],
+  "nll_bootstrap95_by_interval": [
+    [
+      0.0011938760037069553,
+      -0.0002401834603518414,
+      -0.09703912216528066
+    ],
+    [
+      0.0016049536446574176,
+      0.0006014738540924527,
+      -0.015568424002819952
+    ]
+  ],
+  "conditional_diagnostics": {
+    "0": {
+      "1": {
+        "mean_weights": [
+          1.0
+        ],
+        "mean_effective_components": 1.0,
+        "variance_trace_ratio": 1.0228279478494309,
+        "mean_variance_fractions": {
+          "diagonal": 0.9994436544253621,
+          "factor": 0.0005563435924229479,
+          "between_components": 0.0
+        }
+      },
+      "4": {
+        "mean_weights": [
+          0.0008095030498225242,
+          0.17803622409701347,
+          0.8108534477651119,
+          0.010300789610482752
+        ],
+        "mean_effective_components": 1.6991767078571463,
+        "variance_trace_ratio": 1.1238308037310827,
+        "mean_variance_fractions": {
+          "diagonal": 0.9994920185739127,
+          "factor": 0.00039860668290796924,
+          "between_components": 0.00010938559431650227
+        }
+      }
+    },
+    "1": {
+      "1": {
+        "mean_weights": [
+          1.0
+        ],
+        "mean_effective_components": 1.0,
+        "variance_trace_ratio": 0.9963663314449065,
+        "mean_variance_fractions": {
+          "diagonal": 0.9993389229863481,
+          "factor": 0.0006610737161091475,
+          "between_components": 0.0
+        }
+      },
+      "4": {
+        "mean_weights": [
+          0.0009032945272338111,
+          0.2145830513909459,
+          0.7610139511525631,
+          0.02349970885552466
+        ],
+        "mean_effective_components": 1.8768386990477024,
+        "variance_trace_ratio": 1.05804952370666,
+        "mean_variance_fractions": {
+          "diagonal": 0.9992827014633483,
+          "factor": 0.0004994783478905259,
+          "between_components": 0.00021781603162562444
+        }
+      }
+    },
+    "2": {
+      "1": {
+        "mean_weights": [
+          1.0
+        ],
+        "mean_effective_components": 1.0,
+        "variance_trace_ratio": 0.9552585362718626,
+        "mean_variance_fractions": {
+          "diagonal": 0.9994773938685279,
+          "factor": 0.0005226135078076283,
+          "between_components": 0.0
+        }
+      },
+      "4": {
+        "mean_weights": [
+          0.0018024938472080976,
+          0.30556116811931133,
+          0.4464631099253893,
+          0.2461732281371951
+        ],
+        "mean_effective_components": 2.9319500182002156,
+        "variance_trace_ratio": 0.9767781706270706,
+        "mean_variance_fractions": {
+          "diagonal": 0.9990837569882276,
+          "factor": 0.00040446279476002387,
+          "between_components": 0.0005117756573914316
+        }
+      }
+    }
+  },
+  "visual_findings": "Both students retain faces but soften hair/skin detail; K4 unranked sometimes adds visible grain, ranking suppresses much of the grain. Matched teacher generally preserves clearer detail. No seed exclusions.",
+  "inference": "Nearly all marginal variance is in the diagonal; component-mean differences and rank4 variance are small in trace. Together with visual grain and worse conditional feature energy, this suggests mostly pixelwise noise / scale-mixture behavior. Trace fractions alone do not prove absence of perceptually meaningful correlations.",
+  "no_new_training_submitted": true
+}

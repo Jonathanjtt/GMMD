@@ -1,0 +1,95 @@
+[
+  {
+    "path": "outputs/exp3_ibw_capacity/teacher_eval/pool.npz",
+    "t": 0.5998038649559021,
+    "s": 0.4502306282520294,
+    "arrays": {
+      "x_s": {
+        "shape": [
+          256,
+          3,
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "min": -5.7965545654296875,
+        "max": 6.807827949523926,
+        "finite": true
+      },
+      "x_s_denoised": {
+        "shape": [
+          256,
+          3,
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "min": -0.09017705917358398,
+        "max": 1.0569839477539062,
+        "finite": true
+      }
+    }
+  },
+  {
+    "path": "outputs/exp1_transition_multimodality_expanded/samples/image_0007_s_0p35.npz",
+    "t": 0.5998038649559021,
+    "s": 0.35018160939216614,
+    "arrays": {
+      "x_s": {
+        "shape": [
+          128,
+          3,
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "min": -2.0486974716186523,
+        "max": 3.0909693241119385,
+        "finite": true
+      },
+      "x_s_denoised": {
+        "shape": [
+          128,
+          3,
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "min": -0.04683494567871094,
+        "max": 1.0514075756072998,
+        "finite": true
+      }
+    }
+  },
+  {
+    "path": "outputs/exp3_ibw_initialization/reference_h1/samples.npz",
+    "t": 0.5998038649559021,
+    "s": 0.4502306282520294,
+    "arrays": {
+      "x_s": {
+        "shape": [
+          64,
+          3,
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "min": -5.843086242675781,
+        "max": 6.429186820983887,
+        "finite": true
+      },
+      "x_s_denoised": {
+        "shape": [
+          64,
+          3,
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "min": -0.09441471099853516,
+        "max": 1.044828176498413,
+        "finite": true
+      }
+    }
+  }
+]

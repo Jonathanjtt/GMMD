@@ -1,0 +1,11 @@
+{
+  "kl_f8": {
+    "matches_pilot": true,
+    "weight_sha256": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"
+  },
+  "vq_f4": {
+    "matches_pilot": true,
+    "weight_sha256": "051f55600f2ae1a018b1c1e4c7e3c7ac81aaff9bb1cb35bb646aed1e30e16ad3"
+  },
+  "dino_weight_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+}

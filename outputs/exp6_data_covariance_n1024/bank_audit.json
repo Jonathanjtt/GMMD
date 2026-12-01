@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-11-13T02:21:55.132087+00:00",
+  "passed": true,
+  "images": 1024,
+  "bank_sha256": "b191d630e67f78e363d641ca4df289c0d84efa14049fcbc11ffb867c787c1fc4",
+  "splits": {
+    "train": 768,
+    "val": 128,
+    "test": 128
+  },
+  "original64_byte_identical": true,
+  "unique_image_hashes": 1024,
+  "note": "Generation and merge jobs all completed 0:0; no teacher regeneration."
+}

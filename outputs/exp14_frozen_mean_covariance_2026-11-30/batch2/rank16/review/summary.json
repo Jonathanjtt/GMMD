@@ -1,0 +1,30 @@
+{
+  "rank": 16,
+  "status": "固定4个输入的协方差拟合未过门槛；完整训练自动跳过。优化与该协方差族的限制仍需区分。",
+  "diagnostic": {
+    "passed": false,
+    "reason": "Empirical frozen-mean covariance fit failed registered gate; retain negative result, full fits and generation stop.",
+    "arms": {
+      "native": {
+        "initial_calibration": 0.8622014969587326,
+        "selected_calibration": 1.0272253199170032,
+        "native_nll_delta": -0.019965749383242137
+      },
+      "composite": {
+        "initial_calibration": 0.8622014969587326,
+        "selected_calibration": 0.8622014969587326,
+        "native_nll_delta": 0.0
+      }
+    }
+  },
+  "models": {},
+  "missing_arms": [
+    "native",
+    "composite"
+  ],
+  "validation": null,
+  "artifact_audit_passed": true,
+  "visual_review_completed": false,
+  "limits": "自动报告审核数值和文件，整理全部已保存图像；未声称人工视觉审阅、独立测试或加速成功。",
+  "preview": false
+}

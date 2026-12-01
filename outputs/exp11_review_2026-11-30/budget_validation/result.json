@@ -1,0 +1,624 @@
+{
+  "completed": true,
+  "protocol_sha256": "036852ab603faf8ef73152fbcfcbda97291fc3d77f9807581a0821dc3859d864",
+  "rows": [
+    {
+      "seed": 11200001,
+      "tail_seconds": {
+        "teacher2000_cached": 20.125665599945933,
+        "teacher1616_distributed_suffix": 19.808295836497564,
+        "k1": 19.855875741748605,
+        "k4": 19.76657488872297
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.8335997462272644,
+        "k1": 0.6547540426254272,
+        "k4": 0.4164758622646332
+      }
+    },
+    {
+      "seed": 11200002,
+      "tail_seconds": {
+        "teacher2000_cached": 20.125665599945933,
+        "teacher1616_distributed_suffix": 19.808295836497564,
+        "k1": 19.855875741748605,
+        "k4": 19.76657488872297
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0000001192092896,
+        "teacher1616_distributed_suffix": 0.6227025985717773,
+        "k1": 0.4999549984931946,
+        "k4": 0.5467225909233093
+      }
+    },
+    {
+      "seed": 11200003,
+      "tail_seconds": {
+        "teacher2000_cached": 20.125665599945933,
+        "teacher1616_distributed_suffix": 19.808295836497564,
+        "k1": 19.855875741748605,
+        "k4": 19.76657488872297
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.5616745352745056,
+        "k1": 0.20509184896945953,
+        "k4": 0.10188483446836472
+      }
+    },
+    {
+      "seed": 11200004,
+      "tail_seconds": {
+        "teacher2000_cached": 20.125665599945933,
+        "teacher1616_distributed_suffix": 19.808295836497564,
+        "k1": 19.855875741748605,
+        "k4": 19.76657488872297
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.6752252578735352,
+        "k1": 0.5755412578582764,
+        "k4": 0.4244619607925415
+      }
+    },
+    {
+      "seed": 11200005,
+      "tail_seconds": {
+        "teacher2000_cached": 19.761924214020837,
+        "teacher1616_distributed_suffix": 19.93623376172036,
+        "k1": 19.79415823344607,
+        "k4": 19.76370701874839
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.7454401254653931,
+        "k1": 0.26889586448669434,
+        "k4": 0.2650004029273987
+      }
+    },
+    {
+      "seed": 11200006,
+      "tail_seconds": {
+        "teacher2000_cached": 19.761924214020837,
+        "teacher1616_distributed_suffix": 19.93623376172036,
+        "k1": 19.79415823344607,
+        "k4": 19.76370701874839
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.3575291931629181,
+        "k1": 0.5399650931358337,
+        "k4": 0.5427199006080627
+      }
+    },
+    {
+      "seed": 11200007,
+      "tail_seconds": {
+        "teacher2000_cached": 19.761924214020837,
+        "teacher1616_distributed_suffix": 19.93623376172036,
+        "k1": 19.79415823344607,
+        "k4": 19.76370701874839
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.5460675954818726,
+        "k1": 0.3906814455986023,
+        "k4": 0.37353265285491943
+      }
+    },
+    {
+      "seed": 11200008,
+      "tail_seconds": {
+        "teacher2000_cached": 19.761924214020837,
+        "teacher1616_distributed_suffix": 19.93623376172036,
+        "k1": 19.79415823344607,
+        "k4": 19.76370701874839
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.7679821848869324,
+        "k1": 0.23223881423473358,
+        "k4": 0.2982979416847229
+      }
+    },
+    {
+      "seed": 11200009,
+      "tail_seconds": {
+        "teacher2000_cached": 19.71880842919927,
+        "teacher1616_distributed_suffix": 19.88409580825828,
+        "k1": 19.69774449180113,
+        "k4": 19.770802934479434
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0000001192092896,
+        "teacher1616_distributed_suffix": 0.5882221460342407,
+        "k1": 0.7180713415145874,
+        "k4": 0.5536409616470337
+      }
+    },
+    {
+      "seed": 11200010,
+      "tail_seconds": {
+        "teacher2000_cached": 19.71880842919927,
+        "teacher1616_distributed_suffix": 19.88409580825828,
+        "k1": 19.69774449180113,
+        "k4": 19.770802934479434
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 0.9999998807907104,
+        "teacher1616_distributed_suffix": 0.7198024392127991,
+        "k1": 0.49302732944488525,
+        "k4": 0.6057749390602112
+      }
+    },
+    {
+      "seed": 11200011,
+      "tail_seconds": {
+        "teacher2000_cached": 19.71880842919927,
+        "teacher1616_distributed_suffix": 19.88409580825828,
+        "k1": 19.69774449180113,
+        "k4": 19.770802934479434
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0000001192092896,
+        "teacher1616_distributed_suffix": 0.6416894197463989,
+        "k1": 0.49404051899909973,
+        "k4": 0.3918485641479492
+      }
+    },
+    {
+      "seed": 11200012,
+      "tail_seconds": {
+        "teacher2000_cached": 19.71880842919927,
+        "teacher1616_distributed_suffix": 19.88409580825828,
+        "k1": 19.69774449180113,
+        "k4": 19.770802934479434
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.502949059009552,
+        "k1": 0.5600471496582031,
+        "k4": 0.3373771607875824
+      }
+    },
+    {
+      "seed": 11200013,
+      "tail_seconds": {
+        "teacher2000_cached": 19.719323805475142,
+        "teacher1616_distributed_suffix": 19.956894016708247,
+        "k1": 19.748990308027714,
+        "k4": 19.74690550751984
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.6570311784744263,
+        "k1": 0.47334176301956177,
+        "k4": 0.3858836889266968
+      }
+    },
+    {
+      "seed": 11200014,
+      "tail_seconds": {
+        "teacher2000_cached": 19.719323805475142,
+        "teacher1616_distributed_suffix": 19.956894016708247,
+        "k1": 19.748990308027714,
+        "k4": 19.74690550751984
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 0.9999998807907104,
+        "teacher1616_distributed_suffix": 0.45118895173072815,
+        "k1": 0.48440709710121155,
+        "k4": 0.40522119402885437
+      }
+    },
+    {
+      "seed": 11200015,
+      "tail_seconds": {
+        "teacher2000_cached": 19.719323805475142,
+        "teacher1616_distributed_suffix": 19.956894016708247,
+        "k1": 19.748990308027714,
+        "k4": 19.74690550751984
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.7085016369819641,
+        "k1": 0.4446132481098175,
+        "k4": 0.44842684268951416
+      }
+    },
+    {
+      "seed": 11200016,
+      "tail_seconds": {
+        "teacher2000_cached": 19.719323805475142,
+        "teacher1616_distributed_suffix": 19.956894016708247,
+        "k1": 19.748990308027714,
+        "k4": 19.74690550751984
+      },
+      "costs": {
+        "teacher2000_cached": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 2000,
+          "student_calls_per_image": 0
+        },
+        "teacher1616_distributed_suffix": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 0
+        },
+        "k1": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        },
+        "k4": {
+          "tail_teacher_examples": 3264,
+          "total_teacher_calls_per_image": 1616,
+          "student_calls_per_image": 1
+        }
+      },
+      "cosine": {
+        "teacher2000_cached": 1.0,
+        "teacher1616_distributed_suffix": 0.5128191709518433,
+        "k1": 0.653647243976593,
+        "k4": 0.6785306930541992
+      }
+    }
+  ],
+  "mean_cosine": {
+    "teacher2000_cached": 1.0000000074505806,
+    "teacher1616_distributed_suffix": 0.6182765774428844,
+    "k1": 0.4805199410766363,
+    "k4": 0.4234875119291246
+  },
+  "feature_mmd2": {
+    "teacher1616_distributed_suffix": -0.009346461935352934,
+    "k1": 0.09688919062593637,
+    "k4": 0.11303349175107091
+  },
+  "feature_spread": {
+    "teacher2000_cached": 1.3142324686050415,
+    "teacher1616_distributed_suffix": 1.2478996515274048,
+    "k1": 1.1914880275726318,
+    "k4": 1.1608954668045044
+  },
+  "tail_seconds_per_image": {
+    "teacher2000_cached": 19.831430512160296,
+    "teacher1616_distributed_suffix": 19.896379855796113,
+    "k1": 19.77419219375588,
+    "k4": 19.76199758736766
+  },
+  "bandwidth": 52.200644810685596,
+  "limits": "16 previously used validation roots; one draw per root; exploratory quality comparison. No population claim or checkpoint selection.",
+  "timing": "Only generated tail wall time is timed, in batches of4 on one GPU. Reference has816 cached-tail calls; distributed teacher has816 tail calls; GMM has816 tail calls plus one student. Not an end-to-end speed measurement. Offline reference cache is not free inference."
+}

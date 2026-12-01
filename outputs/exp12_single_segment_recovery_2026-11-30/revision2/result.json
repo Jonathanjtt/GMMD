@@ -1,0 +1,158 @@
+{
+  "completed": true,
+  "status": "validation_complete_needs_image_review",
+  "models": {
+    "native_k1": {
+      "selected_step": 3000,
+      "steps": 6000,
+      "eligible_for_generation": false,
+      "model_sha256": "4dca3ac5ec2590bf7ae6d113b6389bb0bacfc0a713961b3a24ad6f112e5732e5",
+      "val": {
+        "native": 1.4976817466915535,
+        "4": 0.2948064389383724,
+        "16": 0.6770396706374098,
+        "64": 4.592644814982041,
+        "256": -0.665641664728151,
+        "composite": 2.7223940616489717,
+        "mean_mse": 0.1627833612728864,
+        "mean_noise_floor": 0.1451235581189394,
+        "excess_mean_mse": 0.017659803153946996,
+        "p16_mean_mse": 0.015987008024239913,
+        "p16_mean_noise_floor": 0.002004528185352683,
+        "p16_variance_ratio": 0.4495113492012024,
+        "p64_mean_mse": 0.00815665482878103,
+        "p64_mean_noise_floor": 0.00043352550756026176,
+        "p64_variance_ratio": 0.7528965324163437,
+        "p256_mean_mse": 0.005276176612824202,
+        "p256_mean_noise_floor": 7.121386119024464e-05,
+        "p256_variance_ratio": 3.682921404018998,
+        "calibration_error": 0.7854728052043356
+      }
+    },
+    "composite_k1": {
+      "selected_step": 5000,
+      "steps": 6000,
+      "eligible_for_generation": false,
+      "model_sha256": "3763437f494bb1d22f74d33e6e60159195f96159aa21fa5c0ffe919a426603d6",
+      "val": {
+        "native": 1.5802012630012165,
+        "4": 0.41527572265945306,
+        "16": -0.36285315148002817,
+        "64": -1.0266885722027146,
+        "256": -1.9163522647370097,
+        "composite": 0.8575466965611418,
+        "mean_mse": 0.163184548728168,
+        "mean_noise_floor": 0.1451235581189394,
+        "excess_mean_mse": 0.01806099060922861,
+        "p16_mean_mse": 0.011058545802370645,
+        "p16_mean_noise_floor": 0.002004528185352683,
+        "p16_variance_ratio": 2.2505203932523727,
+        "p64_mean_mse": 0.0031322520208050264,
+        "p64_mean_noise_floor": 0.00043352550756026176,
+        "p64_variance_ratio": 1.2204443728551269,
+        "p256_mean_mse": 0.0009083009987023161,
+        "p256_mean_noise_floor": 7.121386119024464e-05,
+        "p256_variance_ratio": 3.3487234506756067,
+        "calibration_error": 0.7194460204676338
+      }
+    },
+    "native_k4": {
+      "selected_step": 6000,
+      "steps": 6000,
+      "eligible_for_generation": true,
+      "model_sha256": "529ded7f6101e843308dfddd8acdbdf944abbe78659245f23e33252e3b10143d",
+      "val": {
+        "native": 1.497752914789914,
+        "4": 0.29492788479107884,
+        "16": 0.6693599310278303,
+        "64": 4.117332744584221,
+        "256": -0.5105994703496893,
+        "composite": 2.640508187303274,
+        "mean_mse": 0.1703735231421888,
+        "mean_noise_floor": 0.1451235581189394,
+        "excess_mean_mse": 0.025249965023249388,
+        "p16_mean_mse": 0.02337746809644159,
+        "p16_mean_noise_floor": 0.002004528185352683,
+        "p16_variance_ratio": 0.5495655341073871,
+        "p64_mean_mse": 0.015007013224021648,
+        "p64_mean_noise_floor": 0.00043352550756026176,
+        "p64_variance_ratio": 1.1383562684059143,
+        "p256_mean_mse": 0.011929734205295972,
+        "p256_mean_noise_floor": 7.121386119024464e-05,
+        "p256_variance_ratio": 5.667168494313955,
+        "calibration_error": 0.824546223422279
+      }
+    },
+    "composite_k4": {
+      "selected_step": 5000,
+      "steps": 6000,
+      "eligible_for_generation": false,
+      "model_sha256": "f39656aa17b94b56f0aea66b19b96c7b7ba86eb21202fcf1ac8feceedb841d1e",
+      "val": {
+        "native": 1.4980471605559655,
+        "4": 0.26512326053396573,
+        "16": -0.5056238862117811,
+        "64": -1.191727188393377,
+        "256": -1.6408857885825023,
+        "composite": 0.7297687598925419,
+        "mean_mse": 0.19906416186131537,
+        "mean_noise_floor": 0.1451235581189394,
+        "excess_mean_mse": 0.05394060374237597,
+        "p16_mean_mse": 0.012307880708249286,
+        "p16_mean_noise_floor": 0.002004528185352683,
+        "p16_variance_ratio": 3.3376101292669773,
+        "p64_mean_mse": 0.0046171880821930245,
+        "p64_mean_noise_floor": 0.00043352550756026176,
+        "p64_variance_ratio": 1.717951511964202,
+        "p256_mean_mse": 0.002315440070333352,
+        "p256_mean_noise_floor": 7.121386119024464e-05,
+        "p256_variance_ratio": 4.630455981940031,
+        "calibration_error": 1.0615717695327476
+      }
+    }
+  },
+  "validation": {
+    "completed": true,
+    "generated": true,
+    "eligible": [
+      "native_k4"
+    ],
+    "protocol_sha256": "b59372eeca19bd2a174eb6a7ef6ab5181ac52c4fa1440e328eb728e12c2770d5",
+    "conditional_energy": {
+      "0": {
+        "initial_k1": 0.6546763703227043,
+        "initial_k4": 0.66537956148386,
+        "native_k4": 0.6545023620128632
+      },
+      "16": {
+        "initial_k1": 0.6375605389475822,
+        "initial_k4": 0.6323334276676178,
+        "native_k4": 0.6316847577691078
+      }
+    },
+    "final_mmd2": {
+      "teacher1616_distributed_suffix": -0.009346461935352934,
+      "k1": 0.09688919062593637,
+      "k4": 0.11303349175107091,
+      "native_k4": 0.1118688381775872
+    },
+    "final_cosine": {
+      "teacher2000_cached": 1.0000000074505806,
+      "teacher1616_distributed_suffix": 0.6182765774428844,
+      "k1": 0.4805199410766363,
+      "k4": 0.4234875119291246,
+      "native_k4": 0.4379771901294589
+    },
+    "final_spread": {
+      "teacher2000_cached": 1.3142324686050415,
+      "teacher1616_distributed_suffix": 1.2478996515274048,
+      "k1": 1.1914880275726318,
+      "k4": 1.1608954668045044,
+      "native_k4": 1.1538527011871338
+    },
+    "limits": "16 exposed validation roots,not a fresh test. Cached baseline tail timing is from a different job; compare quality but do not claim cross-job latency advantage. Inspect all images and conditional spread before conclusions."
+  },
+  "trained_accelerator": false,
+  "next_step": "Inspect all conditional and final validation images and compare quality/diversity against the cached same-budget teacher. Do not launch four jumps from scalar loss alone.",
+  "protocol_sha256": "b59372eeca19bd2a174eb6a7ef6ab5181ac52c4fa1440e328eb728e12c2770d5"
+}

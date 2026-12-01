@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "new_transition_teacher_examples": 236160,
+  "models_verified": 84,
+  "direct_draws_recomputed": 384,
+  "all64_branches_retained_per_case": true,
+  "k1_means_equal_across_covariance_controls": true,
+  "selection_validation_only": true,
+  "protocol_sha256": "940e1e4cbead5b54539486df2b073b0e05b911a78e35b80322de78214d72a295",
+  "quality_sha256": "6ad6f1bc37fe16da6fc213b974e4bce827f64bee5931d87fc027c3467a0968db",
+  "scope": "Fixed-condition diagnostic, not unseen-condition generalization or acceleration"
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "protocol_sha256": "48501c901abe2151c39b856352afceb04fd294908ea51033bd9029b80891c10a",
+  "source_and_label_hashes_verified": true,
+  "best_hashes_and_full_selection_curves_verified": true,
+  "covariance_moment_invariance_verified": true,
+  "conditional_roots": 16,
+  "final_roots": 16,
+  "all_four_saved_draws_at_both_endpoints_in_contact_sheets": true,
+  "finished_utc": "2026-11-30T13:09:29.241452+00:00",
+  "limitation": "Byte/protocol/JSON/artifact audit, not an independent checkpoint tensor execution or a quality-success gate."
+}

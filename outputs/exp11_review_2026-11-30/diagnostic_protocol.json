@@ -1,0 +1,24 @@
+{
+  "purpose": "DIAGNOSTIC ONLY: saved-data conditional mean/covariance and mixture use; no training or teacher calls.",
+  "source_protocol_sha256": "63dc89dcfd968af67175a5992c996cc04dbd352f708bed0e43b321ef07076213",
+  "script_sha256": "ff2aa63e5ad9c58e6ac932552aeaac4dd4d640e5a3e47267844b1b3aaa4cd865",
+  "model_hashes": {
+    "k1_best": "fd123d466342d410bab18e49f10c93a86fcbad2ca6f283bae7ebc7dfe20c0adf",
+    "k1_latest": "fcc0bee2360e61c0bb7397e76125ff0ae6f8d09dc1cbc0e8f5340d11b4af4ac5",
+    "k4_best": "79a65b6a1cd45f79ef8f414e9e4d4c0e7ece21c1797b5ad162dc1c7a1f6728ef",
+    "k4_latest": "6419fd4bcf7f536911ee7e0f4e180962f23cc295ca149399eb3b1b5528868451"
+  },
+  "pools": [
+    1,
+    4,
+    16,
+    64,
+    256
+  ],
+  "splits": [
+    "train",
+    "val"
+  ],
+  "test_not_used": true,
+  "interpretation": "Excess mean MSE subtracts unbiased empirical branch variance/n, root-averaged. Pooled covariance measures spatial averages analytically; 8 branches give noisy per-root variance. No claim of full density recovery from finite moments."
+}

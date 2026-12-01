@@ -1,0 +1,33 @@
+{
+  "source": "/scratch/jt4994/GMMD/outputs/exp6_data_covariance_n1024",
+  "source_protocol_sha256": "59554d7f0c4f0356532619e0e45643d45ae4f46d2bcd20ff47d48d6f68f34538",
+  "base_model": "vq_f4_n768_r0_diag_k16",
+  "base_model_sha256": "2b09292328bab5cce7f5df7eb9c5e282b4e7cae85d95bcc4dc16d6b72d4709ea",
+  "latent_cache_sha256": "8bc0c6cc0718f5a07020e7ad4532e1d055f43608908d3fb753a3610dbd9bfc34",
+  "representation": "frozen VQ f4 continuous prequant codes; quantize on decode",
+  "dimension": 12288,
+  "pca": false,
+  "n_train": 768,
+  "n_val": 128,
+  "n_test": 128,
+  "block_sides": [
+    4,
+    8
+  ],
+  "covariance": "Location-specific block correlations shared across components; component-specific diagonal scales",
+  "estimator": "LedoitWolf shrinkage on pooled hard-assigned standardized training residuals; normalize diagonal to one",
+  "fixed": "All 16 component means, weights and marginal variances reused without EM refit",
+  "selection": "Minimum validation DINO MMD2 among block4/block8; compare selected model with saved diagonal baseline",
+  "validation_seed": 710001,
+  "test_seeds": [
+    720001,
+    720002,
+    720003
+  ],
+  "n_generated": 128,
+  "smoke": "First 8 block4 validation draws, cached and reused in the 128-draw validation batch",
+  "heldout_caveat": "Existing validation/test splits reused; test was inspected in prior studies, not a new blind test",
+  "no_teacher_generation": true,
+  "no_encoding": true,
+  "no_student_training": true
+}

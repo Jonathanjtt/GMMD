@@ -1,0 +1,576 @@
+{
+  "branch": "exp6",
+  "description": "Curated code/results, exact teacher input and compact latent caches, fitted parameters; bulky full sample arrays and model weights remain local.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 139,
+      "sha256": "0e0c29c562b426aabfdfcedc408324d520a88b2d76debc7303d71266eced5acd"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1181,
+      "sha256": "3fb6c8919920247689bd2a2f84d49b3b9df9d60103fa667ad179f7f834d7ee6c"
+    },
+    {
+      "path": "EXP6.md",
+      "bytes": 7411,
+      "sha256": "e8c2ca5adeb6acc4d1b4ca3646521ad4829f3f834b94b05c9c1aef9decb2f65c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13895,
+      "sha256": "b760bdd7772239c6772ec5cecc2872d3d8b18193363bc95b6434ca6f097d9bcb"
+    },
+    {
+      "path": "gmmd/experiments/latent_feasibility.py",
+      "bytes": 9072,
+      "sha256": "cd0e90f93b000113f34ce0e736d250742196a1ec2fa172f34f4fa1048f40603a"
+    },
+    {
+      "path": "gmmd/experiments/latent_gmm_balance.py",
+      "bytes": 14862,
+      "sha256": "5eb3c5ae6e33e46dcfd8c315a159e2f23d293097397e0dd77d86ed9d9bd1168b"
+    },
+    {
+      "path": "gmmd/experiments/latent_vq_reconstruction.py",
+      "bytes": 8960,
+      "sha256": "7b1dfe605e119b3d0cc1e5e4aa5bb9600a9702adb55d4631a834644731c4d12d"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/AUTOENCODER_F4_REPORT.md",
+      "bytes": 4009,
+      "sha256": "8982e3ba45d1ce22d0c0b3b3ea7b2e22f0a6fe0717172db60f32c019fef71415"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/CURRENT_STATUS.md",
+      "bytes": 1313,
+      "sha256": "45c7c93159351050eddac2d083408b67b758e921d3dc921205b34a8204434e58"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/autoencoder_comparison_f4/comparison.json",
+      "bytes": 9713,
+      "sha256": "447a157fad66b2181f6fc206cf9d9bdfc2d5cf67103a18c1e188e20e77e43ed0"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/autoencoder_comparison_f4/paired_metrics.csv",
+      "bytes": 9190,
+      "sha256": "79e59c06742d4f5df58bec84593027361272bb1e80bdede2507b85b3029c04db"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/autoencoder_comparison_f4/paired_reconstruction_metrics.pdf",
+      "bytes": 28412,
+      "sha256": "358cf992d4efc2f4ec5208f2bfce0ad270b3a6ba10478c1739400f9da44ca416"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/autoencoder_comparison_f4/paired_reconstruction_metrics.png",
+      "bytes": 366748,
+      "sha256": "a8edb3b6e4c3384234d5d9dc5896a5c17b49afdf18350ed233b9cd02c1c8a359"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/cache_metadata.json",
+      "bytes": 1917,
+      "sha256": "7e096d0fd1cc54128a74d8b133dd612c4accf0ef850641d32126b3df75b670a6"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/cache_search_vq_f4/SEARCH_REPORT.md",
+      "bytes": 3530,
+      "sha256": "523d0ce8273b0e8966da1f96e4eb744b8c76dc05f8ddc03a0bc48502bb2e9e3e"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/cache_search_vq_f4/git_raw_array_candidates.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/cache_search_vq_f4/original_host_provenance.json",
+      "bytes": 804,
+      "sha256": "33b132e47eda4669b46186ef46f036073c8055fc5394d33e1cb422f8c11a2d91"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/environment.json",
+      "bytes": 328,
+      "sha256": "81bb10811d14072d7e098fbe32fb00db51287f6be0ba0e6edbc82fe4aedc64ff"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/manifest.json",
+      "bytes": 6670,
+      "sha256": "c7b9bb5d2599bbeaa01af955d2c22a5cf571cb625682c900992d68801b1986c7"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/next_representation_config.json",
+      "bytes": 486,
+      "sha256": "3d94667c49b376b02888f7c17807e30ac5e9fb92bb0bcd274628dff36a4b599a"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/detail_crop_ids.json",
+      "bytes": 286,
+      "sha256": "d860be157dee34844c220dd4a0a3d012e40cdc9d833c7e38197fdedc61c6aa9e"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/lowest_psnr.png",
+      "bytes": 2431118,
+      "sha256": "bc2cb49f0fb46f389d24c547ea4f5a10d66c969c45ec1277bddcd6ad03903133"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/results.json",
+      "bytes": 3944,
+      "sha256": "aed315ccc6cca3968e7d6e431074b84e9f96c1d4695f6eb3a380b0c9abfa3a20"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/test_comparison.png",
+      "bytes": 4040034,
+      "sha256": "3653c5441a1ec5a704594657d06458ab1046255635b924f1aff79ff1e2665f1e"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/val_comparison.png",
+      "bytes": 4099037,
+      "sha256": "d5d78892bc0801fa70a24e89395051ddc793940e8fef94337322d8288b91febb"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/validation_face_details.png",
+      "bytes": 555168,
+      "sha256": "9bd2eb6e3c227912eeeec84ee662c580347e9d5e87a455ed62b3b087a485f36b"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a/visual_review.json",
+      "bytes": 569,
+      "sha256": "37ccceba932f82f9bfc8f5f65ce3c21ebd37a580d53f205752f8daf47da130c3"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_smoke/results.json",
+      "bytes": 2197,
+      "sha256": "c4915940f9adc48faefb83b59a15e1a5f4272f5b88b8db892e270b79131b6361"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/detail_crop_ids.json",
+      "bytes": 224,
+      "sha256": "6d46bc3777ed8bb05f46b495b71566646b6d1bfecb55543f4a27cdf239e6ba6e"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/lowest_psnr.png",
+      "bytes": 2466230,
+      "sha256": "c0f7bd43419f5fff0e5aaaa2f1f2bbd192ad7979f2d71d5043247bbfa9045c4f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/results.json",
+      "bytes": 4625,
+      "sha256": "51f953bbd1947491719f182756cfc76b1d2c5795db3b2ca100fbfe4c5712df70"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/test_comparison.png",
+      "bytes": 3432004,
+      "sha256": "706c074ca8578017d938a1e0ceb0645df9f5da7833388b0f2725cb689aee5a37"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/val_comparison.png",
+      "bytes": 3487082,
+      "sha256": "1df33a6ac1c9ccf2089a5275117de782ae05a3371e95a8609adc37e4fbcbf4c0"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/validation_face_details.png",
+      "bytes": 834627,
+      "sha256": "ef448675bf001503cf1060de03c8532088d3f51a9e295279f344f1c991034c48"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4/visual_review.json",
+      "bytes": 821,
+      "sha256": "1ca1f9d8fdad8ae4bc52fd93c780ace144a471d85e5df9b8d0f7c81c36a68d37"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2a_vq_f4_smoke/results.json",
+      "bytes": 2898,
+      "sha256": "00de624bd36e2d46d114e402ed3300243141d09ac009e12d6fcbc3c638a5905f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/INTERPRETATION.md",
+      "bytes": 5692,
+      "sha256": "d5ea3eb9ecd72ccd2980ce2ae8f67d8c13dbd6df8979e705fdab7a73bd28556f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/REPORT.md",
+      "bytes": 6340,
+      "sha256": "553219b22aa3d0d5e019de8af10604c22a5d00fecb151036044ac434f6b1aded"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/audit.json",
+      "bytes": 701,
+      "sha256": "b5a485fd211420d2b9588aea72802b005675a7544bd7f446dd91cb579c3c89ef"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/combined_results.json",
+      "bytes": 63510,
+      "sha256": "07d3fed74b8406a99f9c7ee5b51e143cf8bb8dd604809d806e51f6bbb8690c52"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/jobs.json",
+      "bytes": 877,
+      "sha256": "324a1c857c5d718f8292afa44ffc9607034bd001307082af4803c381bdd8b62b"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_native_k1/gmm.npz",
+      "bytes": 28350,
+      "sha256": "0f88c7b79346011463784a51d24dae28f2347975dec2a364c3daa805fe02a9aa"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_native_k1/results.json",
+      "bytes": 2458,
+      "sha256": "a68124c2b821a7e3e5d1047b44f6822de5473433f9276f1c80d5091eecbdf419"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k1/gmm.npz",
+      "bytes": 1313,
+      "sha256": "20d7f2f28b6bcac2e560d56610518467ad6c61b6d96dae71a8df3f424fb67e82"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k1/results.json",
+      "bytes": 2439,
+      "sha256": "36f09964a73d85c8868840b2362e7ea0e663823a30ed3ec99eb03e5e12f1330c"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k16/gmm.npz",
+      "bytes": 3406,
+      "sha256": "87c20aa5d2c8adfe7822012b4590fb0130af28fdecba493fee3febf424f4ae8e"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k16/results.json",
+      "bytes": 3330,
+      "sha256": "5b313f9137500676c5fb0acd08a22508584750423f63e363c2f2d34765c8da3f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k4/gmm.npz",
+      "bytes": 1849,
+      "sha256": "b6083369a4294ace3bf588b9f198126b98b15a913f981bc66d3529d8abb00e43"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k4/results.json",
+      "bytes": 2632,
+      "sha256": "f1eab4084824bd0ecf7717746356afe380af00b50592452bdae36fc8aecd00e4"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k8/gmm.npz",
+      "bytes": 2379,
+      "sha256": "f548eeb2e77566439b7c82300eff4c4d6965a1924254994be85a0dde43fc514f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/kl_f8_pca16_k8/results.json",
+      "bytes": 2875,
+      "sha256": "196823b775752adb58a1a7ef08cc9708dc34e9953e3063079a1b3f10d3b4fb85"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/pca.npz",
+      "bytes": 997740,
+      "sha256": "726d05e0149ce571d99817558166c6eb88ef4685f86ec19c5e1dc8d914b10308"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/rank_selection.json",
+      "bytes": 3061,
+      "sha256": "c1f251a9fb27d81175887c594e2587d82667fe0706975a8ddf4d37cde204b0a8"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/kl_f8/validation_rank_comparison.png",
+      "bytes": 4445149,
+      "sha256": "ea61cafc49d6d76ad654a3fdac4a3457240a7e06c9db80411b822bb865847ead"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/pca_integrity.json",
+      "bytes": 568,
+      "sha256": "12e2d5e96255b0296fd494a75c0a3554fa15257cb9a4aa547910f25868e5e484"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/protocol.json",
+      "bytes": 2893,
+      "sha256": "e2c57175bcc693e250c7fd1ce270df71c2a0a560d4f3d52dc65376ee2f307bf6"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/report/all_test_sample_grids.png",
+      "bytes": 14871976,
+      "sha256": "2d5764a8c2fbb810323c690048c19ca3d7f4976c81234397ad385abe0669fbaf"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/report/pca_reconstruction_tradeoff.pdf",
+      "bytes": 22835,
+      "sha256": "5b68503af6f525f42e2d080952d885a660148f1963f7fb1698b16cbbb0886b08"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/report/pca_reconstruction_tradeoff.png",
+      "bytes": 143750,
+      "sha256": "ad48f67d201ec114dab106f5ebc9b4c3b9df2c490a2c4f07a7afdd43fc87abe8"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/report/results.csv",
+      "bytes": 3706,
+      "sha256": "8d1614bad55f4fbd5af7a9ed21b3a55505c8f1ff38a768da7ca778e71b85f088"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/report/test_gmm_metrics.pdf",
+      "bytes": 22470,
+      "sha256": "09e5c5028b94908dcb367bf5399b046e11370255f538aca61dcccf68a809e195"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/report/test_gmm_metrics.png",
+      "bytes": 201827,
+      "sha256": "77c65438f40fb0a586e7bafb7067674640e9b9f5eba1b1e6f0bb97007914bec0"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/results.json",
+      "bytes": 42769,
+      "sha256": "e83d486f6cddde6a63faee38f124a2d68cbb4fbd5d7fa57fd82e9ee1dc712703"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/pca.npz",
+      "bytes": 2985685,
+      "sha256": "233c5ca438bf9f6afcbd9879a4c0f40eb652b47cae543a9a4fee2a08ae0486c7"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/rank_selection.json",
+      "bytes": 3073,
+      "sha256": "23e3110d8adc6ef990d4dc420511755edeebb763975bba6b7da7f2f42bacaaff"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/validation_rank_comparison.png",
+      "bytes": 4107384,
+      "sha256": "68b6233026b854b33d6912ef55d2d62746d2c76acfeaf9f70e5f9c68d1970110"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_native_k1/gmm.npz",
+      "bytes": 77766,
+      "sha256": "1cb248534c7fbb0d83ade001bce9f2f09f118d7ac19f9e2f95e7d922cac921af"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_native_k1/results.json",
+      "bytes": 2441,
+      "sha256": "457d5459691d3515492047404729472cc4390fa811fde0224e1f2423ecfad81d"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k1/gmm.npz",
+      "bytes": 1308,
+      "sha256": "6857d237a0e5b0ecb32e24945e40855eb84469abd898441b7c18c3a3337ac628"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k1/results.json",
+      "bytes": 2452,
+      "sha256": "57f2f11b5e36a2afef9cfaa492ed2d7af0d3479c235219ce97129f844951ab86"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k16/gmm.npz",
+      "bytes": 3405,
+      "sha256": "49f5ba134918d17bf841a9a6d96aa9436184a42d8a3e1429dbcf825b3b811bc6"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k16/results.json",
+      "bytes": 3331,
+      "sha256": "e7aca99907a607b381f37bb050fbc011c68341004be3ee9f34ff91fae9056fa5"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k16/test_samples.png",
+      "bytes": 1905186,
+      "sha256": "ee3a88dcbee5893fa40dca5604f15dc04dfb0cbd4569ba95bf34a562264b6099"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k4/gmm.npz",
+      "bytes": 1849,
+      "sha256": "9f6c0b9c6dc84d3b9821815d3caf0176793b61b0bcfe38581e85e58173e6f567"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k4/results.json",
+      "bytes": 2642,
+      "sha256": "28a48aa968608d81714cb57eb6f38f0250be67d895e48eb3c68632591596f516"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k8/gmm.npz",
+      "bytes": 2376,
+      "sha256": "e71f192c5bcb5876ac564cd667fb17804689d12f24e5922650223e8f9e57b78d"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance/vq_f4/vq_f4_pca16_k8/results.json",
+      "bytes": 2871,
+      "sha256": "08940ef2a3c0ff28565322857709642f89f2fa302f96af5b412e75fd4294a8c9"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k16/gmm.npz",
+      "bytes": 527767,
+      "sha256": "24e9c8b48006047d25b3c511638d47b2cb835bb361d0d04e14ea3576c6ffdd3b"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k16/results.json",
+      "bytes": 3324,
+      "sha256": "1ddeee7d6800c266962f57ae3c88bef88c430ccd045d8a8a44e8239b3e462b75"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k16/test_samples.png",
+      "bytes": 2304226,
+      "sha256": "993c75f27be45de4965772597f6ba0ca1598a7752d90674aa2b5cb564d1788e1"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k4/gmm.npz",
+      "bytes": 149718,
+      "sha256": "04fd89cb52a486734d42e8d60ba0a093057e206e38a9faff8e615f4412bdda0d"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k4/results.json",
+      "bytes": 2629,
+      "sha256": "66d1117f8f344f8f3c45a6442c9e4b35cfd08297c36434d632613d4e537b27dd"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k8/gmm.npz",
+      "bytes": 275589,
+      "sha256": "5cd32408675458559be7a8607a8e5e35a3f1a06dbd814ee5ac98ba73c7d46bd9"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/kl_f8/kl_f8_native_k8/results.json",
+      "bytes": 2859,
+      "sha256": "99517b4a2f72e5df4e35009ac2c3b6d8524b2572bbbbcaee6e844f95e61ca4d9"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/protocol.json",
+      "bytes": 3168,
+      "sha256": "65bcd37f0bd2c9f868166f5d61109e5d21df240b0deca02b2cda2528d4bfa6fe"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/results.json",
+      "bytes": 31459,
+      "sha256": "9d6b2712999d389f80104485b1e21620e0980a0c0c2f4bdb2934f4ca67e1a1e3"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k16/gmm.npz",
+      "bytes": 1575090,
+      "sha256": "bd366208ab61eb546a270e485669e79336c4f9eab330efb1ecf755346ebf875c"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k16/results.json",
+      "bytes": 3332,
+      "sha256": "d3fa9c54d7971b76043e304667c5ab727bb2e6c2327fec1acc37315b1e986266"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k16/test_samples.png",
+      "bytes": 2242378,
+      "sha256": "dfdc2a8ab5354077792af16afcd3436eb56c33ca93bff10269fa0d8043628d61"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k4/gmm.npz",
+      "bytes": 442286,
+      "sha256": "4ceb2c040c8dc7de0f5cd8a5dc30cff83719bf2a7c164c23e9622fa11ce1eda8"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k4/results.json",
+      "bytes": 2642,
+      "sha256": "510a584212e4abc03498f42ab6c4d7e87eacca5af26c380db51b436f689fa905"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k8/gmm.npz",
+      "bytes": 819563,
+      "sha256": "46c9fd67c13befe0456df0328a48d37f168babfbffc7e3ac2f219aace50c120f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_native/vq_f4/vq_f4_native_k8/results.json",
+      "bytes": 2865,
+      "sha256": "325e07f60afc9c26534a644a8e8bbbf90495afb442df95168e1f1453cd3d96a6"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_protocol.json",
+      "bytes": 2432,
+      "sha256": "e81c18146626c31c560c641f9246923a6a5d667b0d46945bfbdb8cb1cf075129"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/phase2b_balance_smoke/results.json",
+      "bytes": 17072,
+      "sha256": "c7c923f94b8ecee8e9de9e2b8f2cdd299ea6c970d2785bbe67948352dcab27a6"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/recovery_20261102/audit.json",
+      "bytes": 1492,
+      "sha256": "c61a3927a89b67c3b59a2e9a57fd0331d086c107edc419060db71aa4d6d321e3"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/recovery_20261102/jobs.json",
+      "bytes": 498,
+      "sha256": "f654ec1f33ff6085cf12a7cc05e022527033d13d9193595f0824d19cf3885c11"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/recovery_20261102/reconstruction_metrics.csv",
+      "bytes": 5622,
+      "sha256": "6281661997bfd39d7399155d4ecc99ed296f0e516b745bb88be06e629df1edd8"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/recovery_20261102/reconstruction_summary.pdf",
+      "bytes": 25096,
+      "sha256": "f790e9f5306aead4f7f2310131e55127e6ced30eb5cb2429b0885e5aa131466b"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/recovery_20261102/reconstruction_summary.png",
+      "bytes": 148105,
+      "sha256": "d30f46800fd814ec62b208cdc0a3ea18416823dff9ab0db297748f66357ea912"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/resume_cache/kl_f8.npz",
+      "bytes": 1338491,
+      "sha256": "f9b6c1c9302b6aaa1b8e9c08ab981ca0bc5680da933dd08330bc2674a1ba5ddb"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/resume_cache/manifest.json",
+      "bytes": 3166,
+      "sha256": "658044fe778d446ec175eed15e6f55b44de68547862752bf026dba9f067b2e6f"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/resume_cache/source_teacher_grid.png",
+      "bytes": 7273031,
+      "sha256": "52fa76b3297e334f35b76a7c84aedae374f059b2f8c0889352b12288b28f5343"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/resume_cache/vq_f4.npz",
+      "bytes": 5989224,
+      "sha256": "a01fb5da8e9eca35f54eee191b65231067c9ecc919c4ab91b42e18567268190a"
+    },
+    {
+      "path": "outputs/exp6_latent_feasibility/teacher_images.npz",
+      "bytes": 10420554,
+      "sha256": "1c4c980a5da5bb335d4c06531b9ac03b530c329deec560f4c8f22cf3d627c9af"
+    },
+    {
+      "path": "run/audit_exp6_balance.py",
+      "bytes": 4484,
+      "sha256": "a690ee988e992cb910d47edddca3a801619e3f4369525f35584df8947f91060b"
+    },
+    {
+      "path": "run/compare_exp6_autoencoders.py",
+      "bytes": 6122,
+      "sha256": "641ccf4e5920397e5d51d9e9963be0a11b494d25dc21b0eb9f3970813f0cd24a"
+    },
+    {
+      "path": "run/exp6_gmm_balance.sbatch",
+      "bytes": 788,
+      "sha256": "5a0378fbb0bb7b72ad318cea946737dd212d87ba46df54bc3cbff6d9395b7d8d"
+    },
+    {
+      "path": "run/exp6_latent_feasibility.sbatch",
+      "bytes": 726,
+      "sha256": "dfc99e7d97c30b168f08f076b6183e9b27c1fc5e95117967fd045c20ffd9efbf"
+    },
+    {
+      "path": "run/exp6_vq_reconstruction.sbatch",
+      "bytes": 734,
+      "sha256": "98ded624c6ca5450abc5537062c0b150d5dac1f67a0e61cad14eac8f479f6715"
+    },
+    {
+      "path": "run/fetch_exp6_vq.py",
+      "bytes": 2063,
+      "sha256": "b79a5930ec5c1f6a6ee2e0b9d832dd908aebb2a04d826e334b3363bceb83a494"
+    },
+    {
+      "path": "run/package_exp6_resume.py",
+      "bytes": 2452,
+      "sha256": "fa338c95e6f405deca77b62280a7826c53e6391feadc5dae7e681ada56e6aa44"
+    },
+    {
+      "path": "run/report_exp6_balance.py",
+      "bytes": 10165,
+      "sha256": "fc23569c017be9cf83eb74c13cd51c914124163a731b51924423eb507f2dd7ac"
+    },
+    {
+      "path": "run/verify_exp6_recovery.py",
+      "bytes": 7917,
+      "sha256": "0ef7b6aaebfec9afc9bba5f4cd84deda51472e434624f25d58bb1366437eb941"
+    }
+  ]
+}

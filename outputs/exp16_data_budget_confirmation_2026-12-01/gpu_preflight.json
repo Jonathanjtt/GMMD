@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "K1:native256 gradient/update,pooled metrics,exact collapse",
+    "K4:native256 gradient/update,pooled metrics,exact collapse",
+    "Native196608-coordinate K1/K4 EM and independent density agreement",
+    "Frozen actual teacher256 native step/Tweedie/DINO768"
+  ],
+  "protocol_sha256": "4c68af4ce0a17920ee4272f9577958ba36c571966484f498f845733ba591fe76",
+  "no_new_root_or_test_reads": true
+}
