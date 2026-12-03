@@ -1,0 +1,1643 @@
+{
+  "baseline_arm": "iso_k1",
+  "best_arm": "dct_k1",
+  "costs": {
+    "best_fit": {
+      "arm": "dct_k1",
+      "device": {
+        "gpu": {
+          "allow_tf32": false,
+          "cudnn_deterministic": true,
+          "index": 0,
+          "name": "NVIDIA H200 NVL",
+          "total_memory_gb": 139.8
+        },
+        "hostname": "atlas",
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "torch_cuda": "13.0"
+      },
+      "method": "best_fit",
+      "provenance": {
+        "argv": [
+          "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+          "--config",
+          "exp7_pixel_jump_1000_1100",
+          "continuation",
+          "--methods",
+          "best_fit",
+          "--no-score"
+        ],
+        "config": {
+          "anchors": {
+            "expected_grid_index": 1000,
+            "n_anchors": 8,
+            "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+            "state_slot": 5,
+            "xT_seed_base": 3200000
+          },
+          "banks": {
+            "n_eval_a": 32,
+            "n_eval_b": 32,
+            "n_fit": 16,
+            "pilot_eval": 8,
+            "seed_namespace": 71000
+          },
+          "continuation": {
+            "fid_reference_splits": [
+              "train",
+              "validation"
+            ],
+            "n_per_anchor": 8,
+            "pr_k": 3,
+            "pr_subset_seed": 76000,
+            "seed_namespace": 75000
+          },
+          "dct": {
+            "n_radial": 48
+          },
+          "evaluation": {
+            "alpha": 0.05,
+            "bootstrap_seed": 74000,
+            "draw_seed_base": 73000,
+            "feature": "dinov2_vitb14",
+            "n_boot": 10000,
+            "n_draws": 32,
+            "n_perm": 500,
+            "n_projections": 256,
+            "pixel_downsample": 8
+          },
+          "fitting": {
+            "iterations": 100,
+            "k_gmm": 8,
+            "near_empty_mass": 1e-06,
+            "negligible_weight": 0.01,
+            "restarts": 5,
+            "seed_base": 72000,
+            "shrinkage_nu": 0.0,
+            "tol": 1e-08,
+            "variance_floor_frac": 0.0001
+          },
+          "interval": {
+            "i_end": 1100,
+            "i_start": 1000
+          },
+          "name": "exp7_pixel_jump_1000_1100",
+          "output": {
+            "dir": "outputs/exp7_pixel_jump_1000_1100"
+          },
+          "stability": {
+            "diagnostic_anchors": [
+              0,
+              1
+            ],
+            "diagnostic_fit": 64,
+            "min_components_with_N_ge_1": 4,
+            "min_effective_components": 4.0,
+            "min_weight": 0.01
+          },
+          "teacher": {
+            "allow_tf32": false,
+            "batch_size": 64,
+            "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+            "config": "ve/celebahq_256_ncsnpp_continuous",
+            "corrector": "none",
+            "noise_removal": true,
+            "predictor": "reverse_diffusion",
+            "use_ema": true
+          }
+        },
+        "git": {
+          "branch": "exp6-dct-fisher",
+          "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+          "dirty": true
+        },
+        "machine": {
+          "gpu": {
+            "allow_tf32": false,
+            "cudnn_deterministic": true,
+            "index": 0,
+            "name": "NVIDIA H200 NVL",
+            "total_memory_gb": 139.8
+          },
+          "hostname": "atlas",
+          "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+          "torch_cuda": "13.0"
+        },
+        "packages": {
+          "PIL": "12.2.0",
+          "einops": "0.8.2",
+          "jax": "0.10.1",
+          "jaxlib": "0.10.1",
+          "matplotlib": "3.10.9",
+          "numpy": "2.4.6",
+          "pyarrow": "25.0.1",
+          "python": "3.12.13",
+          "scipy": "1.17.1",
+          "sklearn": "1.9.0",
+          "torch": "2.12.1+cu130",
+          "torchvision": "0.27.1+cu130",
+          "umap": "0.5.12"
+        },
+        "timestamp": "2026-11-30T03:55:24+00:00"
+      },
+      "sample_seconds_per_draw": 0.0008063633868005127,
+      "segment_nfe": 0,
+      "segment_seconds": 0.05160725675523281,
+      "suffix_nfe": 57600,
+      "suffix_seconds": 1592.9858871027827,
+      "total_nfe": 57600,
+      "total_seconds": 1593.037494359538
+    },
+    "coarse_ancestral_1": {
+      "coarse": {
+        "sigma_end": 1.102709174156189,
+        "sigma_start": 1.8606022596359253,
+        "std": 0.8881781082454078
+      },
+      "device": {
+        "gpu": {
+          "allow_tf32": false,
+          "cudnn_deterministic": true,
+          "index": 0,
+          "name": "NVIDIA H200 NVL",
+          "total_memory_gb": 139.8
+        },
+        "hostname": "atlas",
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "torch_cuda": "13.0"
+      },
+      "method": "coarse_ancestral_1",
+      "provenance": {
+        "argv": [
+          "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+          "--config",
+          "exp7_pixel_jump_1000_1100",
+          "continuation",
+          "--methods",
+          "coarse_ancestral_1",
+          "--no-score"
+        ],
+        "config": {
+          "anchors": {
+            "expected_grid_index": 1000,
+            "n_anchors": 8,
+            "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+            "state_slot": 5,
+            "xT_seed_base": 3200000
+          },
+          "banks": {
+            "n_eval_a": 32,
+            "n_eval_b": 32,
+            "n_fit": 16,
+            "pilot_eval": 8,
+            "seed_namespace": 71000
+          },
+          "continuation": {
+            "fid_reference_splits": [
+              "train",
+              "validation"
+            ],
+            "n_per_anchor": 8,
+            "pr_k": 3,
+            "pr_subset_seed": 76000,
+            "seed_namespace": 75000
+          },
+          "dct": {
+            "n_radial": 48
+          },
+          "evaluation": {
+            "alpha": 0.05,
+            "bootstrap_seed": 74000,
+            "draw_seed_base": 73000,
+            "feature": "dinov2_vitb14",
+            "n_boot": 10000,
+            "n_draws": 32,
+            "n_perm": 500,
+            "n_projections": 256,
+            "pixel_downsample": 8
+          },
+          "fitting": {
+            "iterations": 100,
+            "k_gmm": 8,
+            "near_empty_mass": 1e-06,
+            "negligible_weight": 0.01,
+            "restarts": 5,
+            "seed_base": 72000,
+            "shrinkage_nu": 0.0,
+            "tol": 1e-08,
+            "variance_floor_frac": 0.0001
+          },
+          "interval": {
+            "i_end": 1100,
+            "i_start": 1000
+          },
+          "name": "exp7_pixel_jump_1000_1100",
+          "output": {
+            "dir": "outputs/exp7_pixel_jump_1000_1100"
+          },
+          "stability": {
+            "diagnostic_anchors": [
+              0,
+              1
+            ],
+            "diagnostic_fit": 64,
+            "min_components_with_N_ge_1": 4,
+            "min_effective_components": 4.0,
+            "min_weight": 0.01
+          },
+          "teacher": {
+            "allow_tf32": false,
+            "batch_size": 64,
+            "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+            "config": "ve/celebahq_256_ncsnpp_continuous",
+            "corrector": "none",
+            "noise_removal": true,
+            "predictor": "reverse_diffusion",
+            "use_ema": true
+          }
+        },
+        "git": {
+          "branch": "exp6-dct-fisher",
+          "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+          "dirty": true
+        },
+        "machine": {
+          "gpu": {
+            "allow_tf32": false,
+            "cudnn_deterministic": true,
+            "index": 0,
+            "name": "NVIDIA H200 NVL",
+            "total_memory_gb": 139.8
+          },
+          "hostname": "atlas",
+          "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+          "torch_cuda": "13.0"
+        },
+        "packages": {
+          "PIL": "12.2.0",
+          "einops": "0.8.2",
+          "jax": "0.10.1",
+          "jaxlib": "0.10.1",
+          "matplotlib": "3.10.9",
+          "numpy": "2.4.6",
+          "pyarrow": "25.0.1",
+          "python": "3.12.13",
+          "scipy": "1.17.1",
+          "sklearn": "1.9.0",
+          "torch": "2.12.1+cu130",
+          "torchvision": "0.27.1+cu130",
+          "umap": "0.5.12"
+        },
+        "timestamp": "2026-11-30T03:58:20+00:00"
+      },
+      "segment_nfe": 64,
+      "segment_seconds": 2.3188271895051003,
+      "suffix_nfe": 57600,
+      "suffix_seconds": 1770.0905553270131,
+      "total_nfe": 57664,
+      "total_seconds": 1772.4093825165182
+    },
+    "iso_k1": {
+      "arm": "iso_k1",
+      "device": {
+        "gpu": {
+          "allow_tf32": false,
+          "cudnn_deterministic": true,
+          "index": 0,
+          "name": "NVIDIA H200 NVL",
+          "total_memory_gb": 139.8
+        },
+        "hostname": "atlas",
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "torch_cuda": "13.0"
+      },
+      "method": "iso_k1",
+      "provenance": {
+        "argv": [
+          "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+          "--config",
+          "exp7_pixel_jump_1000_1100",
+          "continuation",
+          "--methods",
+          "iso_k1",
+          "--no-score"
+        ],
+        "config": {
+          "anchors": {
+            "expected_grid_index": 1000,
+            "n_anchors": 8,
+            "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+            "state_slot": 5,
+            "xT_seed_base": 3200000
+          },
+          "banks": {
+            "n_eval_a": 32,
+            "n_eval_b": 32,
+            "n_fit": 16,
+            "pilot_eval": 8,
+            "seed_namespace": 71000
+          },
+          "continuation": {
+            "fid_reference_splits": [
+              "train",
+              "validation"
+            ],
+            "n_per_anchor": 8,
+            "pr_k": 3,
+            "pr_subset_seed": 76000,
+            "seed_namespace": 75000
+          },
+          "dct": {
+            "n_radial": 48
+          },
+          "evaluation": {
+            "alpha": 0.05,
+            "bootstrap_seed": 74000,
+            "draw_seed_base": 73000,
+            "feature": "dinov2_vitb14",
+            "n_boot": 10000,
+            "n_draws": 32,
+            "n_perm": 500,
+            "n_projections": 256,
+            "pixel_downsample": 8
+          },
+          "fitting": {
+            "iterations": 100,
+            "k_gmm": 8,
+            "near_empty_mass": 1e-06,
+            "negligible_weight": 0.01,
+            "restarts": 5,
+            "seed_base": 72000,
+            "shrinkage_nu": 0.0,
+            "tol": 1e-08,
+            "variance_floor_frac": 0.0001
+          },
+          "interval": {
+            "i_end": 1100,
+            "i_start": 1000
+          },
+          "name": "exp7_pixel_jump_1000_1100",
+          "output": {
+            "dir": "outputs/exp7_pixel_jump_1000_1100"
+          },
+          "stability": {
+            "diagnostic_anchors": [
+              0,
+              1
+            ],
+            "diagnostic_fit": 64,
+            "min_components_with_N_ge_1": 4,
+            "min_effective_components": 4.0,
+            "min_weight": 0.01
+          },
+          "teacher": {
+            "allow_tf32": false,
+            "batch_size": 64,
+            "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+            "config": "ve/celebahq_256_ncsnpp_continuous",
+            "corrector": "none",
+            "noise_removal": true,
+            "predictor": "reverse_diffusion",
+            "use_ema": true
+          }
+        },
+        "git": {
+          "branch": "exp6-dct-fisher",
+          "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+          "dirty": true
+        },
+        "machine": {
+          "gpu": {
+            "allow_tf32": false,
+            "cudnn_deterministic": true,
+            "index": 0,
+            "name": "NVIDIA H200 NVL",
+            "total_memory_gb": 139.8
+          },
+          "hostname": "atlas",
+          "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+          "torch_cuda": "13.0"
+        },
+        "packages": {
+          "PIL": "12.2.0",
+          "einops": "0.8.2",
+          "jax": "0.10.1",
+          "jaxlib": "0.10.1",
+          "matplotlib": "3.10.9",
+          "numpy": "2.4.6",
+          "pyarrow": "25.0.1",
+          "python": "3.12.13",
+          "scipy": "1.17.1",
+          "sklearn": "1.9.0",
+          "torch": "2.12.1+cu130",
+          "torchvision": "0.27.1+cu130",
+          "umap": "0.5.12"
+        },
+        "timestamp": "2026-11-30T07:15:35+00:00"
+      },
+      "sample_seconds_per_draw": 0.00040421984158456326,
+      "segment_nfe": 0,
+      "segment_seconds": 0.02587006986141205,
+      "suffix_nfe": 57600,
+      "suffix_seconds": 1591.067729620263,
+      "total_nfe": 57600,
+      "total_seconds": 1591.0935996901244
+    },
+    "teacher": {
+      "device": {
+        "gpu": {
+          "allow_tf32": false,
+          "cudnn_deterministic": true,
+          "index": 0,
+          "name": "NVIDIA H200 NVL",
+          "total_memory_gb": 139.8
+        },
+        "hostname": "atlas",
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "torch_cuda": "13.0"
+      },
+      "method": "teacher",
+      "provenance": {
+        "argv": [
+          "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+          "--config",
+          "exp7_pixel_jump_1000_1100",
+          "continuation",
+          "--methods",
+          "teacher",
+          "--no-score"
+        ],
+        "config": {
+          "anchors": {
+            "expected_grid_index": 1000,
+            "n_anchors": 8,
+            "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+            "state_slot": 5,
+            "xT_seed_base": 3200000
+          },
+          "banks": {
+            "n_eval_a": 32,
+            "n_eval_b": 32,
+            "n_fit": 16,
+            "pilot_eval": 8,
+            "seed_namespace": 71000
+          },
+          "continuation": {
+            "fid_reference_splits": [
+              "train",
+              "validation"
+            ],
+            "n_per_anchor": 8,
+            "pr_k": 3,
+            "pr_subset_seed": 76000,
+            "seed_namespace": 75000
+          },
+          "dct": {
+            "n_radial": 48
+          },
+          "evaluation": {
+            "alpha": 0.05,
+            "bootstrap_seed": 74000,
+            "draw_seed_base": 73000,
+            "feature": "dinov2_vitb14",
+            "n_boot": 10000,
+            "n_draws": 32,
+            "n_perm": 500,
+            "n_projections": 256,
+            "pixel_downsample": 8
+          },
+          "fitting": {
+            "iterations": 100,
+            "k_gmm": 8,
+            "near_empty_mass": 1e-06,
+            "negligible_weight": 0.01,
+            "restarts": 5,
+            "seed_base": 72000,
+            "shrinkage_nu": 0.0,
+            "tol": 1e-08,
+            "variance_floor_frac": 0.0001
+          },
+          "interval": {
+            "i_end": 1100,
+            "i_start": 1000
+          },
+          "name": "exp7_pixel_jump_1000_1100",
+          "output": {
+            "dir": "outputs/exp7_pixel_jump_1000_1100"
+          },
+          "stability": {
+            "diagnostic_anchors": [
+              0,
+              1
+            ],
+            "diagnostic_fit": 64,
+            "min_components_with_N_ge_1": 4,
+            "min_effective_components": 4.0,
+            "min_weight": 0.01
+          },
+          "teacher": {
+            "allow_tf32": false,
+            "batch_size": 64,
+            "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+            "config": "ve/celebahq_256_ncsnpp_continuous",
+            "corrector": "none",
+            "noise_removal": true,
+            "predictor": "reverse_diffusion",
+            "use_ema": true
+          }
+        },
+        "git": {
+          "branch": "exp6-dct-fisher",
+          "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+          "dirty": true
+        },
+        "machine": {
+          "gpu": {
+            "allow_tf32": false,
+            "cudnn_deterministic": true,
+            "index": 0,
+            "name": "NVIDIA H200 NVL",
+            "total_memory_gb": 139.8
+          },
+          "hostname": "atlas",
+          "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+          "torch_cuda": "13.0"
+        },
+        "packages": {
+          "PIL": "12.2.0",
+          "einops": "0.8.2",
+          "jax": "0.10.1",
+          "jaxlib": "0.10.1",
+          "matplotlib": "3.10.9",
+          "numpy": "2.4.6",
+          "pyarrow": "25.0.1",
+          "python": "3.12.13",
+          "scipy": "1.17.1",
+          "sklearn": "1.9.0",
+          "torch": "2.12.1+cu130",
+          "torchvision": "0.27.1+cu130",
+          "umap": "0.5.12"
+        },
+        "timestamp": "2026-11-30T04:06:15+00:00"
+      },
+      "segment_nfe": 6400,
+      "segment_seconds": 221.16519481875002,
+      "suffix_nfe": 57600,
+      "suffix_seconds": 2023.7880559768528,
+      "total_nfe": 64000,
+      "total_seconds": 2244.953250795603
+    }
+  },
+  "grid": "outputs/exp7_pixel_jump_1000_1100/continuation/matched_grid.png",
+  "matched_anchors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "metrics": {
+    "conditional": {
+      "best_fit": {
+        "dinov2": {
+          "bandwidth": 51.71110362098919,
+          "excess": 0.0002546742708187111,
+          "mmd2_floor": -0.014249950609895201,
+          "mmd2_model": -0.01399527633907649,
+          "p_floor": 1.0,
+          "p_model": 1.0,
+          "swd_floor": 0.2693182828242392,
+          "swd_model": 0.2631374472174868
+        },
+        "pixel": {
+          "bandwidth": 17.65007069808956,
+          "excess": -0.0005859418292506469,
+          "mmd2_floor": -0.02264216849872014,
+          "mmd2_model": -0.023228110327970786,
+          "p_floor": 1.0,
+          "p_model": 1.0
+        }
+      },
+      "coarse_ancestral_1": {
+        "dinov2": {
+          "bandwidth": 51.71110362098919,
+          "excess": -0.0006283229021240011,
+          "mmd2_floor": -0.014249950609895201,
+          "mmd2_model": -0.014878273512019202,
+          "p_floor": 1.0,
+          "p_model": 1.0,
+          "swd_floor": 0.2693182828242392,
+          "swd_model": 0.24888131989239975
+        },
+        "pixel": {
+          "bandwidth": 17.65007069808956,
+          "excess": -0.0006468037624649536,
+          "mmd2_floor": -0.02264216849872014,
+          "mmd2_model": -0.023288972261185092,
+          "p_floor": 1.0,
+          "p_model": 1.0
+        }
+      },
+      "iso_k1": {
+        "dinov2": {
+          "bandwidth": 51.71110362098919,
+          "excess": -0.0008357781669086073,
+          "mmd2_floor": -0.014249950609895201,
+          "mmd2_model": -0.015085728776803808,
+          "p_floor": 1.0,
+          "p_model": 1.0,
+          "swd_floor": 0.2693182828242392,
+          "swd_model": 0.2661575275965623
+        },
+        "pixel": {
+          "bandwidth": 17.65007069808956,
+          "excess": -0.0005558975424104773,
+          "mmd2_floor": -0.02264216849872014,
+          "mmd2_model": -0.023198066041130616,
+          "p_floor": 1.0,
+          "p_model": 1.0
+        }
+      },
+      "teacher": {
+        "dinov2": {
+          "bandwidth": 51.71110362098919,
+          "excess": 0.0,
+          "mmd2_floor": -0.014249950609895201,
+          "mmd2_model": -0.014249950609895201,
+          "p_floor": 1.0,
+          "p_model": 1.0,
+          "swd_floor": 0.2693182828242392,
+          "swd_model": 0.2693182828242392
+        },
+        "pixel": {
+          "bandwidth": 17.65007069808956,
+          "excess": 0.0,
+          "mmd2_floor": -0.02264216849872014,
+          "mmd2_model": -0.02264216849872014,
+          "p_floor": 1.0,
+          "p_model": 1.0
+        }
+      }
+    },
+    "conditional_teacher_A_indices": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      16,
+      17,
+      18,
+      19,
+      24,
+      25,
+      26,
+      27,
+      32,
+      33,
+      34,
+      35,
+      40,
+      41,
+      42,
+      43,
+      48,
+      49,
+      50,
+      51,
+      56,
+      57,
+      58,
+      59
+    ],
+    "conditional_teacher_B_indices": [
+      4,
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15,
+      20,
+      21,
+      22,
+      23,
+      28,
+      29,
+      30,
+      31,
+      36,
+      37,
+      38,
+      39,
+      44,
+      45,
+      46,
+      47,
+      52,
+      53,
+      54,
+      55,
+      60,
+      61,
+      62,
+      63
+    ],
+    "n_images": 64,
+    "note": "FID/P/R at n=64 across eight shared anchors are descriptive continuation checks; anchor clustering and small counts limit population-quality inference. Pooled DINO uses 32 samples per bank; per-anchor DINO uses four per bank and paired bootstrap resamples anchors.",
+    "paired_best_minus_iso_k1": {
+      "excess": {
+        "ci95": [
+          -0.03431740630926272,
+          0.017269875858845117
+        ],
+        "mean": -0.008272595762105178
+      },
+      "swd_model": {
+        "ci95": [
+          -0.028810226956492758,
+          0.03497034730672779
+        ],
+        "mean": 0.0015807524893982697
+      }
+    },
+    "per_anchor": {
+      "0": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 28.736703264984794,
+            "excess": 0.0668918832195351,
+            "mmd2_floor": -0.0133502908744354,
+            "mmd2_model": 0.0535415923450997,
+            "p_floor": 0.4870259481037924,
+            "p_model": 0.10379241516966067,
+            "swd_floor": 0.5484904945439653,
+            "swd_model": 0.6336047161838381
+          },
+          "pixel": {
+            "bandwidth": 4.353274829405965,
+            "excess": -0.07815486159515705,
+            "mmd2_floor": 0.0044268207562172535,
+            "mmd2_model": -0.0737280408389398,
+            "p_floor": 0.40119760479041916,
+            "p_model": 0.7924151696606786
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 28.736703264984794,
+            "excess": 0.012796789142092146,
+            "mmd2_floor": -0.0133502908744354,
+            "mmd2_model": -0.0005535017323432534,
+            "p_floor": 0.4870259481037924,
+            "p_model": 0.5149700598802395,
+            "swd_floor": 0.5484904945439653,
+            "swd_model": 0.5373618210500235
+          },
+          "pixel": {
+            "bandwidth": 4.353274829405965,
+            "excess": -0.07260207949491848,
+            "mmd2_floor": 0.0044268207562172535,
+            "mmd2_model": -0.06817525873870123,
+            "p_floor": 0.40119760479041916,
+            "p_model": 0.8183632734530938
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 28.736703264984794,
+            "excess": 0.0043533984576062945,
+            "mmd2_floor": -0.0133502908744354,
+            "mmd2_model": -0.008996892416829105,
+            "p_floor": 0.4870259481037924,
+            "p_model": 0.499001996007984,
+            "swd_floor": 0.5484904945439653,
+            "swd_model": 0.5412878932531308
+          },
+          "pixel": {
+            "bandwidth": 4.353274829405965,
+            "excess": -0.07315446270815462,
+            "mmd2_floor": 0.0044268207562172535,
+            "mmd2_model": -0.06872764195193737,
+            "p_floor": 0.40119760479041916,
+            "p_model": 0.7924151696606786
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 28.736703264984794,
+            "excess": 0.0,
+            "mmd2_floor": -0.0133502908744354,
+            "mmd2_model": -0.0133502908744354,
+            "p_floor": 0.4870259481037924,
+            "p_model": 0.4870259481037924,
+            "swd_floor": 0.5484904945439653,
+            "swd_model": 0.5484904945439653
+          },
+          "pixel": {
+            "bandwidth": 4.353274829405965,
+            "excess": 0.0,
+            "mmd2_floor": 0.0044268207562172535,
+            "mmd2_model": 0.0044268207562172535,
+            "p_floor": 0.40119760479041916,
+            "p_model": 0.40119760479041916
+          }
+        }
+      },
+      "1": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 24.339366442849624,
+            "excess": 0.02419552216472276,
+            "mmd2_floor": -0.07934453199291847,
+            "mmd2_model": -0.055149009828195705,
+            "p_floor": 1.0,
+            "p_model": 0.9101796407185628,
+            "swd_floor": 0.39953822095594393,
+            "swd_model": 0.41363849070600156
+          },
+          "pixel": {
+            "bandwidth": 3.427609717062773,
+            "excess": -0.05331569616854814,
+            "mmd2_floor": -0.02907615648105888,
+            "mmd2_model": -0.08239185264960702,
+            "p_floor": 1.0,
+            "p_model": 0.9021956087824351
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 24.339366442849624,
+            "excess": 0.024302694798500113,
+            "mmd2_floor": -0.07934453199291847,
+            "mmd2_model": -0.05504183719441835,
+            "p_floor": 1.0,
+            "p_model": 0.8982035928143712,
+            "swd_floor": 0.39953822095594393,
+            "swd_model": 0.40508086045731895
+          },
+          "pixel": {
+            "bandwidth": 3.427609717062773,
+            "excess": -0.04401700887121929,
+            "mmd2_floor": -0.02907615648105888,
+            "mmd2_model": -0.07309316535227817,
+            "p_floor": 1.0,
+            "p_model": 0.8622754491017964
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 24.339366442849624,
+            "excess": 0.04349915114007419,
+            "mmd2_floor": -0.07934453199291847,
+            "mmd2_model": -0.03584538085284428,
+            "p_floor": 1.0,
+            "p_model": 0.6606786427145709,
+            "swd_floor": 0.39953822095594393,
+            "swd_model": 0.46124449128962786
+          },
+          "pixel": {
+            "bandwidth": 3.427609717062773,
+            "excess": -0.027848551320364345,
+            "mmd2_floor": -0.02907615648105888,
+            "mmd2_model": -0.056924707801423224,
+            "p_floor": 1.0,
+            "p_model": 0.8363273453093812
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 24.339366442849624,
+            "excess": 0.0,
+            "mmd2_floor": -0.07934453199291847,
+            "mmd2_model": -0.07934453199291847,
+            "p_floor": 1.0,
+            "p_model": 1.0,
+            "swd_floor": 0.39953822095594393,
+            "swd_model": 0.39953822095594393
+          },
+          "pixel": {
+            "bandwidth": 3.427609717062773,
+            "excess": 0.0,
+            "mmd2_floor": -0.02907615648105888,
+            "mmd2_model": -0.02907615648105888,
+            "p_floor": 1.0,
+            "p_model": 1.0
+          }
+        }
+      },
+      "2": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 35.601281108467994,
+            "excess": -0.013063825686235653,
+            "mmd2_floor": -0.0022872240476510264,
+            "mmd2_model": -0.01535104973388668,
+            "p_floor": 0.5209580838323353,
+            "p_model": 0.5469061876247505,
+            "swd_floor": 0.6779115027838521,
+            "swd_model": 0.7257353816720853
+          },
+          "pixel": {
+            "bandwidth": 4.172314318378127,
+            "excess": -0.09204615021588824,
+            "mmd2_floor": 0.02047127203536525,
+            "mmd2_model": -0.071574878180523,
+            "p_floor": 0.05588822355289421,
+            "p_model": 0.8063872255489022
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 35.601281108467994,
+            "excess": -0.07821801075771218,
+            "mmd2_floor": -0.0022872240476510264,
+            "mmd2_model": -0.0805052348053632,
+            "p_floor": 0.5209580838323353,
+            "p_model": 0.998003992015968,
+            "swd_floor": 0.6779115027838521,
+            "swd_model": 0.6476105663067491
+          },
+          "pixel": {
+            "bandwidth": 4.172314318378127,
+            "excess": -0.09933988023700868,
+            "mmd2_floor": 0.02047127203536525,
+            "mmd2_model": -0.07886860820164343,
+            "p_floor": 0.05588822355289421,
+            "p_model": 0.9461077844311377
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 35.601281108467994,
+            "excess": 0.014207866561775306,
+            "mmd2_floor": -0.0022872240476510264,
+            "mmd2_model": 0.01192064251412428,
+            "p_floor": 0.5209580838323353,
+            "p_model": 0.2774451097804391,
+            "swd_floor": 0.6779115027838521,
+            "swd_model": 0.7184623677623059
+          },
+          "pixel": {
+            "bandwidth": 4.172314318378127,
+            "excess": -0.0902221433136754,
+            "mmd2_floor": 0.02047127203536525,
+            "mmd2_model": -0.06975087127831014,
+            "p_floor": 0.05588822355289421,
+            "p_model": 0.8223552894211577
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 35.601281108467994,
+            "excess": 0.0,
+            "mmd2_floor": -0.0022872240476510264,
+            "mmd2_model": -0.0022872240476510264,
+            "p_floor": 0.5209580838323353,
+            "p_model": 0.5209580838323353,
+            "swd_floor": 0.6779115027838521,
+            "swd_model": 0.6779115027838521
+          },
+          "pixel": {
+            "bandwidth": 4.172314318378127,
+            "excess": 0.0,
+            "mmd2_floor": 0.02047127203536525,
+            "mmd2_model": 0.02047127203536525,
+            "p_floor": 0.05588822355289421,
+            "p_model": 0.05588822355289421
+          }
+        }
+      },
+      "3": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 28.150425648678215,
+            "excess": -0.0676250604835078,
+            "mmd2_floor": 0.009391916971184688,
+            "mmd2_model": -0.058233143512323116,
+            "p_floor": 0.35129740518962077,
+            "p_model": 0.908183632734531,
+            "swd_floor": 0.5529513802517265,
+            "swd_model": 0.4160170416972637
+          },
+          "pixel": {
+            "bandwidth": 3.875437207418595,
+            "excess": -0.06375276151826093,
+            "mmd2_floor": 0.00474497720633682,
+            "mmd2_model": -0.059007784311924105,
+            "p_floor": 0.38922155688622756,
+            "p_model": 0.7904191616766467
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 28.150425648678215,
+            "excess": -0.03295679038553967,
+            "mmd2_floor": 0.009391916971184688,
+            "mmd2_model": -0.02356487341435498,
+            "p_floor": 0.35129740518962077,
+            "p_model": 0.7005988023952096,
+            "swd_floor": 0.5529513802517265,
+            "swd_model": 0.44458578422047096
+          },
+          "pixel": {
+            "bandwidth": 3.875437207418595,
+            "excess": -0.07915909829838119,
+            "mmd2_floor": 0.00474497720633682,
+            "mmd2_model": -0.07441412109204437,
+            "p_floor": 0.38922155688622756,
+            "p_model": 0.8223552894211577
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 28.150425648678215,
+            "excess": -0.08019969480194233,
+            "mmd2_floor": 0.009391916971184688,
+            "mmd2_model": -0.07080777783075765,
+            "p_floor": 0.35129740518962077,
+            "p_model": 0.9261477045908184,
+            "swd_floor": 0.5529513802517265,
+            "swd_model": 0.43205763828604027
+          },
+          "pixel": {
+            "bandwidth": 3.875437207418595,
+            "excess": -0.07075038056993321,
+            "mmd2_floor": 0.00474497720633682,
+            "mmd2_model": -0.0660054033635964,
+            "p_floor": 0.38922155688622756,
+            "p_model": 0.8203592814371258
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 28.150425648678215,
+            "excess": 0.0,
+            "mmd2_floor": 0.009391916971184688,
+            "mmd2_model": 0.009391916971184688,
+            "p_floor": 0.35129740518962077,
+            "p_model": 0.35129740518962077,
+            "swd_floor": 0.5529513802517265,
+            "swd_model": 0.5529513802517265
+          },
+          "pixel": {
+            "bandwidth": 3.875437207418595,
+            "excess": 0.0,
+            "mmd2_floor": 0.00474497720633682,
+            "mmd2_model": 0.00474497720633682,
+            "p_floor": 0.38922155688622756,
+            "p_model": 0.38922155688622756
+          }
+        }
+      },
+      "4": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 19.686536000387065,
+            "excess": -0.02706727284065602,
+            "mmd2_floor": 0.02876621186744477,
+            "mmd2_model": 0.0016989390267887483,
+            "p_floor": 0.18163672654690619,
+            "p_model": 0.4351297405189621,
+            "swd_floor": 0.41165851435893264,
+            "swd_model": 0.4200050359800135
+          },
+          "pixel": {
+            "bandwidth": 3.2894990347573634,
+            "excess": -0.09866651975445317,
+            "mmd2_floor": 0.028531518633442055,
+            "mmd2_model": -0.07013500112101112,
+            "p_floor": 0.033932135728542916,
+            "p_model": 0.8383233532934131
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 19.686536000387065,
+            "excess": -0.11675360196637796,
+            "mmd2_floor": 0.02876621186744477,
+            "mmd2_model": -0.0879873900989332,
+            "p_floor": 0.18163672654690619,
+            "p_model": 0.998003992015968,
+            "swd_floor": 0.41165851435893264,
+            "swd_model": 0.31627427459696944
+          },
+          "pixel": {
+            "bandwidth": 3.2894990347573634,
+            "excess": -0.10198686678441105,
+            "mmd2_floor": 0.028531518633442055,
+            "mmd2_model": -0.07345534815096899,
+            "p_floor": 0.033932135728542916,
+            "p_model": 0.8762475049900199
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 19.686536000387065,
+            "excess": -0.03067817927230143,
+            "mmd2_floor": 0.02876621186744477,
+            "mmd2_model": -0.0019119674048566626,
+            "p_floor": 0.18163672654690619,
+            "p_model": 0.530938123752495,
+            "swd_floor": 0.41165851435893264,
+            "swd_model": 0.3896296488917169
+          },
+          "pixel": {
+            "bandwidth": 3.2894990347573634,
+            "excess": -0.09807624669512571,
+            "mmd2_floor": 0.028531518633442055,
+            "mmd2_model": -0.06954472806168366,
+            "p_floor": 0.033932135728542916,
+            "p_model": 0.7924151696606786
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 19.686536000387065,
+            "excess": 0.0,
+            "mmd2_floor": 0.02876621186744477,
+            "mmd2_model": 0.02876621186744477,
+            "p_floor": 0.18163672654690619,
+            "p_model": 0.18163672654690619,
+            "swd_floor": 0.41165851435893264,
+            "swd_model": 0.41165851435893264
+          },
+          "pixel": {
+            "bandwidth": 3.2894990347573634,
+            "excess": 0.0,
+            "mmd2_floor": 0.028531518633442055,
+            "mmd2_model": 0.028531518633442055,
+            "p_floor": 0.033932135728542916,
+            "p_model": 0.033932135728542916
+          }
+        }
+      },
+      "5": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 22.63299194861839,
+            "excess": -0.08413326478897765,
+            "mmd2_floor": 0.049800965514742,
+            "mmd2_model": -0.034332299274235645,
+            "p_floor": 0.13373253493013973,
+            "p_model": 0.7225548902195609,
+            "swd_floor": 0.422034393090103,
+            "swd_model": 0.40678209703940843
+          },
+          "pixel": {
+            "bandwidth": 3.9311009026896047,
+            "excess": -0.041736207462842234,
+            "mmd2_floor": -0.005361184205385783,
+            "mmd2_model": -0.04709739166822802,
+            "p_floor": 0.7385229540918163,
+            "p_model": 0.7584830339321357
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 22.63299194861839,
+            "excess": -0.07425330188090307,
+            "mmd2_floor": 0.049800965514742,
+            "mmd2_model": -0.024452336366161065,
+            "p_floor": 0.13373253493013973,
+            "p_model": 0.6746506986027944,
+            "swd_floor": 0.422034393090103,
+            "swd_model": 0.4482714128640188
+          },
+          "pixel": {
+            "bandwidth": 3.9311009026896047,
+            "excess": -0.05093911675871654,
+            "mmd2_floor": -0.005361184205385783,
+            "mmd2_model": -0.05630030096410232,
+            "p_floor": 0.7385229540918163,
+            "p_model": 0.7485029940119761
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 22.63299194861839,
+            "excess": -0.009231102002930092,
+            "mmd2_floor": 0.049800965514742,
+            "mmd2_model": 0.04056986351181191,
+            "p_floor": 0.13373253493013973,
+            "p_model": 0.11377245508982035,
+            "swd_floor": 0.422034393090103,
+            "swd_model": 0.47049604655368693
+          },
+          "pixel": {
+            "bandwidth": 3.9311009026896047,
+            "excess": -0.03227061049894164,
+            "mmd2_floor": -0.005361184205385783,
+            "mmd2_model": -0.037631794704327426,
+            "p_floor": 0.7385229540918163,
+            "p_model": 0.7584830339321357
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 22.63299194861839,
+            "excess": 0.0,
+            "mmd2_floor": 0.049800965514742,
+            "mmd2_model": 0.049800965514742,
+            "p_floor": 0.13373253493013973,
+            "p_model": 0.13373253493013973,
+            "swd_floor": 0.422034393090103,
+            "swd_model": 0.422034393090103
+          },
+          "pixel": {
+            "bandwidth": 3.9311009026896047,
+            "excess": 0.0,
+            "mmd2_floor": -0.005361184205385783,
+            "mmd2_model": -0.005361184205385783,
+            "p_floor": 0.7385229540918163,
+            "p_model": 0.7385229540918163
+          }
+        }
+      },
+      "6": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 26.251825217392565,
+            "excess": -0.12307682665387909,
+            "mmd2_floor": 0.0622381898988138,
+            "mmd2_model": -0.06083863675506529,
+            "p_floor": 0.05788423153692615,
+            "p_model": 0.8942115768463074,
+            "swd_floor": 0.5351029861412121,
+            "swd_model": 0.4349127996387586
+          },
+          "pixel": {
+            "bandwidth": 3.22943206020447,
+            "excess": -0.09789210723601371,
+            "mmd2_floor": 0.010880030909918847,
+            "mmd2_model": -0.08701207632609487,
+            "p_floor": 0.26746506986027946,
+            "p_model": 0.9221556886227545
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 26.251825217392565,
+            "excess": -0.07425081344405982,
+            "mmd2_floor": 0.0622381898988138,
+            "mmd2_model": -0.012012623545246015,
+            "p_floor": 0.05788423153692615,
+            "p_model": 0.6407185628742516,
+            "swd_floor": 0.5351029861412121,
+            "swd_model": 0.46317434898421694
+          },
+          "pixel": {
+            "bandwidth": 3.22943206020447,
+            "excess": -0.09998760092334691,
+            "mmd2_floor": 0.010880030909918847,
+            "mmd2_model": -0.08910757001342806,
+            "p_floor": 0.26746506986027946,
+            "p_model": 0.9021956087824351
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 26.251825217392565,
+            "excess": -0.12706056396977505,
+            "mmd2_floor": 0.0622381898988138,
+            "mmd2_model": -0.06482237407096125,
+            "p_floor": 0.05788423153692615,
+            "p_model": 0.8642714570858283,
+            "swd_floor": 0.5351029861412121,
+            "swd_model": 0.40783391347081044
+          },
+          "pixel": {
+            "bandwidth": 3.22943206020447,
+            "excess": -0.08896885930886933,
+            "mmd2_floor": 0.010880030909918847,
+            "mmd2_model": -0.07808882839895048,
+            "p_floor": 0.26746506986027946,
+            "p_model": 0.8363273453093812
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 26.251825217392565,
+            "excess": 0.0,
+            "mmd2_floor": 0.0622381898988138,
+            "mmd2_model": 0.0622381898988138,
+            "p_floor": 0.05788423153692615,
+            "p_model": 0.05788423153692615,
+            "swd_floor": 0.5351029861412121,
+            "swd_model": 0.5351029861412121
+          },
+          "pixel": {
+            "bandwidth": 3.22943206020447,
+            "excess": 0.0,
+            "mmd2_floor": 0.010880030909918847,
+            "mmd2_model": 0.010880030909918847,
+            "p_floor": 0.26746506986027946,
+            "p_model": 0.26746506986027946
+          }
+        }
+      },
+      "7": {
+        "best_fit": {
+          "dinov2": {
+            "bandwidth": 26.584052705081703,
+            "excess": -0.020559655291556567,
+            "mmd2_floor": -0.029975619234640316,
+            "mmd2_model": -0.05053527452619688,
+            "p_floor": 0.872255489021956,
+            "p_model": 0.9680638722554891,
+            "swd_floor": 0.45868000128848185,
+            "swd_model": 0.4411494435441843
+          },
+          "pixel": {
+            "bandwidth": 3.3937572725971883,
+            "excess": -0.0440898708409978,
+            "mmd2_floor": -0.01585604160662224,
+            "mmd2_model": -0.05994591244762004,
+            "p_floor": 0.8343313373253493,
+            "p_model": 0.782435129740519
+          }
+        },
+        "coarse_ancestral_1": {
+          "dinov2": {
+            "bandwidth": 26.584052705081703,
+            "excess": -0.007113883240483787,
+            "mmd2_floor": -0.029975619234640316,
+            "mmd2_model": -0.0370895024751241,
+            "p_floor": 0.872255489021956,
+            "p_model": 0.8582834331337326,
+            "swd_floor": 0.45868000128848185,
+            "swd_model": 0.4261580833996741
+          },
+          "pixel": {
+            "bandwidth": 3.3937572725971883,
+            "excess": -0.06636927018029803,
+            "mmd2_floor": -0.01585604160662224,
+            "mmd2_model": -0.08222531178692027,
+            "p_floor": 0.8343313373253493,
+            "p_model": 0.8922155688622755
+          }
+        },
+        "iso_k1": {
+          "dinov2": {
+            "bandwidth": 26.584052705081703,
+            "excess": 0.006851389623779625,
+            "mmd2_floor": -0.029975619234640316,
+            "mmd2_model": -0.02312422961086069,
+            "p_floor": 0.872255489021956,
+            "p_model": 0.7744510978043913,
+            "swd_floor": 0.45868000128848185,
+            "swd_model": 0.45818698703904825
+          },
+          "pixel": {
+            "bandwidth": 3.3937572725971883,
+            "excess": -0.053137153627796474,
+            "mmd2_floor": -0.01585604160662224,
+            "mmd2_model": -0.06899319523441871,
+            "p_floor": 0.8343313373253493,
+            "p_model": 0.8143712574850299
+          }
+        },
+        "teacher": {
+          "dinov2": {
+            "bandwidth": 26.584052705081703,
+            "excess": 0.0,
+            "mmd2_floor": -0.029975619234640316,
+            "mmd2_model": -0.029975619234640316,
+            "p_floor": 0.872255489021956,
+            "p_model": 0.872255489021956,
+            "swd_floor": 0.45868000128848185,
+            "swd_model": 0.45868000128848185
+          },
+          "pixel": {
+            "bandwidth": 3.3937572725971883,
+            "excess": 0.0,
+            "mmd2_floor": -0.01585604160662224,
+            "mmd2_model": -0.01585604160662224,
+            "p_floor": 0.8343313373253493,
+            "p_model": 0.8343313373253493
+          }
+        }
+      }
+    },
+    "quality": {
+      "best_fit": {
+        "f_score": 0.030753968253968252,
+        "fid": 115.27941818300917,
+        "precision": 0.96875,
+        "recall": 0.015625
+      },
+      "coarse_ancestral_1": {
+        "f_score": 0.030745967741935484,
+        "fid": 113.58086149134601,
+        "precision": 0.953125,
+        "recall": 0.015625
+      },
+      "iso_k1": {
+        "f_score": 0.08935546875,
+        "fid": 113.09255505109593,
+        "precision": 0.953125,
+        "recall": 0.046875
+      },
+      "teacher": {
+        "f_score": 0.08928571428571429,
+        "fid": 109.37058504832495,
+        "precision": 0.9375,
+        "recall": 0.046875
+      }
+    }
+  },
+  "n_per_anchor": 8,
+  "post_1100_suffix_seeds": [
+    8417217743744601983,
+    5692070445028764667,
+    6175144240100386995,
+    1004852683871859303,
+    6015089050318755947,
+    2403830049415882355,
+    5534187254240324320,
+    7962508223209019004,
+    7746440455969245943,
+    5410984848563049660,
+    1863584589047308662,
+    7299597357325512479,
+    3316702513195269685,
+    2651023751653633849,
+    5162540699771071033,
+    4189470360090706112,
+    5407139368941231414,
+    6353213379106987739,
+    3251371058845494360,
+    3717256759478432739,
+    5148393960813202943,
+    8306897627278557761,
+    6986978864879842556,
+    1067208196158517241,
+    8811342909002196760,
+    7409439014623365427,
+    1430177440986055481,
+    8914181566892274882,
+    4468413070698312949,
+    6475029923473846019,
+    7732223541769651623,
+    7833914204554031001,
+    7208929569871427632,
+    5684538932456569378,
+    8427806883202068830,
+    5818675509670333342,
+    2570356758134896939,
+    7180948551230630256,
+    6338142967992870799,
+    5183981243848499461,
+    1806399144624791961,
+    1251544706920258195,
+    3133349811717437063,
+    2840220119761139910,
+    5172591153861833619,
+    8109961561518494749,
+    134212365875026449,
+    8447147604598496551,
+    6820571579920991431,
+    1292937402125935938,
+    8455335552112134192,
+    4755013962758680086,
+    9164513361706610003,
+    3605909020844118737,
+    6553734057051237415,
+    1741573375358268780,
+    7780069385938629185,
+    6510578941476855316,
+    4557161732833593447,
+    720344191107414645,
+    3900635675104136572,
+    9061396293279360114,
+    2019396539359537066,
+    84133542552800586
+  ],
+  "provenance": {
+    "argv": [
+      "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+      "continuation"
+    ],
+    "config": {
+      "anchors": {
+        "expected_grid_index": 1000,
+        "n_anchors": 8,
+        "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+        "state_slot": 5,
+        "xT_seed_base": 3200000
+      },
+      "banks": {
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "pilot_eval": 8,
+        "seed_namespace": 71000
+      },
+      "continuation": {
+        "fid_reference_splits": [
+          "train",
+          "validation"
+        ],
+        "n_per_anchor": 8,
+        "pr_k": 3,
+        "pr_subset_seed": 76000,
+        "seed_namespace": 75000
+      },
+      "dct": {
+        "n_radial": 48
+      },
+      "evaluation": {
+        "alpha": 0.05,
+        "bootstrap_seed": 74000,
+        "draw_seed_base": 73000,
+        "feature": "dinov2_vitb14",
+        "n_boot": 10000,
+        "n_draws": 32,
+        "n_perm": 500,
+        "n_projections": 256,
+        "pixel_downsample": 8
+      },
+      "fitting": {
+        "iterations": 100,
+        "k_gmm": 8,
+        "near_empty_mass": 1e-06,
+        "negligible_weight": 0.01,
+        "restarts": 5,
+        "seed_base": 72000,
+        "shrinkage_nu": 0.0,
+        "tol": 1e-08,
+        "variance_floor_frac": 0.0001
+      },
+      "interval": {
+        "i_end": 1100,
+        "i_start": 1000
+      },
+      "name": "exp7_pixel_jump_1000_1100",
+      "output": {
+        "dir": "outputs/exp7_pixel_jump_1000_1100"
+      },
+      "stability": {
+        "diagnostic_anchors": [
+          0,
+          1
+        ],
+        "diagnostic_fit": 64,
+        "min_components_with_N_ge_1": 4,
+        "min_effective_components": 4.0,
+        "min_weight": 0.01
+      },
+      "teacher": {
+        "allow_tf32": false,
+        "batch_size": 64,
+        "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+        "config": "ve/celebahq_256_ncsnpp_continuous",
+        "corrector": "none",
+        "noise_removal": true,
+        "predictor": "reverse_diffusion",
+        "use_ema": true
+      }
+    },
+    "git": {
+      "branch": "exp6-dct-fisher",
+      "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+      "dirty": true
+    },
+    "machine": {
+      "gpu": {
+        "allow_tf32": false,
+        "cudnn_deterministic": true,
+        "index": 0,
+        "name": "NVIDIA H200 NVL",
+        "total_memory_gb": 139.8
+      },
+      "hostname": "atlas",
+      "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+      "torch_cuda": "13.0"
+    },
+    "packages": {
+      "PIL": "12.2.0",
+      "einops": "0.8.2",
+      "jax": "0.10.1",
+      "jaxlib": "0.10.1",
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "pyarrow": "25.0.1",
+      "python": "3.12.13",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.0",
+      "torch": "2.12.1+cu130",
+      "torchvision": "0.27.1+cu130",
+      "umap": "0.5.12"
+    },
+    "timestamp": "2026-11-30T07:16:43+00:00"
+  },
+  "scoring_peak_gb": 5.108201503753662,
+  "scoring_seconds": 31.502087213099003
+}

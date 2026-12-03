@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "dct_sampling_finite": true,
+    "disjoint_banks": true,
+    "exact_indexing": true,
+    "likelihoods_finite": true,
+    "matched_k8_initial_indices": true,
+    "passed": true,
+    "weights_normalized": true
+  },
+  "note": "pilot uses the nested fit[:16], eval A[:8], eval B[:8] pools"
+}

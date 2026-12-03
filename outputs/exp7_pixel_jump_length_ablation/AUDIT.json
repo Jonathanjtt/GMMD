@@ -1,0 +1,427 @@
+{
+  "dct_band_layout_sha256": "000ea7ba1af9881afbd251fb1f5a90e2bdda5140177920f56e8ecc3a09560c87",
+  "excluded_64_endpoint_diagnostic": true,
+  "metric_protocol_sha256": "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971",
+  "original_100_metrics_exactly_preserved": true,
+  "original_reuse": [
+    {
+      "anchor": 0,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor000.json"
+    },
+    {
+      "anchor": 1,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor001.json"
+    },
+    {
+      "anchor": 2,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor002.json"
+    },
+    {
+      "anchor": 3,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor003.json"
+    },
+    {
+      "anchor": 4,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor004.json"
+    },
+    {
+      "anchor": 5,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor005.json"
+    },
+    {
+      "anchor": 6,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor006.json"
+    },
+    {
+      "anchor": 7,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor007.json"
+    }
+  ],
+  "passed": true,
+  "prefix_checks": [
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 1.430511474609375e-06,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.4368142371342398e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 9.5367431640625e-07,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.0022696489435771e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 9.5367431640625e-07,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.015285880641347e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 1.430511474609375e-06,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.0059503162265906e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 9.5367431640625e-07,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.0099650637206233e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 9.5367431640625e-07,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.0139918224754268e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 9.5367431640625e-07,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 1.0005474118834082e-07,
+      "rtol": 1e-05
+    },
+    {
+      "atol": 0.0001,
+      "draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "max_abs_error": 9.5367431640625e-07,
+      "note": "same RNG states at x_1060; replay to cached x_1100. Different score batch shapes can produce FP32 rounding differences, so numerical agreement is checked explicitly.",
+      "passed": true,
+      "required": true,
+      "rmse": 9.99220286143024e-08,
+      "rtol": 1e-05
+    }
+  ],
+  "rows": [
+    {
+      "anchor": 0,
+      "bank_hashes": {
+        "eval_a": "8896ea5deadbd85b1973e1678e7119d515f7c6ede96cb8df172a6291bab61923",
+        "eval_b": "fa92d1bf4e221c29dbe2760f0a1fbe06da3fe112c896fbf56b3a920729f609fc",
+        "fit": "6330c8620ab30bae21fb39346c024d3466cdb350d31ade51b3180b78d68c727f"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 1,
+      "bank_hashes": {
+        "eval_a": "891068ba61395f3e2bc7dcba5375adace39258fd7fbe82abb40c19bfcfdacdd2",
+        "eval_b": "559b82810d0ff33f2334f1184e528faceaea26bddbe84cf164b2d6227144d297",
+        "fit": "e7a1ef040bc3c7747b012ba0b62742670192a84d8df84a01ee50ea4b380294e2"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 2,
+      "bank_hashes": {
+        "eval_a": "9f9f033807870679dc159b06e6867c4cb4c19cf3504a28392dbdc4fd3de2fa99",
+        "eval_b": "e69922e791145207ac559543d66c2d166acc8df65f21e7edd19bf4eded07a762",
+        "fit": "1cc3b3ba5093e8c00c5905f7dae16e9ff80fc28bfb44412a3d9936542f85696c"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 3,
+      "bank_hashes": {
+        "eval_a": "c6f61cb680f570e6ca934ffe1be3199c7f0a5ef249ccf9db2d20cdf3f029a730",
+        "eval_b": "3acb03a389c39ab7006ecf39183bc9c22b2337b4e46fb7c12368f69efea08e29",
+        "fit": "e5e881ee4efb7fc2ff0216463a491c75852662b5286631ee6381ecb70c3dfe04"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 4,
+      "bank_hashes": {
+        "eval_a": "5f9a1d7e6987bbf816b2baf3824e4897848b599d8a948a121ce8be06cab37833",
+        "eval_b": "1071f9316ccb3bd96c0057e2057a25601f366a566560ba749a5f5b0aad8a4d10",
+        "fit": "e42447cdace23c51d025894f2fff755f1a6d2b3263314d64cef6b30db48e98de"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 5,
+      "bank_hashes": {
+        "eval_a": "159b0b128c71e5b87c0fb3712b6163391746e7e732a177c6fd7c8e8797b1b2b5",
+        "eval_b": "74c71023f702d92588a13b867413692b5239ac36e02da830f408b2c399c0801f",
+        "fit": "310d395dd85b60b7a21b5abd0cb9e3dff5ecd741a8c762f4cda6a2b6986bae85"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 6,
+      "bank_hashes": {
+        "eval_a": "b91415257563984e12aaa1cb2a13b0cbf06ce7a94fc979f01834974f1d56b4b5",
+        "eval_b": "1f78e9ca76eb4101312d990ac5c10e1e6b24b3c5c8c7551dc2bf30d6493edfac",
+        "fit": "f0988669303811e46cd4bf9c84b29a56eb7be3fe0587d2467ee91668c5f60b1a"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 7,
+      "bank_hashes": {
+        "eval_a": "5924942f369b32bb86eb89559a97bb60080b70658da1d2ef13b79bf41d60ec81",
+        "eval_b": "be4e74d9b2a130764da2adcc7ece4f2f2bb4dcc1b5bdc2e4311829633b64f6cf",
+        "fit": "12f9131f26104e60f0acb493b246eb58a158e142368fd643e9716b350a7989eb"
+      },
+      "jump": 30,
+      "passed": true
+    },
+    {
+      "anchor": 0,
+      "bank_hashes": {
+        "eval_a": "d7eefd39684ae6160d749b13ff5682fa81d9a57286ca4c411d555746a310eb21",
+        "eval_b": "b3373b3eef879a41a86186de86136896789148259f8b6a5781adb206d373b975",
+        "fit": "63aaabc0df3b7f93fbbe993e150393bcecf27018d691186a8233b3bd96b0b436"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 1,
+      "bank_hashes": {
+        "eval_a": "d1dcc75f4c2c6f9bf351f842c2e2f689ef16f2b44c2ab519f5236147e7d5de68",
+        "eval_b": "1f49c301ccd73ed3438ae784e5308ba6cccae4df96d8e78dd19fb4aaa230cb7a",
+        "fit": "6cade882b3aaa38009d94b34de719fc7415141ce176b34dc4ea75adce4e1ecdb"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 2,
+      "bank_hashes": {
+        "eval_a": "35eef8e3c930bf96868d4282cd2c9adc7952a5facf95bc1bae53cbce775bd939",
+        "eval_b": "6cdfee7ffe914dcb6af3562427c604ff77fe9038099060f94866e8fb7b7ff7c4",
+        "fit": "12db23014e1658753f101c02f2f71d9b6dd68f7ccf60a151667d0cbe4af41324"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 3,
+      "bank_hashes": {
+        "eval_a": "f728c1bdfcb6742415b909b9b60118cddbcfa7db378dbdb5234b2333805a754b",
+        "eval_b": "418e6f842d2509de3a32610574ac3da33146d27f8731d665fe858e3305229913",
+        "fit": "649f0942891097916b882b67b5a375f5ea6553a3fbfdd0e14582c32f10582f30"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 4,
+      "bank_hashes": {
+        "eval_a": "17203420a5de535f48135143cb2cfcbbaa313aa05c0061bdfb893052db75b6a8",
+        "eval_b": "e59d979521f77134199f19b83e0b52d5c5a3ca88c7d89d1743eaf697f0290b10",
+        "fit": "8e4b906316806f78283378b743c30906e5975037df979af59ed2b71b9bfc7bdc"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 5,
+      "bank_hashes": {
+        "eval_a": "07419d26a8028eb5b0b762427447599d756adc036df56c4b892d25aebd273141",
+        "eval_b": "19faf1873df7f62f49655dbdeedfa12d668e51be9853c25ccf83eb3ef77e988d",
+        "fit": "17a53abd27723a6c38da03d5910e0005b7652970086dac1411fe10dcfac868bd"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 6,
+      "bank_hashes": {
+        "eval_a": "7092b75789f6d5cf660e155d9262b1749ac42ddb0c47a31df4552f770119c817",
+        "eval_b": "adcf29c818935780cbc802883cb8ce41ba605515583e63c049766adcda3440f0",
+        "fit": "42769adf770422746d78b9f8ab20e5318a984184372499a86d341e8d513c5126"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 7,
+      "bank_hashes": {
+        "eval_a": "66e718704128479a29b75486850ee2b30c22861897d115db3200842acafd335f",
+        "eval_b": "290058325c96c431154244beed89c32ae96e1ddf8a73f3afd113d252af941b33",
+        "fit": "af6aea2e88e0c4be8c410f46633a6b21c131e8743c82b485fd601cf7d0632922"
+      },
+      "jump": 60,
+      "passed": true
+    },
+    {
+      "anchor": 0,
+      "bank_hashes": {
+        "eval_a": "2302c6097c0bc614553c608604f2df1bda04990c189ead724f883d751c49d533",
+        "eval_b": "ce6f4180d961ce166ab7ddf2a118a4770e5e7956187bc5bf9c29386fc936d945",
+        "fit": "b4b20ce33195d92c922497e41dda4d3610e670eeeccfd748e176b6abc061b3c9"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 1,
+      "bank_hashes": {
+        "eval_a": "a33c61cdbeaa2bfa04fcaab38ff00b6cd6a1e24d3bd5b602509261f34472fb15",
+        "eval_b": "4ffbe6597ffe1f36a91d4e5548dada85d85b24993479f01ed67de37c87d9526d",
+        "fit": "a788b49f3e980929202d42227cc6bc1ed123a005132af797eb3cc65f3e00bbac"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 2,
+      "bank_hashes": {
+        "eval_a": "d22894bedd873da739381e686e137d8d1aa55a91b4b312581f1b2e899c77ecdd",
+        "eval_b": "492c618df63067b90efff734490cb4e895e9ff2b0a9ecbdc041f7d91da582a1c",
+        "fit": "a3dd02e1a291444fed3f64260ed2f872db8c456915ed602965d63edf03ca8819"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 3,
+      "bank_hashes": {
+        "eval_a": "153ec41b953ce5097cd8fbded9b32ae1f973a4c73a0eea59b4748cabfe088a0a",
+        "eval_b": "f018ed4c1d3a7a73fb7e19803df7a1c6eca2dd750590fff87ea3b7101439adab",
+        "fit": "bf471018648f93a49401ffdc677625802b7cd0f6964cfccdf86e032c0390d6e5"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 4,
+      "bank_hashes": {
+        "eval_a": "611637aa38e84e24ad27806b357bcdbee01d0befb92e01fc54f9cb9c12fc180e",
+        "eval_b": "65f20106f5fd0395271e5e19e4bf340c306dab122048911c95e9dcbd3822f861",
+        "fit": "70eb92e6d73806a36b75e9bac23f5cc34e0e0402ad229d2949f5285812e52aee"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 5,
+      "bank_hashes": {
+        "eval_a": "2524cc0aa55dcf8526f1a21639f3ee0b08a54d7a9ccc1b952eaa99ade1b883d3",
+        "eval_b": "73df3a8f0d3d65674662e39927822780147ba214879dd7d21434dcddce99e0c8",
+        "fit": "cb8ae9674c0b16da01e6288c226e25af02845214f2913ea081865d4a214bc66a"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 6,
+      "bank_hashes": {
+        "eval_a": "6fb9e3167e031063f9b46b7cce2f8a6195ca9ad715d6db16189741665e832e23",
+        "eval_b": "23c1cb2389cd4c117faffd327afbcda466ac142ed7f90009ef6cdb2a56312551",
+        "fit": "4cc2eea01fe9bb12875c93000c5ebdf886f4af0f946bffaa6af71c68c15b5019"
+      },
+      "jump": 100,
+      "passed": true
+    },
+    {
+      "anchor": 7,
+      "bank_hashes": {
+        "eval_a": "5774ee756804f02248ddd180eaab30014a1b432514d44a25b9a3d174605b47d6",
+        "eval_b": "d8807dededc63ed8f2d0c664eb9e6a16d0877291f5714986cc5f0b0e72960567",
+        "fit": "42824a1351f4d70b540d1d7b815e3794fb6dabddf5f809096d288838298fb23b"
+      },
+      "jump": 100,
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "configs/exp7_pixel_jump_1000_1100.toml": "d8865a7ba8e0ce979d0c7aebba465853ba1896bca9aeb8cd4f6c6356745816c7",
+    "gmmd/experiments/pixel_jump_1000_1100.py": "1e86e5c9e8d923f9397257ba66b9e29c2117442ad21dfbede36b2181ca307ad3",
+    "run/exp7_jump_length_ablation.sh": "73f72ff002ef90ec2ca1240c43d103439d1ad485e3d240630fb4fd64aa59a70a",
+    "tests/test_pixel_jump_1000_1100.py": "435a44517f3c500e328f63a7a5250c63fb64371782da5c23bca7207a26191330"
+  }
+}

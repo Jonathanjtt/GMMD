@@ -1,0 +1,693 @@
+{
+  "anchors": [
+    {
+      "anchor": 0,
+      "sha256": "e16f6bad75a4b4b195b6db0d4bffc323754a8a5778ffc3e11247b32436b3f7f1",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj000.npz"
+    },
+    {
+      "anchor": 1,
+      "sha256": "3dcb6b68d15e129b480d2915132f41f13df6e96e3904b96f875ff7025568537a",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj001.npz"
+    },
+    {
+      "anchor": 2,
+      "sha256": "967a35c7bc7fedcdc9e34de0d4a034d30cdf0a8f82620f6d5ff59806c1727dd4",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj002.npz"
+    },
+    {
+      "anchor": 3,
+      "sha256": "661494076c34758005fe65241ea0ae773854bdb9b4ddb551b3ba92b5e6ed0a28",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj003.npz"
+    },
+    {
+      "anchor": 4,
+      "sha256": "d01d8e6b66a6e492242ec672bce18b5212bce5ab026b450a2ac1f618cf72d269",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj004.npz"
+    },
+    {
+      "anchor": 5,
+      "sha256": "e6107329060acde14e923badbbe54961050a5868023ebd49009a124740d15b0b",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj005.npz"
+    },
+    {
+      "anchor": 6,
+      "sha256": "434f4763bddfcf3f517c7a34a7f1802ae7870b51fcff6c0beb34f302fe0f191a",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj006.npz"
+    },
+    {
+      "anchor": 7,
+      "sha256": "11e232a8d797db836aa6f4681ea64eea3389a172b6e3cfc6ff105a44251c5b3c",
+      "source": "outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj007.npz"
+    }
+  ],
+  "arms": [
+    "iso_k1",
+    "dct_k1"
+  ],
+  "bank_counts": {
+    "eval_a": 32,
+    "eval_b": 32,
+    "fit": 16
+  },
+  "config": {
+    "anchors": {
+      "expected_grid_index": 1000,
+      "n_anchors": 8,
+      "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+      "state_slot": 5,
+      "xT_seed_base": 3200000
+    },
+    "banks": {
+      "n_eval_a": 32,
+      "n_eval_b": 32,
+      "n_fit": 16,
+      "pilot_eval": 8,
+      "seed_namespace": 71000
+    },
+    "continuation": {
+      "fid_reference_splits": [
+        "train",
+        "validation"
+      ],
+      "n_per_anchor": 8,
+      "pr_k": 3,
+      "pr_subset_seed": 76000,
+      "seed_namespace": 75000
+    },
+    "dct": {
+      "n_radial": 48
+    },
+    "evaluation": {
+      "alpha": 0.05,
+      "bootstrap_seed": 74000,
+      "draw_seed_base": 73000,
+      "feature": "dinov2_vitb14",
+      "n_boot": 10000,
+      "n_draws": 32,
+      "n_perm": 500,
+      "n_projections": 256,
+      "pixel_downsample": 8
+    },
+    "fitting": {
+      "iterations": 100,
+      "k_gmm": 8,
+      "near_empty_mass": 1e-06,
+      "negligible_weight": 0.01,
+      "restarts": 5,
+      "seed_base": 72000,
+      "shrinkage_nu": 0.0,
+      "tol": 1e-08,
+      "variance_floor_frac": 0.0001
+    },
+    "interval": {
+      "i_end": 1100,
+      "i_start": 1000
+    },
+    "jump_ablation": {
+      "arms": [
+        "iso_k1",
+        "dct_k1"
+      ],
+      "baseline_implementation_sha256": "9a51018546dfd17b2a31cceab8dbb310670129ec6c131d88ef2765b16c3c8c33",
+      "baseline_metric_sha256": "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971",
+      "lengths": [
+        30,
+        60,
+        100
+      ],
+      "n_eval_a": 32,
+      "n_eval_b": 32,
+      "n_fit": 16,
+      "output_dir": "outputs/exp7_pixel_jump_length_ablation",
+      "prefix_verify_atol": 0.0001,
+      "prefix_verify_draw_indices": [
+        0,
+        16,
+        48
+      ],
+      "prefix_verify_rtol": 1e-05,
+      "teacher_checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424"
+    },
+    "name": "exp7_pixel_jump_1000_1100",
+    "output": {
+      "dir": "outputs/exp7_pixel_jump_1000_1100"
+    },
+    "stability": {
+      "diagnostic_anchors": [
+        0,
+        1
+      ],
+      "diagnostic_fit": 64,
+      "min_components_with_N_ge_1": 4,
+      "min_effective_components": 4.0,
+      "min_weight": 0.01
+    },
+    "teacher": {
+      "allow_tf32": false,
+      "batch_size": 64,
+      "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+      "config": "ve/celebahq_256_ncsnpp_continuous",
+      "corrector": "none",
+      "noise_removal": true,
+      "predictor": "reverse_diffusion",
+      "use_ema": true
+    }
+  },
+  "intervals": {
+    "100": {
+      "continuous_sigma_end": 1.102772831916809,
+      "continuous_sigma_start": 1.8607006072998047,
+      "discrete_sigma_end": 1.102709174156189,
+      "discrete_sigma_start": 1.8606022596359253,
+      "end_state": "raw stochastic state after updates [0,1100)",
+      "i_end": 1100,
+      "i_start": 1000,
+      "n_updates": 100,
+      "predictor_updates": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1060,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1087,
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1093,
+        1094,
+        1095,
+        1096,
+        1097,
+        1098,
+        1099
+      ],
+      "start_state": "raw stochastic state after updates [0,1000)",
+      "t_end": 0.44973036646842957,
+      "t_start": 0.4997549057006836
+    },
+    "30": {
+      "continuous_sigma_end": 1.5904473066329956,
+      "continuous_sigma_start": 1.8607006072998047,
+      "discrete_sigma_end": 1.59036123752594,
+      "discrete_sigma_start": 1.8606022596359253,
+      "end_state": "raw stochastic state after updates [0,1030)",
+      "i_end": 1030,
+      "i_start": 1000,
+      "n_updates": 30,
+      "predictor_updates": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "start_state": "raw stochastic state after updates [0,1000)",
+      "t_end": 0.4847475290298462,
+      "t_start": 0.4997549057006836
+    },
+    "60": {
+      "continuous_sigma_end": 1.3594468832015991,
+      "continuous_sigma_start": 1.8607006072998047,
+      "discrete_sigma_end": 1.3593709468841553,
+      "discrete_sigma_start": 1.8606022596359253,
+      "end_state": "raw stochastic state after updates [0,1060)",
+      "i_end": 1060,
+      "i_start": 1000,
+      "n_updates": 60,
+      "predictor_updates": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059
+      ],
+      "start_state": "raw stochastic state after updates [0,1000)",
+      "t_end": 0.4697401821613312,
+      "t_start": 0.4997549057006836
+    }
+  },
+  "metric_protocol_matches": true,
+  "metric_protocol_sha256": "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971",
+  "original_reuse": [
+    {
+      "anchor": 0,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor000.json"
+    },
+    {
+      "anchor": 1,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor001.json"
+    },
+    {
+      "anchor": 2,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor002.json"
+    },
+    {
+      "anchor": 3,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor003.json"
+    },
+    {
+      "anchor": 4,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor004.json"
+    },
+    {
+      "anchor": 5,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor005.json"
+    },
+    {
+      "anchor": 6,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor006.json"
+    },
+    {
+      "anchor": 7,
+      "fit_subset": "original fit[:16] only; n=64 diagnostic excluded",
+      "reasons": [],
+      "reuse": true,
+      "source_evaluation": "outputs/exp7_pixel_jump_1000_1100/evaluation/n16/anchor007.json"
+    }
+  ],
+  "provenance": {
+    "argv": [
+      "/home/juntingwu/.gmmd/gmmd/experiments/pixel_jump_1000_1100.py",
+      "ablate-inventory"
+    ],
+    "config": {
+      "anchors": {
+        "expected_grid_index": 1000,
+        "n_anchors": 8,
+        "source_dir": "outputs/exp5_ibw_amortized_10step_k8/anchors/test",
+        "state_slot": 5,
+        "xT_seed_base": 3200000
+      },
+      "banks": {
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "pilot_eval": 8,
+        "seed_namespace": 71000
+      },
+      "continuation": {
+        "fid_reference_splits": [
+          "train",
+          "validation"
+        ],
+        "n_per_anchor": 8,
+        "pr_k": 3,
+        "pr_subset_seed": 76000,
+        "seed_namespace": 75000
+      },
+      "dct": {
+        "n_radial": 48
+      },
+      "evaluation": {
+        "alpha": 0.05,
+        "bootstrap_seed": 74000,
+        "draw_seed_base": 73000,
+        "feature": "dinov2_vitb14",
+        "n_boot": 10000,
+        "n_draws": 32,
+        "n_perm": 500,
+        "n_projections": 256,
+        "pixel_downsample": 8
+      },
+      "fitting": {
+        "iterations": 100,
+        "k_gmm": 8,
+        "near_empty_mass": 1e-06,
+        "negligible_weight": 0.01,
+        "restarts": 5,
+        "seed_base": 72000,
+        "shrinkage_nu": 0.0,
+        "tol": 1e-08,
+        "variance_floor_frac": 0.0001
+      },
+      "interval": {
+        "i_end": 1100,
+        "i_start": 1000
+      },
+      "jump_ablation": {
+        "arms": [
+          "iso_k1",
+          "dct_k1"
+        ],
+        "baseline_implementation_sha256": "9a51018546dfd17b2a31cceab8dbb310670129ec6c131d88ef2765b16c3c8c33",
+        "baseline_metric_sha256": "e99ecf639dedbc494a5ec681088d832ea41c43fffd438e0163ba044f9510e971",
+        "lengths": [
+          30,
+          60,
+          100
+        ],
+        "n_eval_a": 32,
+        "n_eval_b": 32,
+        "n_fit": 16,
+        "output_dir": "outputs/exp7_pixel_jump_length_ablation",
+        "prefix_verify_atol": 0.0001,
+        "prefix_verify_draw_indices": [
+          0,
+          16,
+          48
+        ],
+        "prefix_verify_rtol": 1e-05,
+        "teacher_checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424"
+      },
+      "name": "exp7_pixel_jump_1000_1100",
+      "output": {
+        "dir": "outputs/exp7_pixel_jump_1000_1100"
+      },
+      "stability": {
+        "diagnostic_anchors": [
+          0,
+          1
+        ],
+        "diagnostic_fit": 64,
+        "min_components_with_N_ge_1": 4,
+        "min_effective_components": 4.0,
+        "min_weight": 0.01
+      },
+      "teacher": {
+        "allow_tf32": false,
+        "batch_size": 64,
+        "checkpoint": "checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+        "config": "ve/celebahq_256_ncsnpp_continuous",
+        "corrector": "none",
+        "noise_removal": true,
+        "predictor": "reverse_diffusion",
+        "use_ema": true
+      }
+    },
+    "git": {
+      "branch": "exp6-dct-fisher",
+      "commit": "0959f66eecae52aee860b00512cffaa2ad98664a",
+      "dirty": true
+    },
+    "machine": {
+      "gpu": {
+        "allow_tf32": false,
+        "cudnn_deterministic": true,
+        "index": 0,
+        "name": "NVIDIA H200 NVL",
+        "total_memory_gb": 139.8
+      },
+      "hostname": "atlas",
+      "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+      "torch_cuda": "13.0"
+    },
+    "packages": {
+      "PIL": "12.2.0",
+      "einops": "0.8.2",
+      "jax": "0.10.1",
+      "jaxlib": "0.10.1",
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "pyarrow": "25.0.1",
+      "python": "3.12.13",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.0",
+      "torch": "2.12.1+cu130",
+      "torchvision": "0.27.1+cu130",
+      "umap": "0.5.12"
+    },
+    "timestamp": "2026-11-30T07:38:58+00:00"
+  },
+  "question": "K=1 pixel-space jump-length ablation from identical x_1000 anchors",
+  "seed_protocol": "endpoint seed_of(71000,anchor,pool_id,draw); original per-row CUDA streams; model draws 73000+1000*anchor+16 and feature metrics 80000+anchor for every length",
+  "teacher": {
+    "N": 2000,
+    "T": 1.0,
+    "allow_tf32": false,
+    "checkpoint": "/home/juntingwu/.gmmd/data/checkpoints/ve/celebahq_256_ncsnpp_continuous/checkpoint_48.pth",
+    "checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424",
+    "config": {
+      "data": {
+        "centered": false,
+        "dataset": "CelebAHQ",
+        "image_size": 256,
+        "num_channels": 3,
+        "random_flip": true,
+        "uniform_dequantization": false
+      },
+      "model": {
+        "attention_type": "ddpm",
+        "attn_resolutions": [
+          16
+        ],
+        "beta_max": 20.0,
+        "beta_min": 0.1,
+        "ch_mult": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "conditional": true,
+        "conv_size": 3,
+        "dropout": 0.0,
+        "ema_rate": 0.999,
+        "embedding_type": "fourier",
+        "fir": true,
+        "fir_kernel": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "fourier_scale": 16,
+        "init_scale": 0.0,
+        "name": "ncsnpp",
+        "nf": 128,
+        "nonlinearity": "swish",
+        "normalization": "GroupNorm",
+        "num_res_blocks": 2,
+        "num_scales": 2000,
+        "progressive": "output_skip",
+        "progressive_combine": "sum",
+        "progressive_input": "input_skip",
+        "resamp_with_conv": true,
+        "resblock_type": "biggan",
+        "scale_by_sigma": true,
+        "sigma_max": 348,
+        "sigma_min": 0.01,
+        "skip_rescale": true
+      },
+      "sampling": {
+        "corrector": "langevin",
+        "method": "pc",
+        "n_steps_each": 1,
+        "noise_removal": true,
+        "predictor": "reverse_diffusion",
+        "probability_flow": false,
+        "snr": 0.075
+      },
+      "training": {
+        "continuous": true,
+        "likelihood_weighting": false,
+        "reduce_mean": false,
+        "sde": "vesde"
+      }
+    },
+    "config_name": "ve/celebahq_256_ncsnpp_continuous",
+    "device": "cuda",
+    "ema_num_updates": 2400005,
+    "eps": 1e-05,
+    "image_shape": [
+      3,
+      256,
+      256
+    ],
+    "kind": "VESDE",
+    "n_params": 65574549,
+    "sigma_max": 348.0,
+    "sigma_min": 0.01,
+    "step": 2400005,
+    "upstream_commit": "cb1f359f4aadf0ff9a5e122fe8fffc9451fd6e44",
+    "use_ema": true
+  }
+}
