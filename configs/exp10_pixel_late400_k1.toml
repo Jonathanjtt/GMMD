@@ -1,0 +1,71 @@
+inherit = "exp6_dct_fisher"
+
+[output]
+dir = "outputs/exp10_pixel_late400_k1"
+
+[sources]
+exp5_output = "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8"
+
+[late]
+step_start = 1600
+step_end = 2000
+jump = 40
+n_intervals = 10
+terminal_target = "official_final_predictor_mean"
+
+[splits]
+train_base = 3000000
+val_base = 3100000
+test_base = 3200000
+n_train = 64
+n_val = 8
+n_test = 8
+cached_train = 64
+cached_val = 4
+cached_test = 8
+pilot_train = 8
+pilot_val = 4
+pilot_test = 4
+
+[collection]
+n_branches = 64
+seed_namespace = 170000
+late_trajectory_seed_namespace = 170001
+checkpoint_every = 10
+retain_terminal_raw_state = true
+
+[bands]
+n_radial = 48
+
+[student_late]
+n_components = 1
+head_width = 512
+embed_dim = 64
+mean_aux_weights = [0.0, 0.1]
+pilot_intervals = [4, 9]       # [1760,1800), [1960,2000)
+pilot_steps = 3000
+main_steps = 6000
+batch_pairs = 8
+lr = 2.0e-5
+lr_head = 2.0e-4
+weight_decay = 0.0
+warmup = 300
+grad_clip = 1.0
+ema = 0.999
+eval_every = 250
+ckpt_every = 250
+early_stop_evals = 4
+seed = 10
+
+[pilot_gate]
+oracle_gap_fraction = 0.75
+require_mean_improvement = true
+require_dino_noninferiority = true
+
+[evaluation_late]
+n_model = 32
+test_bank_a = [0, 32]
+test_bank_b = [32, 64]
+smoke_images = 256
+main_images = 1024
+teacher_budget_baseline_steps = 1600

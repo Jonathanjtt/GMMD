@@ -1,0 +1,146 @@
+{
+  "artifact_bytes": 38032558778,
+  "data": {
+    "anchors": 64,
+    "banks": 640,
+    "cache_reuse": {
+      "anchors": 32,
+      "banks": 16,
+      "stats": 16
+    },
+    "endpoint_counts": {
+      "raw_state": 576,
+      "x_mean": 64
+    },
+    "new_anchor_gpu_seconds": 702.8346068318933,
+    "new_anchor_score_examples": 11520,
+    "new_bank_count": 624,
+    "new_branch_gpu_seconds": 64760.46344573237,
+    "new_branch_score_examples": 1597440,
+    "ok": true,
+    "replay_x1800_max": 0.0,
+    "stats": 640,
+    "teacher_checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424",
+    "test_banks": 0,
+    "total_new_teacher_score_examples": 1608960,
+    "unique_branch_seeds": 40960,
+    "validation_banks": 0,
+    "variance_floor_hits": 0
+  },
+  "final_checkpoint": "/tmp/gmmd-exp10-pixel-late400-k1/outputs/exp10_pixel_late400_k1_full_noval/student/full_noval_a0p0/ckpt_final.pt",
+  "protocol": {
+    "full_run": {
+      "alpha": 0.0,
+      "branches_per_anchor": 64,
+      "checkpoint_selection": "final_ema",
+      "collect_validation": false,
+      "intervals": 10,
+      "skip_gate": true,
+      "skip_pilot": true,
+      "tag": "full_noval_a0p0",
+      "train_parents": 64,
+      "train_split": "train"
+    },
+    "name": "exp10_pixel_late400_k1_full_noval",
+    "output": "/tmp/gmmd-exp10-pixel-late400-k1/outputs/exp10_pixel_late400_k1_full_noval",
+    "protocol": {
+      "branches_per_anchor": 64,
+      "checkpoint_selection": "final_ema",
+      "gate_used": false,
+      "jump_length": 40,
+      "jumps": 10,
+      "student_replacement": [
+        1600,
+        2000
+      ],
+      "teacher_prefix": [
+        0,
+        1600
+      ],
+      "train_parents": 64,
+      "validation_collected": false
+    }
+  },
+  "training": {
+    "alpha": 0.0,
+    "checkpoint_selection": "final_ema",
+    "completed": true,
+    "final_checkpoint": "/tmp/gmmd-exp10-pixel-late400-k1/outputs/exp10_pixel_late400_k1_full_noval/student/full_noval_a0p0/ckpt_final.pt",
+    "metrics": {
+      "absolute_nll": -2.801210857904283,
+      "by_jump": {
+        "0": {
+          "absolute_nll": -1.8109921463786998,
+          "kl": 0.007871219557447889,
+          "mean": 0.007927875995972535,
+          "n": 64
+        },
+        "1": {
+          "absolute_nll": -2.0171343747214427,
+          "kl": 0.007875333974517913,
+          "mean": 0.007932342297324351,
+          "n": 64
+        },
+        "2": {
+          "absolute_nll": -2.2225565256402264,
+          "kl": 0.007874461849978844,
+          "mean": 0.007931512221740926,
+          "n": 64
+        },
+        "3": {
+          "absolute_nll": -2.427429622072692,
+          "kl": 0.007872764005015957,
+          "mean": 0.007930086104754461,
+          "n": 64
+        },
+        "4": {
+          "absolute_nll": -2.6316729565624932,
+          "kl": 0.007876807643151382,
+          "mean": 0.007933907034757968,
+          "n": 64
+        },
+        "5": {
+          "absolute_nll": -2.835421334338493,
+          "kl": 0.007872655339359852,
+          "mean": 0.007929743092162003,
+          "n": 64
+        },
+        "6": {
+          "absolute_nll": -3.0386963822431112,
+          "kl": 0.007875065203732936,
+          "mean": 0.007932300743964615,
+          "n": 64
+        },
+        "7": {
+          "absolute_nll": -3.2417982254376136,
+          "kl": 0.007881492993652891,
+          "mean": 0.007938321367066539,
+          "n": 64
+        },
+        "8": {
+          "absolute_nll": -3.444811621275075,
+          "kl": 0.007878573162138974,
+          "mean": 0.007935138004548696,
+          "n": 64
+        },
+        "9": {
+          "absolute_nll": -4.341595390372985,
+          "kl": 0.007540991396734578,
+          "mean": 0.007589226973612394,
+          "n": 64
+        }
+      },
+      "kl": 0.007841936512573122,
+      "mean": 0.007898045383590449,
+      "n": 640
+    },
+    "parameters": 66076709,
+    "pilot": false,
+    "steps": 6000,
+    "tag": "full_noval_a0p0",
+    "train_conditions": 640,
+    "trainable": 66076581,
+    "training_seconds": 6506.153369313106,
+    "validation": false
+  }
+}

@@ -1,0 +1,19 @@
+inherit = "exp10_pixel_late400_k1"
+
+[output]
+dir = "outputs/exp10_pixel_late400_k1_full_noval"
+
+[sources]
+pilot_output = "outputs/exp10_pixel_late400_k1"
+
+[full_run]
+tag = "full_noval_a0p0"
+skip_pilot = true
+skip_gate = true
+collect_validation = false
+checkpoint_selection = "final_ema"
+train_split = "train"
+train_parents = 64
+intervals = 10
+branches_per_anchor = 64
+alpha = 0.0

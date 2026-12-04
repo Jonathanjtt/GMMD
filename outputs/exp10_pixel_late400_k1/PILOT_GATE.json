@@ -1,0 +1,152 @@
+{
+  "candidates": [
+    {
+      "alpha": 0.0,
+      "checks": {
+        "4": {
+          "dino": true,
+          "gap": false,
+          "mean": true
+        },
+        "9": {
+          "dino": true,
+          "gap": false,
+          "mean": true
+        }
+      },
+      "passed": false,
+      "score": null,
+      "summary": {
+        "4": {
+          "dinov2_excess": {
+            "init": 0.015121297308751058,
+            "student": 0.011658529963205877
+          },
+          "dinov2_swd": {
+            "init": 0.060555077306761684,
+            "student": 0.05844753936639932
+          },
+          "interval": [
+            1760,
+            1800
+          ],
+          "mean_error": {
+            "init": 0.016008951020378956,
+            "student": 0.01600380525299592
+          },
+          "n_conditions": 4,
+          "nll": {
+            "init": -2.6354105225787245,
+            "oracle_crossfit": -2.6191785764846616,
+            "student": -2.635390458119678
+          },
+          "oracle_gap_defined": false,
+          "oracle_gap_fraction": null
+        },
+        "9": {
+          "dinov2_excess": {
+            "init": 0.3514066700558573,
+            "student": 0.32372386623751825
+          },
+          "dinov2_swd": {
+            "init": 0.09717429788958984,
+            "student": 0.09271704882059881
+          },
+          "interval": [
+            1960,
+            2000
+          ],
+          "mean_error": {
+            "init": 0.025400957016797114,
+            "student": 0.01923685512162735
+          },
+          "n_conditions": 4,
+          "nll": {
+            "init": -4.354639158444128,
+            "oracle_crossfit": -4.373488625464658,
+            "student": -4.360785195607599
+          },
+          "oracle_gap_defined": true,
+          "oracle_gap_fraction": 0.32605893613742937
+        }
+      },
+      "tag": "pilot_a0p0"
+    },
+    {
+      "alpha": 0.1,
+      "checks": {
+        "4": {
+          "dino": true,
+          "gap": false,
+          "mean": true
+        },
+        "9": {
+          "dino": true,
+          "gap": false,
+          "mean": true
+        }
+      },
+      "passed": false,
+      "score": null,
+      "summary": {
+        "4": {
+          "dinov2_excess": {
+            "init": 0.015121297308751058,
+            "student": 0.012144651863502498
+          },
+          "dinov2_swd": {
+            "init": 0.060555077306761684,
+            "student": 0.05860375961914034
+          },
+          "interval": [
+            1760,
+            1800
+          ],
+          "mean_error": {
+            "init": 0.016008951020378956,
+            "student": 0.015987712854857776
+          },
+          "n_conditions": 4,
+          "nll": {
+            "init": -2.6354105225787245,
+            "oracle_crossfit": -2.6191785764846616,
+            "student": -2.635353308659473
+          },
+          "oracle_gap_defined": false,
+          "oracle_gap_fraction": null
+        },
+        "9": {
+          "dinov2_excess": {
+            "init": 0.3514066700558573,
+            "student": 0.32554461267656754
+          },
+          "dinov2_swd": {
+            "init": 0.09717429788958984,
+            "student": 0.09290539450098656
+          },
+          "interval": [
+            1960,
+            2000
+          ],
+          "mean_error": {
+            "init": 0.025400957016797114,
+            "student": 0.018812400647209026
+          },
+          "n_conditions": 4,
+          "nll": {
+            "init": -4.354639158444128,
+            "oracle_crossfit": -4.373488625464658,
+            "student": -4.3582240045403555
+          },
+          "oracle_gap_defined": true,
+          "oracle_gap_fraction": 0.19018288911422784
+        }
+      },
+      "tag": "pilot_a0p1"
+    }
+  ],
+  "passed": false,
+  "rule": "both pilot intervals: >=75% oracle-gap recovery, lower normalized mean error, DINO excess no worse than init",
+  "selected": null,
+  "threshold": 0.75
+}

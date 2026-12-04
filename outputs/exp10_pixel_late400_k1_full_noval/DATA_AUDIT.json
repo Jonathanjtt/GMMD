@@ -1,0 +1,27 @@
+{
+  "anchors": 64,
+  "banks": 640,
+  "cache_reuse": {
+    "anchors": 32,
+    "banks": 16,
+    "stats": 16
+  },
+  "endpoint_counts": {
+    "raw_state": 576,
+    "x_mean": 64
+  },
+  "new_anchor_gpu_seconds": 702.8346068318933,
+  "new_anchor_score_examples": 11520,
+  "new_bank_count": 624,
+  "new_branch_gpu_seconds": 64760.46344573237,
+  "new_branch_score_examples": 1597440,
+  "ok": true,
+  "replay_x1800_max": 0.0,
+  "stats": 640,
+  "teacher_checkpoint_sha256": "3abcb7d219a80b9929e8b5a93b184fa55c428063c33a21000266741b091bd424",
+  "test_banks": 0,
+  "total_new_teacher_score_examples": 1608960,
+  "unique_branch_seeds": 40960,
+  "validation_banks": 0,
+  "variance_floor_hits": 0
+}

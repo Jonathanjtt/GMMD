@@ -1,0 +1,12 @@
+2026-12-03T04:32:20Z full no-validation run start; GPUs 0 1 2 3; pilot and gate intentionally skipped
+2026-12-03T04:32:26Z reconstructing missing train anchors only
+2026-12-03T04:44:15Z all 64 train anchor trajectories available
+2026-12-03T04:44:15Z starting four resumable bank/stat shards
+2026-12-03T05:05:15Z full no-validation run start; GPUs 0 3; pilot and gate intentionally skipped
+2026-12-03T05:05:20Z reconstructing missing train anchors only
+2026-12-03T05:05:21Z all 64 train anchor trajectories available
+2026-12-03T05:05:21Z starting two resumable bank/stat shards
+2026-12-03T14:36:12Z all 640 training banks and sufficient statistics complete
+2026-12-03T14:36:53Z data audit passed; starting fixed 6000-update alpha=0 training without validation
+2026-12-03T16:26:54Z training complete; finalizing report
+2026-12-03T16:26:56Z full no-validation run complete

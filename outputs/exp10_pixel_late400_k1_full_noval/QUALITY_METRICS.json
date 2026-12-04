@@ -1,0 +1,122 @@
+{
+  "final_vs_init_uint8": {
+    "aggregate": {
+      "exact_uint8_fraction": 0.7519124348958334,
+      "mae": 0.0009836633220996732,
+      "max_abs": 0.0196078431372549,
+      "psnr_db": 54.03973632443965,
+      "rmse": 0.0019861552097005654
+    },
+    "per_image": [
+      {
+        "exact_uint8_fraction": 0.7867482503255209,
+        "mae": 0.0008368398628982843,
+        "max_abs": 0.007843137254902044,
+        "psnr_db": 54.83318526912912,
+        "rmse": 0.0018127617822039628
+      },
+      {
+        "exact_uint8_fraction": 0.8008321126302084,
+        "mae": 0.0007825464984170751,
+        "max_abs": 0.007843137254902044,
+        "psnr_db": 55.113727507672,
+        "rmse": 0.0017551475194590102
+      },
+      {
+        "exact_uint8_fraction": 0.7761688232421875,
+        "mae": 0.0008803623174530227,
+        "max_abs": 0.01176470588235301,
+        "psnr_db": 54.5924967181397,
+        "rmse": 0.0018636963904860861
+      },
+      {
+        "exact_uint8_fraction": 0.6644643147786459,
+        "mae": 0.0013402203329248366,
+        "max_abs": 0.011764705882352955,
+        "psnr_db": 52.63598335724167,
+        "rmse": 0.002334537380032923
+      },
+      {
+        "exact_uint8_fraction": 0.8008524576822916,
+        "mae": 0.0007820478451797387,
+        "max_abs": 0.007843137254902044,
+        "psnr_db": 55.12112219815534,
+        "rmse": 0.001753653918911555
+      },
+      {
+        "exact_uint8_fraction": 0.8007100423177084,
+        "mae": 0.0007819082222732844,
+        "max_abs": 0.007843137254902044,
+        "psnr_db": 55.12963615291736,
+        "rmse": 0.001751935820287942
+      },
+      {
+        "exact_uint8_fraction": 0.706817626953125,
+        "mae": 0.0011591892616421569,
+        "max_abs": 0.015686274509803935,
+        "psnr_db": 53.35196956074692,
+        "rmse": 0.002149817144299666
+      },
+      {
+        "exact_uint8_fraction": 0.6196238199869791,
+        "mae": 0.0015573738447201798,
+        "max_abs": 0.0196078431372549,
+        "psnr_db": 51.77461930751584,
+        "rmse": 0.002577917618281065
+      },
+      {
+        "exact_uint8_fraction": 0.7954254150390625,
+        "mae": 0.0008026322508169933,
+        "max_abs": 0.007843137254902044,
+        "psnr_db": 55.01613648642709,
+        "rmse": 0.0017749788220086998
+      },
+      {
+        "exact_uint8_fraction": 0.7674814860026041,
+        "mae": 0.0009135127846711602,
+        "max_abs": 0.007843137254902044,
+        "psnr_db": 54.442353854229076,
+        "rmse": 0.0018961919883210118
+      }
+    ]
+  },
+  "image_stats": {
+    "final_n10": {
+      "contrast_mean": 0.25690798102098605,
+      "contrast_sd": 0.039331860966034526,
+      "intensity_mean": 0.41854476430057713,
+      "intensity_sd": 0.11591341557643924,
+      "laplacian_rms_mean": 0.07275491659701569,
+      "laplacian_rms_sd": 0.019710397569576828
+    },
+    "historical_teacher_n1024": {
+      "contrast_mean": 0.25745324113218293,
+      "contrast_sd": 0.039377642220595054,
+      "intensity_mean": 0.417916521897503,
+      "intensity_sd": 0.11975746926056924,
+      "laplacian_rms_mean": 0.089452939088935,
+      "laplacian_rms_sd": 0.023367696603190945
+    },
+    "historical_teacher_source": "outputs/exp5_ibw_amortized_10step_k8/fid_n1024.json",
+    "init_n10": {
+      "contrast_mean": 0.25691803320572115,
+      "contrast_sd": 0.03933441483177588,
+      "intensity_mean": 0.4185495394039777,
+      "intensity_sd": 0.11591565220136636,
+      "laplacian_rms_mean": 0.07353675369006497,
+      "laplacian_rms_sd": 0.019003000145694976
+    }
+  },
+  "protocol": {
+    "final_training_step": 6000,
+    "n_images": 10,
+    "pairing": "same cached x1600 prefix, same ordered Gaussian stream, init versus final EMA",
+    "population_metric_warning": "No FID, precision, or recall is reported at n=10.",
+    "prefix_splits": {
+      "test": 8,
+      "validation": 2
+    },
+    "student_forwards_per_image": 10,
+    "teacher_prefix_updates_per_image": 1600
+  }
+}

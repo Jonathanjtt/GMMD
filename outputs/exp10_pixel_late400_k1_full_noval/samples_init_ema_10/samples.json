@@ -1,0 +1,33 @@
+{
+  "cached_prefix_sources": [
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj000.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj001.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj002.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj003.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj004.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj005.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj006.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/test/traj007.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/val/traj000.npz",
+    "/home/juntingwu/.gmmd/outputs/exp5_ibw_amortized_10step_k8/anchors/val/traj001.npz"
+  ],
+  "checkpoint": "/tmp/gmmd-exp10-pixel-late400-k1/outputs/exp10_pixel_late400_k1_full_noval/student/full_noval_a0p0/ckpt_init.pt",
+  "seconds": 13.749591579660773,
+  "seeds": [
+    3200000,
+    3200001,
+    3200002,
+    3200003,
+    3200004,
+    3200005,
+    3200006,
+    3200007,
+    3100000,
+    3100001
+  ],
+  "step": 0,
+  "student_forwards_per_image": 10,
+  "student_seed": 3400010,
+  "teacher_score_examples": 0,
+  "teacher_updates_per_image": 1600
+}

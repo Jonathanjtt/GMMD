@@ -1,0 +1,33 @@
+{
+  "full_run": {
+    "alpha": 0.0,
+    "branches_per_anchor": 64,
+    "checkpoint_selection": "final_ema",
+    "collect_validation": false,
+    "intervals": 10,
+    "skip_gate": true,
+    "skip_pilot": true,
+    "tag": "full_noval_a0p0",
+    "train_parents": 64,
+    "train_split": "train"
+  },
+  "name": "exp10_pixel_late400_k1_full_noval",
+  "output": "/tmp/gmmd-exp10-pixel-late400-k1/outputs/exp10_pixel_late400_k1_full_noval",
+  "protocol": {
+    "branches_per_anchor": 64,
+    "checkpoint_selection": "final_ema",
+    "gate_used": false,
+    "jump_length": 40,
+    "jumps": 10,
+    "student_replacement": [
+      1600,
+      2000
+    ],
+    "teacher_prefix": [
+      0,
+      1600
+    ],
+    "train_parents": 64,
+    "validation_collected": false
+  }
+}

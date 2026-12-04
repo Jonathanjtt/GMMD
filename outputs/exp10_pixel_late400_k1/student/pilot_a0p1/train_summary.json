@@ -1,0 +1,13 @@
+{
+  "alpha": 0.1,
+  "best_val_kl": 0.015889421859037457,
+  "parameters": 66076709,
+  "pilot": true,
+  "seconds": 3826.100698862225,
+  "stale": 2,
+  "steps": 3000,
+  "tag": "pilot_a0p1",
+  "train_conditions": 16,
+  "trainable": 66076581,
+  "val_conditions": 8
+}
